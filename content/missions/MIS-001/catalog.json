@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "missions": [
+    {
+      "id": "MIS-001",
+      "version": "0.2",
+      "title_key": "mission.title",
+      "synopsis_key": "mission.synopsis",
+      "character_refs": [
+        "CH-001",
+        "CH-002",
+        "CH-003",
+        "CH-004",
+        "CH-005",
+        "CH-006",
+        "CH-007",
+        "CH-008",
+        "CH-009"
+      ],
+      "victim_ref": "CH-001",
+      "suspect_refs": [
+        "CH-002",
+        "CH-003",
+        "CH-004",
+        "CH-005",
+        "CH-006",
+        "CH-007",
+        "CH-008",
+        "CH-009"
+      ]
+    }
+  ],
+  "characters": [
+    {
+      "id": "CH-001",
+      "name": "Alejandro"
+    },
+    {
+      "id": "CH-002",
+      "name": "Adrián"
+    },
+    {
+      "id": "CH-003",
+      "name": "Beatriz"
+    },
+    {
+      "id": "CH-004",
+      "name": "Gabriel"
+    },
+    {
+      "id": "CH-005",
+      "name": "Marina"
+    },
+    {
+      "id": "CH-006",
+      "name": "Teresa"
+    },
+    {
+      "id": "CH-007",
+      "name": "Hugo"
+    },
+    {
+      "id": "CH-008",
+      "name": "Isabel"
+    },
+    {
+      "id": "CH-009",
+      "name": "Nicolás"
+    }
+  ],
+  "localization": {
+    "es": {
+      "mission.title": "El último brindis",
+      "mission.synopsis": "En Finca Valdés, el grupo de distribución alimentaria celebra su trigésimo aniversario. Alejandro anuncia que comunicará una decisión importante a la mañana siguiente. Aparece muerto antes de que termine la velada."
+    },
+    "en": {
+      "mission.title": "The Last Toast",
+      "mission.synopsis": "The food distribution group celebrates its thirtieth anniversary at Finca Valdés. Alejandro announces that he will share an important decision the next morning. He is found dead before the evening ends."
+    }
+  }
+}

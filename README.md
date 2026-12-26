@@ -28,6 +28,8 @@ $LASTEXITCODE
 
 Solo el último caso debe devolver 1 con `FAIL en expected=CONTROL_NEGATIVO actual=Murdokus ready`. El script completo verifica esa detección y termina correctamente. El workflow de GitHub Actions ejecuta el mismo script en Windows para ramas de fase y PR a main.
 
+La suite incluye los [contratos públicos de F3-T02](docs/CONTRATOS_F3_T02.md). Para ejecutar solo las pruebas del catálogo y el fixture, usa `& $g --headless --script tests/contract/public_content_test.gd`.
+
 En PR a main también se descargan las plantillas oficiales para exportar y arrancar la versión Windows.
 
 ## Exportaciones locales de humo
