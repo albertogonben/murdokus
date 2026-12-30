@@ -2,6 +2,8 @@
 
 Prototipo 2D local para Windows y Android horizontal. Desde la barra superior se abre el tablero experimental o cualquiera de los tres acertijos sintéticos y se puede alternar entre español e inglés.
 
+**Estado de F3.** T01–T09 están aprobadas individualmente. La rama de trabajo y respaldo es [f3](https://github.com/albertogonben/murdokus/tree/f3) del [repositorio oficial](https://github.com/albertogonben/murdokus). La reconciliación incorpora F2-RET y el tablero 9×9. El [dictamen independiente de F3](docs/qa/F3/F3-QA/README.md) sigue siendo **INDETERMINADO**, con validación en teléfono Android pendiente y F4 bloqueada.
+
 ## Entorno
 
 Git, PowerShell 7 y [Godot 4.8 estable estándar](https://godotengine.org/download/archive/4.8-stable/) (`4.8.stable.official.6b1d9928d`). Se fija la edición instalada con plantillas coincidentes y exportación comprobada para ambas plataformas. GDScript tipado, declaraciones sin tipo tratadas como error y renderizador de compatibilidad. Sin .NET ni complementos de pruebas.
@@ -30,7 +32,7 @@ Solo el último caso debe devolver 1 con `FAIL en expected=CONTROL_NEGATIVO actu
 
 La suite incluye los [contratos públicos de F3-T02](docs/CONTRATOS_F3_T02.md). Para ejecutar solo las pruebas del catálogo y el fixture, usa `& $g --headless --script tests/contract/public_content_test.gd`.
 
-Para abrir la muestra integrada, ejecuta `& $g --path .`. En el tablero, selecciona un momento, una casilla y una ficha para colocarla. Retira fichas desde su casilla. Guarda una nota en la casilla seleccionada y vuelve al otro momento para comparar los borradores. **Guardar avance** conserva localmente las hipótesis, el progreso de los acertijos, el idioma y la vista abierta. Android intenta guardar también al pasar a segundo plano. Los cambios escritos en una nota se incorporan al avance al pulsar **Guardar nota**.
+Para abrir la muestra integrada, ejecuta `& $g --path .`. En el tablero 9×9, selecciona un momento, una casilla y una ficha para colocarla. La ficha V es opcional y su estado hipotético puede editarse por separado. Retira fichas desde su casilla y pulsa **Guardar nota** para incorporar una anotación. **Guardar avance** conserva las hipótesis, el momento, el progreso de los acertijos, el idioma y la vista abierta. Android intenta guardar también al pasar a segundo plano. El perfil 9×9 usa ranuras propias e importa el progreso compatible de los acertijos del perfil 3×3. Las posiciones y notas 3×3 se conservan en su archivo original.
 
 Para abrir el prototipo AC-01, ejecuta `& $g --path . --language es -- --ac01`. Arrastra la plantilla o usa los botones de dirección. Puedes girarla 180° y comprobar la lectura cuando los anillos coincidan con las marcas. El selector conserva el progreso de cada soporte durante la sesión. Usa `--language en` para la versión inglesa.
 
