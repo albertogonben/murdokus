@@ -32,6 +32,8 @@ La suite incluye los [contratos públicos de F3-T02](docs/CONTRATOS_F3_T02.md). 
 
 Para abrir el tablero, ejecuta `& $g --path .`. Selecciona un momento, una casilla y una ficha para colocarla. Retira fichas desde su casilla. Guarda una nota en la casilla seleccionada y vuelve al otro momento para comparar los borradores. La prueba interactúa con los controles en modo headless mediante `& $g --headless --script tests/unit/provisional_board_test.gd`.
 
+Para abrir el prototipo AC-01, ejecuta `& $g --path . --language es -- --ac01`. Arrastra la plantilla o usa los botones de dirección. Puedes girarla 180° y comprobar la lectura cuando los anillos coincidan con las marcas. El selector conserva el progreso de cada soporte durante la sesión. Usa `--language en` para la versión inglesa.
+
 En PR a main también se descargan las plantillas oficiales para exportar y arrancar la versión Windows.
 
 ## Exportaciones locales de humo

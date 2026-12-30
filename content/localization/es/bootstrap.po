@@ -74,3 +74,36 @@ msgstr "Ya hay una ficha en esa fila"
 
 msgid "BOARD_DUPLICATE_COLUMN"
 msgstr "Ya hay una ficha en esa columna"
+
+msgid "AC_NOTE"
+msgstr "Nota de servicio"
+
+msgid "AC_INVENTORY"
+msgstr "Etiqueta de inventario"
+
+msgid "AC_LEFT"
+msgstr "Izquierda"
+
+msgid "AC_RIGHT"
+msgstr "Derecha"
+
+msgid "AC_UP"
+msgstr "Arriba"
+
+msgid "AC_DOWN"
+msgstr "Abajo"
+
+msgid "AC_ROTATE"
+msgstr "Girar 180°"
+
+msgid "AC_REVEAL"
+msgstr "Revelar lectura"
+
+msgid "AC_ALIGN"
+msgstr "Superpón los anillos a las marcas del mismo tamaño."
+
+msgid "AC_REVEALED"
+msgstr "Lectura revelada"
+
+msgid "AC_TRY_AGAIN"
+msgstr "Ajusta la posición o el giro y vuelve a comprobar."

@@ -43,4 +43,13 @@
 - [Evidencia DEV](qa/F3/F3-T05/README.md) con 15 comprobaciones, regresiones previas, manifiesto F2 y verificación de paquetes Windows y Android. Borradores en memoria. QA independiente de fase pendiente.
 - Una sesión de implementación. Tiempo humano y consumo de créditos sin medición disponible.
 - Aprobación y commit local autorizados el 30/12/2026. Commit en `f3` identificado por `feat(F3-T05): añadir tablero provisional y proyección pública`.
-- F3-T06 requiere autorización propia.
+- La dependencia F3-T06 se autorizó por separado.
+
+## F3-T06 · 30/12/2026 · Aprobada por el propietario
+
+- Autorización exclusiva para AC-01 superposición. Rama `f3`, base revisada `9bd7fc0`. Referencias en PLAN_TECNICO, ACERTIJOS_DINAMICOS, MOTORES §6 y MODELO_DATOS §8.
+- Sesión de superposición con dos soportes sintéticos ES/EN, marcas, ventanas, giro y arrastre. Alternativa por botones y lectura instrumental tras comprobar la transformación. Tolerancia provisional de 150 unidades normalizadas.
+- [Evidencia DEV](qa/F3/F3-T06/README.md) con 45 comprobaciones, regresiones previas y manifiesto F2. La restauración se verifica en memoria y el tacto mediante eventos de prueba. QA independiente de fase pendiente.
+- Una sesión de implementación. Tiempo humano y consumo de créditos sin medición disponible.
+- Aprobación y commit local autorizados el 30/12/2026. Commit en `f3` identificado por `feat(F3-T06): implementar AC-01 superposición`.
+- F3-T07 requiere autorización propia.

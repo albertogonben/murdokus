@@ -74,3 +74,36 @@ msgstr "Row already occupied"
 
 msgid "BOARD_DUPLICATE_COLUMN"
 msgstr "Column already occupied"
+
+msgid "AC_NOTE"
+msgstr "Service note"
+
+msgid "AC_INVENTORY"
+msgstr "Inventory label"
+
+msgid "AC_LEFT"
+msgstr "Left"
+
+msgid "AC_RIGHT"
+msgstr "Right"
+
+msgid "AC_UP"
+msgstr "Up"
+
+msgid "AC_DOWN"
+msgstr "Down"
+
+msgid "AC_ROTATE"
+msgstr "Rotate 180°"
+
+msgid "AC_REVEAL"
+msgstr "Reveal reading"
+
+msgid "AC_ALIGN"
+msgstr "Fit the rings over the matching marks."
+
+msgid "AC_REVEALED"
+msgstr "Reading revealed"
+
+msgid "AC_TRY_AGAIN"
+msgstr "Adjust the position or rotation and check again."
