@@ -1,7 +1,9 @@
 # Modelo de datos del videojuego
+
+> Baseline oficial F2-RET · aprobada por el propietario el 30/12/2026 · revisión documental del 27/12/2026; se conserva la procedencia de las versiones originales. No autoriza F3.
 **F2-T05 · v0.1 · 25/12/2026 · Aprobado MD-01–08; copia reconciliada F2-T10**
 
-Base normativa: GDD v0.4, REGLAS_FUNCIONALES v0.2, MIS-001 v0.2, ARQUITECTURA v0.2 y ACERTIJOS_DINAMICOS v0.1. F2-T04 y F2-T04.1 cerradas por aprobación expresa. La ratificación posterior prevalece sobre textos antiguos pendientes: todos los murdokus incluidos deben completarse según reglas públicas; los acertijos secundarios no son obligatorios para confirmar. No se exige acertar posiciones. Este documento define contratos conceptuales, no clases implementadas ni esquemas JSON ejecutables.
+Base normativa: GDD v0.5 (F2-RET), REGLAS_FUNCIONALES v0.3 (F2-RET), MIS-001 v0.2, ARQUITECTURA v0.2 y ACERTIJOS_DINAMICOS v0.1. F2-T04 y F2-T04.1 cerradas por aprobación expresa. La ratificación posterior prevalece sobre textos antiguos pendientes: todos los murdokus incluidos deben completarse según reglas públicas; los acertijos secundarios no son obligatorios para confirmar. No se exige acertar posiciones. Este documento define contratos conceptuales, no clases implementadas ni esquemas JSON ejecutables.
 
 ## 1. Convenciones y almacenamiento
 Clases GDScript tipadas, objetos de dominio sin SceneTree, JSON UTF-8 declarativo y snapshots locales user://. No SQL ni backend. Las tablas siguientes son entidades lógicas, no tablas físicas. ID = cadena estable no localizada; Ref<T> = ID de entidad T; List<T> = colección ordenada; Set<T> = colección sin duplicados serializada en orden canónico; Map<K,V> = diccionario tipado conceptualmente; Int = entero; Bool = booleano; TextKey = clave localizada; ? = opcional. Campos obligatorios salvo ?. Las uniones etiquetadas se validan por discriminador; no diccionarios arbitrarios de efectos. Los IDs de catálogo son estables entre versiones compatibles; instancias únicas dentro de case_id, referencias cruzadas siempre del mismo caso salvo catálogo. Tiempos históricos en minutos enteros desde origen de misión; tiempos reales de guardado ISO 8601 UTC, nunca fuente de verdad histórica. Coordenadas de tablero enteras desde cero; coordenadas instrumentales normalizadas en enteros 0..10000 para evitar dependencia de píxeles. Enumeraciones cerradas por versión. Ausencia, desconocimiento y falso son distintos. Los rangos y cantidades de MIS-001 no son límites globales del motor.
@@ -27,7 +29,7 @@ MissionDefinition 1:N CaseInstance; CaseInstance 1:1 HistoricalTruth, Investigat
 | ScenarioDefinition | id, version, width:Int, height:Int, room_refs, cell_refs, edge_refs, asset_ref |
 | RoomDefinition | id, name_key, cell_ids, public_description_key |
 | CellDefinition | id, row:Int, column:Int, room_id?, traversable:Bool, occupiable:Bool |
-| EdgeDefinition | from_cell, to_cell, traversal_allowed:Bool |
+| EdgeDefinition | from_cell, to_cell, traversal_allowed:Bool, boundary_kind (open/wall/door) |
 | CharacterDefinition | id, name, age:Int, biography_key, portrait_refs, trait_bases, trait_ranges, role_key |
 | StructuralLinkDefinition | id, participant_a, participant_b, link_type, shared_history_key |
 | MotiveDefinition / MethodDefinition | id, version, label_key, eligibility_predicates, incompatibility_refs |
@@ -36,7 +38,7 @@ MissionDefinition 1:N CaseInstance; CaseInstance 1:1 HistoricalTruth, Investigat
 | AssetDefinition | id, version, resource_path, locale?, kind, accessibility_key? |
 | LocalizationEntry | key, locale (es/en), text, typed_placeholders |
 
-Escenario 1:N habitaciones y celdas; una celda pertenece como máximo a una habitación; aristas ortogonales entre celdas transitables, sin duplicados; recorridos respetan conectividad. Personajes únicos; víctima no sospechosa. MIS-001: Alejandro víctima, ocho sospechosos, ocho zonas, 8×8 provisional; 6–10 estados orientativos; 4–8 secretos distintos; 15 vínculos estructurales. Las definiciones no contienen culpable fijo. Validar todas las referencias, claves localizadas y placeholders; no permitir rutas de recursos externas arbitrarias.
+Escenario 1:N habitaciones y celdas; una celda pertenece como máximo a una habitación; aristas ortogonales entre celdas transitables, sin duplicados; recorridos respetan conectividad. Personajes únicos; víctima no sospechosa. MIS-001: Alejandro víctima, ocho sospechosos, ocho zonas, 9×9 provisional; 6–10 murdokus orientativos; 4–8 secretos distintos; 15 vínculos estructurales. Las definiciones no contienen culpable fijo. Validar todas las referencias, claves localizadas y placeholders; no permitir rutas de recursos externas arbitrarias.
 
 ## 4. Caso y verdad histórica
 | Entidad | Atributos |
@@ -51,7 +53,7 @@ Escenario 1:N habitaciones y celdas; una celda pertenece como máximo a una habi
 | CrimeTruth | id, victim_id, culprit_id, time_state_id? / interval_ref?, location_cell_id, method_id, motive_id, causal_fact_ids, premeditated:Bool, discovery_event_id |
 | HistoricalFact | id, predicate:Proposition, origin_event_ids, causal_fact_ids |
 
-Cada estado tiene exactamente una posición por sospechoso, sin duplicar fila, columna o celda en estados representados por murdoku; para estados sin tablero no imponer restricciones artificiales de cuadrícula salvo coherencia espacial. La víctima tiene registro separado, nunca ficha obligatoria ni aviso de ocupación oculto. Estado temporal estrictamente ordenado; eventos pueden solaparse si son compatibles. No estados intermedios ocultos necesarios para resolver; intervalo criminal delimitado por información obtenible. Distancia mínima BFS distinta de recorrido real documentado. CrimeTruth exactamente uno para MIS-001, culpable entre sospechosos, lugar del crimen independiente del hallazgo. Hechos y eventos con procedencia causal verificable, sin ciclos causales imposibles. Hash canónico incluye hechos, artefactos, instancias y parámetros privados sellados; excluir progreso presente. No regenerar verdad al cargar.
+Cada estado tiene exactamente una posición por sospechoso, sin duplicar fila, columna o celda en estados representados por murdoku; para estados sin tablero no imponer restricciones artificiales de cuadrícula salvo coherencia espacial. La víctima real tiene registro privado separado, nunca ficha obligatoria ni aviso de ocupación oculto. La ficha hipotética opcional respeta exclusividad junto a sospechosos. Estado temporal estrictamente ordenado; eventos pueden solaparse si son compatibles. No estados intermedios ocultos necesarios para resolver; intervalo criminal delimitado por información obtenible. Distancia mínima BFS distinta de recorrido real documentado. CrimeTruth exactamente uno para MIS-001, culpable entre sospechosos, lugar del crimen independiente del hallazgo. Hechos y eventos con procedencia causal verificable, sin ciclos causales imposibles. Hash canónico incluye hechos, artefactos, instancias y parámetros privados sellados; excluir progreso presente. No regenerar verdad al cargar.
 
 ## 5. Personajes, relaciones e intereses
 | Entidad | Atributos |
@@ -90,10 +92,10 @@ KnowledgeRecord puede representar percepción, memoria, rumor, inferencia o apre
 | BoardHypothesis | board_id, assignments:Map<suspect_id,cell_id>, victim_hypothesis?, revision |
 | VictimHypothesis | location_cell_id?, life_status (alive/dead/unknown) |
 | PlayerHypotheses | board_hypotheses, crime_hypothesis, secondary_hypotheses, notes |
-| CrimeHypothesis | culprit_id?, time_state_or_interval?, location_cell_id?, method_id?, motive_id?, supporting_evidence_ids |
+| CrimeHypothesis | culprit_id?, time_state_or_interval?, location_cell_id?, method_id?, motive_id? |
 | SecondaryHypothesis | id, proposition, supporting_evidence_ids, note? |
 
-Estado histórico 0:1 tablero en modelo inicial; número de tableros variable, no uno obligatorio por estado. Completo = todos los sospechosos asignados a celdas válidas sin duplicar fila/columna/celda; no significa correcto. Hipótesis de víctima opcional e independiente. Guardar borradores incompletos; rechazar solo violaciones públicas al confirmar tablero. No consultar verdad para avisos, desbloqueos ni ayudas. Los tableros incluidos deben estar completos antes de confirmar veredicto; no exigir reconstrucción de estados sin tablero. La unicidad se prueba conjuntamente sobre posiciones exigidas y resultado criminal, no sobre detalles irrelevantes.
+Estado histórico 0:1 tablero en modelo inicial; número de tableros variable, no uno obligatorio por estado. Completo = todos los sospechosos asignados a celdas válidas sin duplicar fila/columna/celda; no significa correcto. Hipótesis de víctima opcional; si se coloca, debe respetar exclusividad de celda, fila y columna con sospechosos. Retirar libremente; no cuenta para completitud ni penalización. Guardar borradores incompletos; rechazar solo violaciones públicas al confirmar tablero. No consultar verdad para avisos, desbloqueos ni ayudas. Los tableros incluidos deben estar completos antes de confirmar veredicto; no exigir reconstrucción de estados sin tablero. La unicidad se prueba conjuntamente sobre posiciones exigidas y resultado criminal, no sobre detalles irrelevantes.
 
 ## 8. Artefactos y acertijos dinámicos
 Separar artefacto histórico, plantilla de interacción, instancia sellada, progreso y resultado. Un documento puede existir sin acertijo y participar en varias pruebas; una prueba puede abarcar varios estados o ninguno directamente. AC-20 es infraestructura, no instancia autónoma.
@@ -153,16 +155,16 @@ Acciones ilimitadas, contador no presupuesto; costes provisionales 1 entrevista/
 ## 11. Veredicto, revelación y carrera
 | Entidad | Atributos |
 |---|---|
-| VerdictSubmission | id, case_id, confirmed_revision, crime_hypothesis_snapshot, board_hypothesis_snapshots, evidence_links, public_disclosure_ids, no_accusation:Bool |
-| CaseResult | id, submission_id, outcome (complete/partial/insufficient/wrong/unresolved), dimension_scores, score_policy_version, total_score, private_reveal_ref |
+| VerdictSubmission | id, case_id, confirmed_revision, crime_hypothesis_snapshot, board_hypothesis_snapshots, discovered_evidence_snapshot_ids, public_disclosure_ids, no_accusation:Bool |
+| CaseResult | id, submission_id, outcome (complete/partial/insufficient/wrong/unresolved), dimension_scores, automatic_evidence_support_refs, score_policy_version, total_score, private_reveal_ref |
 | RevealProjection | result_id, chronology, position_comparisons, crime_explanation, undiscovered_secrets, evidence_explanations |
 | PublicDisclosure | id, authorized_assertion_ids, audience_ids, communicated_revision |
 | Epilogue | result_id, public_disclosure_ids, reaction_refs, localized_text_keys |
 | ScorePolicy | id, version, dimension_weights, thresholds, hint_penalty_policy, efficiency_policy |
-| CareerProfile | id, revision, reputation, fictional_balance, unlocked_mission_ids, applied_result_ids, statistics |
-| CareerResultEntry | result_id, case_id, mission_id, effective_seed, outcome, score, reputation_delta, fictional_fee |
+| CareerProfile | id, revision, reputation, unlocked_mission_ids, applied_result_ids, statistics |
+| CareerResultEntry | result_id, case_id, mission_id, effective_seed, outcome, score, reputation_delta |
 
-Una confirmación irreversible por partida; permitir campos desconocidos y no acusación. Resolución exige culpable correcto y justificación suficiente, independiente de puntuación. Dimensiones: veredicto, posiciones, evidencias, secundarios (incluye acertijos), conducta, eficiencia; pesos iniciales MOT-08 (40/25/15/10/5/5), suma 100, sin premio de eficiencia por acusación infundada. No penalizar pruebas inexistentes; tratamiento de acertijos opcionales y denominadores según MOTORES.md §9, calibración pendiente. Revelación privada completa solo tras confirmar; epílogo y NPC usan exclusivamente información comunicada o conocida. Carrera aplica cada result_id una vez, incluso tras recuperación; semillas repetidas son partidas distintas. Reputación no cambia verdad histórica de semilla explícita.
+Una confirmación irreversible por partida; permitir campos desconocidos y no acusación. Resolución exige culpable correcto y respaldo suficiente de evidencias descubiertas, evaluado automáticamente al confirmar, independiente de puntuación. No exigir redacción ni selección manual. Dimensiones: veredicto, posiciones, evidencias, secundarios (incluye acertijos), conducta, eficiencia; pesos iniciales MOT-08 (40/25/15/10/5/5), suma 100, sin premio de eficiencia por acusación infundada. No penalizar pruebas inexistentes; tratamiento de acertijos opcionales y denominadores según MOTORES.md §9, calibración pendiente. Revelación privada completa solo tras confirmar; epílogo y NPC usan exclusivamente información comunicada o conocida. Carrera aplica cada result_id una vez, incluso tras recuperación; semillas repetidas son partidas distintas. Reputación no cambia verdad histórica de semilla explícita.
 
 ## 12. Persistencia y versionado
 SaveEnvelope {schema_version, save_id, slot_id, profile_id, revision, created_at, saved_at, content_manifest, generator_version, rng_version, payload, checksum}. Payload incluye CaseInstance, HistoricalTruth completo, conocimiento inicial, estado presente, hipótesis, progreso instrumental, resultados y recibos, RNG por subflujo y versión de políticas. Perfil separado con reconciliación por result_id. Múltiples partidas, guardado manual y automático, copia anterior válida. Escribir candidato temporal, cerrar, releer, verificar esquema/checksum/referencias, preservar copia anterior, promover y verificar. Recuperación ante corrupción; versión futura protegida, no sobrescribir; migraciones sobre copia con validación y rollback. No asumir atomicidad universal de rename. Autosave tras transacciones relevantes y suspensión Android cuando posible. Checksum detecta corrupción, no protege de manipulación deliberada.
@@ -214,3 +216,7 @@ MD-01 IDs estables y agregados separados; MD-02 JSON versionado y clases tipadas
 
 ## 16. Seguimiento
 F2-T01, T02, T03, T04 y T04.1: cerradas por aprobación. F2-T05: elaborado, pendiente de revisión y aprobación. F2-T06 a T10: pendientes. No se modifican los archivos fuente aprobados en esta tarea.
+
+
+## Actualización por retrospectiva · 27/12/2026
+RET-002: celdas con coordenadas 0..8 en configuración inicial 9×9; aristas de pared impasables, sin consumir celda. RET-003: KnowledgeRecord de presencia recíproca por habitación/estado histórico; separar presencia de percepción de actividad y declaración. RET-004: ToolDefinition representa herramientas virtuales, nunca insumos físicos. OPT-001: contrato candidato GenerationDiagnostic {seed, configuration_fingerprint, content_version, generator_version, rng_version, stage, reason_code, status (proven_incompatible/budget_exhausted/indeterminate), constraint_refs}; caché de rechazo únicamente para incompatibilidad demostrada y clave íntegra coincidente. Esquema concreto y política de invalidación pendientes de TECH/prototipado. No exponer diagnósticos privados en UI.

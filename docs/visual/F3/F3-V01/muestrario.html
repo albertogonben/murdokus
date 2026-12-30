@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Murdokus · Muestrario de identidad</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --ink: #202a30;
+    --panel: #303d43;
+    --paper: #f2e8d5;
+    --charcoal: #302b25;
+    --brass: #c2a36b;
+    --petrol: #416a73;
+    --light-muted: #c3cbc8;
+    --dark-muted: #5c5448;
+    --light-line: #8c9798;
+    --dark-line: #82735f;
+    --light-alert: #e9a391;
+    --dark-alert: #7c3027;
+    --serif: "Source Serif 4", Georgia, serif;
+    --sans: "Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  body { margin: 0; background: var(--ink); color: var(--paper); font: 16px/1.5 var(--sans); }
+  main { inline-size: min(1120px, calc(100% - 64px)); margin-inline: auto; }
+  h1, h2, h3, p, figure, ul { margin: 0; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: 600; }
+  h1 { font-size: clamp(42px, 7vw, 82px); line-height: 1.02; letter-spacing: -.05em; }
+  h2 { font-size: clamp(25px, 4vw, 36px); line-height: 1.15; letter-spacing: -.025em; }
+  h3 { font-size: 24px; line-height: 1.25; }
+  .edition { letter-spacing: .12em; font-size: 13px; font-weight: 600; color: var(--brass); text-transform: uppercase; }
+  .masthead { padding-block: 42px 32px; border-block-end: 1px solid var(--light-line); }
+  .masthead h1 { margin-block: 10px 12px; }
+  .deck { max-inline-size: 52ch; color: var(--light-muted); font-size: 18px; }
+  section { padding-block: 32px; }
+  .section-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; margin-block-end: 20px; }
+  .section-head p { color: var(--light-muted); }
+  .references { display: grid; grid-template-columns: 1.05fr 1fr; gap: 16px; }
+  .paper { background: var(--paper); color: var(--charcoal); }
+  .register { min-block-size: 250px; padding: 26px 32px; display: grid; align-content: space-between; gap: 22px; }
+  .register header { border-block-start: 2px solid var(--dark-line); padding-block-start: 16px; }
+  .folio { color: var(--dark-muted); font-size: 14px; font-variant-numeric: tabular-nums; }
+  .register h3 { margin-block: 4px 12px; font-size: clamp(24px, 4vw, 39px); }
+  .register .annotation { border-inline-start: 3px solid var(--petrol); padding-inline-start: 12px; font-size: 15px; }
+  .threshold { min-block-size: 250px; position: relative; isolation: isolate; display: grid; align-content: end; overflow: hidden; background: var(--panel); }
+  .threshold::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(0deg, var(--ink) 4%, transparent 57%),
+      linear-gradient(110deg, transparent 56%, #c2a36b29 56% 61%, transparent 61%),
+      linear-gradient(90deg, #303d43 0 17%, #416a73 17% 36%, #202a30 36% 50%, #87724f 50% 63%, #c2a36b 63% 65%, #303d43 65% 100%);
+    z-index: -1;
+  }
+  .threshold figcaption { padding: 24px 24px 20px; background: linear-gradient(transparent, var(--ink) 34%); }
+  .caption { font-size: 14px; }
+  .threshold .caption { color: var(--light-muted); }
+  .register .caption { color: var(--dark-muted); }
+  .palette { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; list-style: none; padding: 0; }
+  .palette li { border: 1px solid var(--light-line); background: var(--panel); padding: 9px; }
+  .chip { display: block; block-size: 58px; background: var(--swatch); border: 1px solid var(--light-line); margin-block-end: 7px; }
+  .palette b, .palette code { display: block; }
+  .palette code { color: var(--light-muted); font-size: 13px; }
+  .devices { display: grid; grid-template-columns: 1.08fr 1fr; gap: 16px; }
+  .sample { padding: 22px; min-inline-size: 0; }
+  .sample--mobile { background: var(--panel); border: 1px solid var(--light-line); }
+  .sample .kicker { font: 600 14px/1.4 var(--sans); letter-spacing: .04em; }
+  .sample .type-display { margin-block: 8px 8px; }
+  .sample--pc .type-display { font: 600 36px/42px var(--serif); }
+  .sample--mobile .type-display { font: 600 28px/34px var(--serif); }
+  .sample--pc .body-copy { font-size: 17px; line-height: 26px; }
+  .sample--mobile .body-copy { font-size: 16px; line-height: 24px; }
+  .time { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .sample-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-block-start: 18px; }
+  .action { display: inline-flex; align-items: center; padding: 8px 14px; min-block-size: 40px; font-weight: 600; border: 1px solid currentColor; }
+  .action--paper { background: var(--petrol); color: var(--paper); border-color: var(--petrol); outline: 2px solid var(--petrol); outline-offset: 3px; }
+  .action--ink { background: var(--brass); color: var(--ink); border-color: var(--brass); outline: 2px solid var(--brass); outline-offset: 3px; }
+  .sample--mobile .action { min-block-size: 48px; }
+  .state-list { display: grid; grid-template-columns: 1fr 1fr; list-style: none; gap: 8px 16px; padding: 0; }
+  .state-list li { display: flex; gap: 11px; align-items: center; min-block-size: 50px; padding: 8px 12px; background: var(--panel); border: 1px solid var(--light-line); }
+  .state-list li.hypothesis { border-style: dashed; }
+  .state-list li.conflict { color: var(--light-alert); }
+  .state-list b { line-height: 1.25; }
+  .state-list small { color: var(--light-muted); font-size: 14px; font-weight: 400; margin-inline-start: 5px; }
+  .sign { display: grid; place-items: center; flex: 0 0 24px; block-size: 24px; color: var(--brass); font-family: var(--sans); font-size: 20px; }
+  .sign--document { color: var(--paper); background: var(--petrol); border: 1px solid var(--light-line); }
+  .sign--document::before { content: ""; inline-size: 11px; block-size: 15px; border: 2px solid currentColor; border-start-end-radius: 5px; }
+  .sign--speech { font-family: var(--serif); font-size: 30px; line-height: 1; }
+  .sign--hypothesis::before { content: ""; inline-size: 12px; block-size: 12px; border: 2px solid currentColor; transform: rotate(45deg); }
+  .sign--selection::before { content: ""; inline-size: 13px; block-size: 13px; border: 2px solid currentColor; outline: 1px solid currentColor; outline-offset: 3px; }
+  .sign--victim { border: 1px solid currentColor; font-size: 15px; }
+  .sign--warning { color: var(--light-alert); }
+  .sign--saved { position: relative; }
+  .sign--saved::before {
+    content: "";
+    inline-size: 15px;
+    block-size: 16px;
+    border: 2px solid currentColor;
+    border-start-end-radius: 4px;
+    background: linear-gradient(currentColor, currentColor) center 3px / 7px 2px no-repeat,
+                linear-gradient(currentColor, currentColor) center 8px / 7px 4px no-repeat;
+  }
+  footer { margin-block: 5px 34px; padding-block-start: 14px; border-block-start: 1px solid var(--light-line); color: var(--light-muted); font-size: 14px; }
+  @media (max-width: 720px) {
+    main { inline-size: calc(100% - 32px); }
+    .masthead { padding-block: 25px; }
+    .references, .devices { grid-template-columns: 1fr; }
+    .palette { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  @media (max-width: 480px) { .state-list { grid-template-columns: 1fr; } }
+  @media print {
+    * { print-color-adjust: exact; }
+    main { inline-size: 100%; }
+    figure, li, article { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header class="masthead">
+    <p class="edition">Murdokus · F3-V01</p>
+    <h1>Identidad visual</h1>
+    <p class="deck">Un expediente contemporáneo leído al anochecer. Tinta para operar, papel para leer.</p>
+  </header>
+
+  <section aria-labelledby="references">
+    <div class="section-head"><h2 id="references">Referencias originales</h2></div>
+    <div class="references">
+      <figure class="register paper">
+        <header>
+          <p class="folio">Muestra de registro · <span class="time">19:45</span></p>
+          <h3>Registro de una visita</h3>
+          <p class="annotation">Anotación · Revisar el margen.</p>
+        </header>
+        <figcaption class="caption">Papel de lectura, margen de procedencia y anotación diferenciada.</figcaption>
+      </figure>
+      <figure class="threshold">
+        <figcaption>
+          <h3>Umbral al anochecer</h3>
+          <p class="caption">Planos fríos y una franja de luz cálida.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section aria-labelledby="palette">
+    <div class="section-head"><h2 id="palette">Paleta</h2></div>
+    <ul class="palette">
+      <li><span class="chip" style="--swatch: var(--ink)"></span><b>Tinta</b><code>#202A30</code></li>
+      <li><span class="chip" style="--swatch: var(--panel)"></span><b>Panel</b><code>#303D43</code></li>
+      <li><span class="chip" style="--swatch: var(--paper)"></span><b>Papel</b><code>#F2E8D5</code></li>
+      <li><span class="chip" style="--swatch: var(--charcoal)"></span><b>Carbón</b><code>#302B25</code></li>
+      <li><span class="chip" style="--swatch: var(--brass)"></span><b>Latón</b><code>#C2A36B</code></li>
+      <li><span class="chip" style="--swatch: var(--petrol)"></span><b>Petróleo</b><code>#416A73</code></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="scale">
+    <div class="section-head"><h2 id="scale">Tipo y escala</h2><p>Source Serif 4 / Source Sans 3</p></div>
+    <div class="devices">
+      <article class="sample sample--pc paper">
+        <h3 class="kicker">PC · 1280 × 720</h3>
+        <p class="type-display">Revisión del expediente</p>
+        <p class="body-copy">¿Qué consta en el registro? <span class="time">07:08 / 19:45</span></p>
+        <div class="sample-actions"><span class="action action--paper">Consultar procedencia</span></div>
+      </article>
+      <article class="sample sample--mobile">
+        <h3 class="kicker">Android horizontal</h3>
+        <div lang="en">
+          <p class="type-display">Review case file</p>
+          <p class="body-copy">What does the record say? <span class="time">07:08 / 19:45</span></p>
+          <div class="sample-actions"><span class="action action--ink">View source</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section aria-labelledby="states">
+    <div class="section-head"><h2 id="states">Iconos y estados</h2><p>Forma y etiqueta para cada significado</p></div>
+    <ul class="state-list">
+      <li><span class="sign sign--document" aria-hidden="true"></span><b>Evidencia <small lang="en">Evidence</small></b></li>
+      <li><span class="sign sign--speech" aria-hidden="true">“</span><b>Declaración <small lang="en">Statement</small></b></li>
+      <li class="hypothesis"><span class="sign sign--hypothesis" aria-hidden="true"></span><b>Hipótesis <small lang="en">Hypothesis</small></b></li>
+      <li><span class="sign sign--selection" aria-hidden="true"></span><b>Seleccionado <small lang="en">Selected</small></b></li>
+      <li><span class="sign" aria-hidden="true">▤</span><b>Tablero completo <small lang="en">Board complete</small></b></li>
+      <li><span class="sign sign--victim" aria-hidden="true">V</span><b>Víctima opcional <small lang="en">Optional victim</small></b></li>
+      <li class="conflict"><span class="sign sign--warning" aria-hidden="true">⚠</span><b>Fila ocupada <small lang="en">Row occupied</small></b></li>
+      <li><span class="sign sign--saved" aria-hidden="true"></span><b>Avance guardado <small lang="en">Progress saved</small></b></li>
+      <li class="conflict"><span class="sign sign--warning" aria-hidden="true">⚠</span><b>Reintentar guardado <small lang="en">Retry saving</small></b></li>
+      <li><span class="sign" aria-hidden="true">⊏</span><b>Revelación privada <small lang="en">Private reveal</small></b></li>
+    </ul>
+  </section>
+  <footer>
+    Muestrario conceptual para revisión. Usa las fuentes instaladas y sus sustitutas locales.
+  </footer>
+</main>
+</body>
+</html>

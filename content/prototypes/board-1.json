@@ -1,0 +1,60 @@
+{
+  "schema_version": 2,
+  "catalog": {
+    "schema_version": 1,
+    "missions": [
+      {
+        "id": "FIX-003",
+        "version": "1",
+        "title_key": "fixture.title",
+        "synopsis_key": "fixture.synopsis",
+        "character_refs": ["FIX-V", "FIX-A", "FIX-B"],
+        "victim_ref": "FIX-V",
+        "suspect_refs": ["FIX-A", "FIX-B"]
+      }
+    ],
+    "characters": [
+      {"id": "FIX-V", "name": "Vera"},
+      {"id": "FIX-A", "name": "Alex"},
+      {"id": "FIX-B", "name": "Sam"}
+    ],
+    "localization": {
+      "es": {"fixture.title": "Prueba de paso", "fixture.synopsis": "Grafo sintético de prueba."},
+      "en": {"fixture.title": "Passage test", "fixture.synopsis": "Synthetic test graph."}
+    }
+  },
+  "mission_id": "FIX-003",
+  "scenario": {
+    "id": "FIX-SC-003",
+    "version": "1",
+    "width": 3,
+    "height": 3,
+    "cells": [
+      {"id": "A1", "row": 0, "column": 0, "traversable": true, "occupiable": true},
+      {"id": "A2", "row": 0, "column": 1, "traversable": true, "occupiable": true},
+      {"id": "A3", "row": 0, "column": 2, "traversable": false, "occupiable": false},
+      {"id": "B1", "row": 1, "column": 0, "traversable": true, "occupiable": true},
+      {"id": "B2", "row": 1, "column": 1, "traversable": true, "occupiable": false},
+      {"id": "B3", "row": 1, "column": 2, "traversable": true, "occupiable": true},
+      {"id": "C3", "row": 2, "column": 2, "traversable": true, "occupiable": true}
+    ],
+    "edges": [
+      {"from_cell": "A1", "to_cell": "A2", "traversal_allowed": false},
+      {"from_cell": "A1", "to_cell": "B1", "traversal_allowed": true},
+      {"from_cell": "B1", "to_cell": "A1", "traversal_allowed": true},
+      {"from_cell": "B1", "to_cell": "B2", "traversal_allowed": true},
+      {"from_cell": "B2", "to_cell": "B1", "traversal_allowed": true},
+      {"from_cell": "B2", "to_cell": "A2", "traversal_allowed": true},
+      {"from_cell": "A2", "to_cell": "B2", "traversal_allowed": true},
+      {"from_cell": "B2", "to_cell": "B3", "traversal_allowed": true}
+    ]
+  },
+  "state": {"id": "DEMO-1", "ordinal": 1, "minute": 10},
+  "board": {
+    "id": "BOARD-1",
+    "scenario_id": "FIX-SC-003",
+    "state_id": "DEMO-1",
+    "suspect_ids": ["FIX-A", "FIX-B"],
+    "public_rule_version": "1"
+  }
+}

@@ -1,20 +1,22 @@
 # Plan técnico de desarrollo — F2-T09
-Versión 0.2 · 25/12/2026 · Aprobado PT-01 a PT-10
+
+> Baseline oficial F2-RET · aprobada por el propietario el 30/12/2026 · revisión documental del 27/12/2026; se conserva la procedencia de las versiones originales. No autoriza F3.
+Versión 0.3 · 27/12/2026 · PT-01 a PT-10 ratificados, ajustes RET
 
 ## 1. Base y alcance
-F2-T01 a T08 aprobadas. Referencias: GDD v0.4, reglas v0.2, MIS-001 v0.2, arquitectura v0.2, acertijos dinámicos v0.1, modelo de datos v0.1, motores v0.2, dirección artística v0.2 y QA v0.2. F2-T10 deberá reconciliar versiones, referencias y empaquetado antes de iniciar código. No se ha creado repositorio ni ejecutado pruebas en esta tarea. Godot 4, GDScript tipado, Windows/Steam y Android horizontal, ES/EN, offline. Sin backend ni IA generativa en ejecución.
+F2-T01 a T08 aprobadas. Referencias: GDD v0.5 (F2-RET), reglas v0.3 (F2-RET), MIS-001 v0.2, arquitectura v0.2, acertijos dinámicos v0.1, modelo de datos v0.1, motores v0.2, dirección artística v0.2 y QA v0.2. F2-T10 se cerró por aprobación del propietario. La retrospectiva fue cerrada y la baseline F2-RET aprobada el 30/12/2026; no comenzar código hasta autorización expresa separada de F3-T01. No se ha creado repositorio ni ejecutado pruebas en esta tarea. Godot 4, GDScript tipado, Windows/Steam y Android horizontal, ES/EN, offline. Sin backend ni IA generativa en ejecución.
 
 ## 2. Secuencia y unidades de trabajo
 Cada fila es una unidad candidata, divisible por TECH si su alcance supera una sesión razonable. Las dependencias se expresan por orden dentro de cada fase salvo ramas explícitas. Cada fase requiere QA independiente sobre candidata identificada; no confundir cierre de tarea con aceptación de fase.
 
 | ID | Entregable | Dependencia | Aceptación mínima |
 |---|---|---|---|
-| F3-T01 | Repositorio, versión Godot fijada, estructura, AGENTS, CI headless | F2-T10 | Arranque y prueba reproducibles, sin secretos |
+| F3-T01 | Repositorio, versión Godot fijada, estructura, AGENTS, CI headless | Baseline F2-RET aceptada + autorización expresa | Arranque y prueba reproducibles, sin secretos |
 | F3-T02 | Contratos mínimos, catálogo y fixture público | T01 | IDs, esquema, carga y errores verificables |
-| F3-T03 | Grafo, obstáculos, BFS y reglas públicas | T02 | Casos frontera y distancias verificadas |
+| F3-T03 | Grafo, obstáculos, BFS y reglas públicas | T02 | 9×9, paredes en aristas, casos frontera y distancias verificadas |
 | F3-T04 | CSP espacial conjunto y unicidad | T03 | Cero/una/varias/indeterminada; comparación con enumerador independiente |
-| F3-T05 | Tablero provisional y proyección pública | T04 | Colocación, retirada, anotación, cambio de momento sin fuga |
-| F3-T06 | AC-01 superposición | T02 | Revelación instrumental, tolerancias, ratón/tacto |
+| F3-T05 | Tablero provisional y proyección pública | T04 | Colocación/retirada de ocho sospechosos y víctima opcional con exclusividad pública; anotación y cambio de momento sin fuga |
+| F3-T06 | AC-01 superposición | T02 | Revelación instrumental íntegramente digital, tolerancias, ratón/tacto |
 | F3-T07 | AC-02 comparación | T02 | Diferencias semánticas y zoom |
 | F3-T08 | AC-05 impresiones | T02 | Cobertura y alternativa accesible |
 | F3-T09 | Integración mínima y prueba Android | T05–T08 | Prototipos ejecutables, ES/EN de prueba, métricas |
@@ -27,22 +29,22 @@ Cada fila es una unidad candidata, divisible por TECH si su alcance supera una s
 | F5-T02 | Navegación, habitaciones y expediente | T01 | Acceso libre, búsqueda y notas |
 | F5-T03 | Entrevistas y cartas manuales | T02 | Temas, condiciones, decisiones y consecuencias |
 | F5-T04 | Reconstrucción y mesa de trabajo integradas | T03 | Todos los tableros accesibles; secundarios opcionales |
-| F5-T05 | Veredicto, revelación y puntuación | T04 | Parcial/incorrecto/justificado; privacidad |
+| F5-T05 | Veredicto, revelación y puntuación | T04 | Parcial/incorrecto/justificado con respaldo automático, sin texto ni selección probatoria obligatoria; privacidad |
 | F5-T06 | Guardado local y recuperación | T05 | Manual/auto, fallos y reanudación |
 | F5-T07 | Partida completa y pruebas humanas | T06 | Flujo completo y registro de fricción |
 | F6-T01 | Rasgos, relaciones e intereses | F5 QA | Límites, asimetría y secretos |
-| F6-T02 | Percepción, conocimiento y testimonios | T01 | Procedencia, errores y mentiras causales |
+| F6-T02 | Percepción, conocimiento y testimonios | T01 | Presencia recíproca en habitación, procedencia, errores y mentiras causales |
 | F6-T03 | Utility AI y diálogo contextual | T02 | Repetición estable, cambios justificados |
 | F6-T04 | Cartas dinámicas y protección de rutas | T03 | Efectos tipados y sin alteración histórica |
 | F6-T05 | Integración sobre historia manual | T04 | Simulación consistente, sin bloqueo sistémico |
 | F7-T01 | PRNG y subflujos versionados | F6 QA | Vectores, determinismo multiplataforma |
-| F7-T02 | Gramática narrativa y planificación causal | T01 | Candidatos compatibles, retroceso acotado |
+| F7-T02 | Gramática narrativa y planificación causal | T01 | Candidatos compatibles, filtros previos demostrables, retroceso acotado |
 | F7-T03 | Realización espacial y compilación de pistas | T02 | Solución pública única |
 | F7-T04 | Planificación de artefactos y acertijos | T03 | Compatibilidad y dependencias |
 | F7-T05 | Validación independiente y sellado | T04 | Rechazo de ambiguos e indeterminados |
-| F7-T06 | Orquestación, reintentos y fallback | T05 | Semilla explícita reproducible, alternativa trazable |
+| F7-T06 | Orquestación, reintentos y fallback | T05 | Semilla explícita reproducible, diagnóstico/versionado de rechazos, alternativa trazable |
 | F7-T07 | Lotes y diversidad | T06 | 100 semillas exploratorias, luego lotes QA hasta 1000 según coste |
-| F8-T01 | Despacho, selección de casos y carrera | F7 QA | Perfil, resultados idempotentes, historial |
+| F8-T01 | Despacho, selección de casos y carrera | F7 QA | Perfil sin dinero, puntuación/reputación, resultados idempotentes, historial |
 | F8-T02 | Integración y migraciones de partidas | T01 | Múltiples partidas, recuperación y versiones |
 | F8-T03 | Accesibilidad, localización y rendimiento | T02 | Windows/Android reales, offline, ES/EN |
 | F8-T04 | MVP y pruebas humanas de rejugabilidad | T03 | Candidata completa, métricas y QA |
@@ -68,3 +70,7 @@ No desarrollar ahora nuevas misiones, multijugador, backend, doblaje completo, e
 PT-01 secuencia de fases; PT-02 historia manual antes de procedural; PT-03 unidades de trabajo y dependencias; PT-04 rama por fase y commits por tarea; PT-05 QA independiente y PR tras puerta; PT-06 documentación y skills ligeras; PT-07 medición de coste y reestimación; PT-08 arte definitivo tras MVP funcional; PT-09 aceptación humana temprana y global; PT-10 no iniciar código antes de F2-T10 y autorización.
 
 Ratificación expresa sin observaciones. F2-T09 cerrada. F3 requiere cierre de F2-T10 y autorización independiente.
+
+
+## Actualización por retrospectiva · 27/12/2026
+Se conservan 42 unidades y QA independiente; no añadir fase de desarrollo ni adelantar generación completa. OPT-001: contratos pequeños cuando sean necesarios y evaluación integral F7; comparar eficacia y descartes y no fijar tasa de éxito antes de mediciones. F3 permanece no autorizado.

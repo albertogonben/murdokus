@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "catalog": {
+    "schema_version": 1,
+    "missions": [
+      {
+        "id": "FIX-001",
+        "version": "1",
+        "title_key": "mission.title",
+        "synopsis_key": "mission.synopsis",
+        "character_refs": [
+          "FIX-V",
+          "FIX-A",
+          "FIX-B"
+        ],
+        "victim_ref": "FIX-V",
+        "suspect_refs": [
+          "FIX-A",
+          "FIX-B"
+        ]
+      }
+    ],
+    "characters": [
+      {
+        "id": "FIX-V",
+        "name": "Vera"
+      },
+      {
+        "id": "FIX-A",
+        "name": "Alex"
+      },
+      {
+        "id": "FIX-B",
+        "name": "Sam"
+      }
+    ],
+    "localization": {
+      "es": {
+        "mission.title": "Reconstrucción de prueba",
+        "mission.synopsis": "Escenario sintético de dos por dos."
+      },
+      "en": {
+        "mission.title": "Test reconstruction",
+        "mission.synopsis": "Synthetic two-by-two scenario."
+      }
+    }
+  },
+  "mission_id": "FIX-001",
+  "scenario": {
+    "id": "FIX-SC",
+    "version": "1",
+    "width": 2,
+    "height": 2,
+    "cells": [
+      {
+        "id": "A1",
+        "row": 0,
+        "column": 0,
+        "traversable": true,
+        "occupiable": true
+      },
+      {
+        "id": "A2",
+        "row": 0,
+        "column": 1,
+        "traversable": false,
+        "occupiable": false
+      },
+      {
+        "id": "B1",
+        "row": 1,
+        "column": 0,
+        "traversable": true,
+        "occupiable": true
+      },
+      {
+        "id": "B2",
+        "row": 1,
+        "column": 1,
+        "traversable": true,
+        "occupiable": true
+      }
+    ]
+  },
+  "state": {
+    "id": "FIX-ST",
+    "ordinal": 0,
+    "minute": 0
+  },
+  "board": {
+    "id": "FIX-BD",
+    "scenario_id": "FIX-SC",
+    "state_id": "FIX-ST",
+    "suspect_ids": [
+      "FIX-A",
+      "FIX-B"
+    ],
+    "public_rule_version": "1"
+  }
+}

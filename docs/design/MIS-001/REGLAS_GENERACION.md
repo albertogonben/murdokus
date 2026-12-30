@@ -1,7 +1,9 @@
 # MIS-001 — Compatibilidad y generación
 
+> Baseline oficial F2-RET · aprobada por el propietario el 30/12/2026 · revisión documental del 27/12/2026; se conserva la procedencia de las versiones originales. No autoriza F3.
+
 **Versión:** 0.2 · F2-T04.1 · 25/12/2026  
-**Estado:** diseño aprobado; copia reconciliada F2-T10, pendiente de aceptación del paquete. No implementado.
+**Estado:** diseño ratificado en retrospectiva; baseline oficial F2-RET aprobada el 30/12/2026. No implementado.
 
 Trazabilidad: RF-GEN-001 a RF-GEN-012, RF-MIS-001 a RF-MIS-007, RF-ESP-008, RF-ESP-014, RF-VAL-001 a RF-VAL-003.
 
@@ -36,6 +38,10 @@ Predicados son propuestas de contenido, no combinaciones validadas. Para cada ca
 Misma semilla/configuración/versión reproduce historia inicial; historial solo selecciona nuevas semillas. Decisiones posteriores pueden variar investigación, nunca pasado. No se exige distribución uniforme. Calidad narrativa y diversidad se revisan también por humanos. No hay presupuesto máximo de acciones; validar ruta viable y protección frente a cartas/reacciones. Ninguna solución puede depender de conocer fiabilidad interna. Solver y generador separados; algoritmos detallados en F2-T06. No existe aún banco de alternativas validadas.
 
 ## Consolidación F2-T04.1 — decisiones aprobadas
-Los estados históricos (6–10 como referencia de MIS-001) y las pruebas jugables son conceptos distintos. Un estado puede tener murdoku, acertijos, ambos o investigación sin prueba independiente. El número de pruebas no es fijo. Los murdokus siguen siendo la mecánica principal de reconstrucción espacial; conservar sus reglas públicas y unicidad de las posiciones exigidas. Toda deducción criminal esencial debe ser demostrable mediante evidencias obtenibles, incluso cuando no se presente un tablero para un estado. No exigir reconstruir posiciones irrelevantes ocultas. Todos los tableros efectivamente incluidos deben estar accesibles y completos según reglas públicas antes de confirmar; los acertijos instrumentales no son una lista obligatoria de tareas: sus resultados esenciales deben ser alcanzables, y se admite veredicto parcial. Esta interpretación de cierre fue ratificada expresamente en F2-T04.1. No validar hipótesis criminales ni posiciones antes del veredicto. Los resultados instrumentales observables sí pueden confirmarse inmediatamente, sin certificar la veracidad de lo revelado. Catálogo y contratos en ACERTIJOS_DINAMICOS.md. Las pruebas no modifican el pasado.
+Los estados históricos y las pruebas jugables son conceptos distintos (6–10 murdokus como referencia inicial revisable de MIS-001). Un estado puede tener murdoku, acertijos, ambos o investigación sin prueba independiente. El número de pruebas no es fijo. Los murdokus siguen siendo la mecánica principal de reconstrucción espacial; conservar sus reglas públicas y unicidad de las posiciones exigidas. Toda deducción criminal esencial debe ser demostrable mediante evidencias obtenibles, incluso cuando no se presente un tablero para un estado. No exigir reconstruir posiciones irrelevantes ocultas. Todos los tableros efectivamente incluidos deben estar accesibles y completos según reglas públicas antes de confirmar; los acertijos instrumentales no son una lista obligatoria de tareas: sus resultados esenciales deben ser alcanzables, y se admite veredicto parcial. Esta interpretación de cierre fue ratificada expresamente en F2-T04.1. No validar hipótesis criminales ni posiciones antes del veredicto. Los resultados instrumentales observables sí pueden confirmarse inmediatamente, sin certificar la veracidad de lo revelado. Catálogo y contratos en ACERTIJOS_DINAMICOS.md. Las pruebas no modifican el pasado.
 
 MIS-001: candidatos instrumentales únicamente si existen artefactos y causas compatibles (contrato con versiones, plantilla de lectura, bloc con marcas). F4 definirá una historia manual sin fijar ahora culpable ni pruebas concretas. Validar acceso, resultado, coherencia, localización y ausencia de spoilers; probar ruta con hipótesis erróneas.
+
+
+## Actualización por retrospectiva · 27/12/2026
+OPT-001: aplicar precondiciones y filtros baratos de personalidad/contexto, compatibilidad causal, temporal y espacial; retroceder al nivel responsable. Registrar configuración, versiones, semilla, etapa y motivo de rechazo. No confundir agotamiento de presupuesto con imposibilidad; no sustituir la validación independiente. No desarrollar antes de F7 salvo contratos/prototipos ya previstos.

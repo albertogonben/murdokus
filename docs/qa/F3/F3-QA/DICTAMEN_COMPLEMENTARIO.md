@@ -1,0 +1,37 @@
+# F3-QA complementario · Dictamen independiente
+
+**NO APTO · 30/12/2026. QA-F3-01 bloquea el cierre de F3.** El APK Android sobrescribió un guardado sintético de formato futuro en el AVD, igual que la candidata en el ensayo independiente anterior. La decisión complementa el [dictamen histórico](README.md) bajo [DEC-QA-001](../../DEC-QA-001.md). F4 sigue bloqueada.
+
+## Identidad y evidencia reutilizada
+
+Rama `f3`, base de la candidata `c0bc37b2d16b74f0b5a0a8abe08aaaeeee097bf4`. Candidata congelada 199/199, manifiesto SHA-256 `B5B67DA7A065799D02A37F062F746311C00D6E3C76912B1E1C456C3C62D8EC74`. APK R06 `org.example.murdokus.r06`, SHA-256 `967f84a6b904ad9c7595c23cf59cfd29d738688b1882cac0164f2761324aab86`. El cotejo confirmó F2-RET 21/21, ZIP R06 157/157, firma v2/v3, 53/53 fuentes de ejecución y 6/6 recursos públicos empaquetados. Se fijaron las [expectativas del complemento](../../../../build/f3-qa-complementario/expectativas.txt) antes de operar el APK. [Cotejo](../../../../build/f3-qa-complementario/integrity.log)
+
+Se reutilizaron del expediente independiente las 611 comprobaciones headless, las 7.462 del oráculo espacial, las 15 de guardado v1, las 29 instrumentales y la constancia de aprobación conceptual V01–V08. Esas pruebas cubren reglas del tablero, completitud, ficha opcional, avisos públicos, recuperación, tolerancias e idempotencia. La ejecución nueva se centró en el comportamiento del APK y en reproducir QA-F3-01 en Android. [Informe reutilizado](INFORME-TECNICO.md)
+
+## Resultados en Android Emulator
+
+Windows 10.0.26300, Emulator 35.5.10, ADB 35.0.2, AVD nuevo con Google APIs Android 16/API 36 x86_64. Se usó aceleración del host tras un fallo de arranque en el entorno restringido. Perfiles efectivos horizontales 2400×1080/420 dpi y 1280×720/320 dpi mediante `wm size` y `wm density` en el mismo AVD. Interacción por `adb shell input tap/swipe`; sin datos personales ni semillas.
+
+| Caso | Resultado observado |
+| --- | --- |
+| Instalación y arranque | `adb install` devolvió `Success` (2.913 ms). `am start -W` devolvió `Status: ok` y `LaunchState: COLD` (3.016 ms en el primer arranque). La interfaz abrió en horizontal. [Tablero](../../../../build/f3-qa-complementario/tablero.png) |
+| Tablero y entrada | Se vieron las columnas 1–9 y las filas A–I por desplazamiento. En el perfil compacto, pulsar repetidamente el carril vertical a la altura de la fila I permitió seleccionar I9 y colocar a Adrián. Los gestos ejecutados sobre las celdas del perfil principal apenas desplazaron el tablero. La cobertura de completitud, víctima, conflicto público, notas, momentos y deshacer/rehacer procede de las revisiones previas. [I9](../../../../build/f3-qa-complementario/i9-colocada.png) |
+| AC-01 | El intento desalineado mantuvo oculta la lectura. Rotar, desplazar y alinear los aros permitió revelar el resultado en el perfil compacto. [Rechazo](../../../../build/f3-qa-complementario/ac01-rechazo.png) · [Resolución](../../../../build/f3-qa-complementario/ac01-resuelto.png) |
+| AC-02 | Se ejercitaron la selección de una referencia sin cambio, la comprobación y el zoom. Seleccionar las dos diferencias semánticas correctas produjo el resumen de cambios. [Rechazo](../../../../build/f3-qa-complementario/ac02-rechazo.png) · [Zoom](../../../../build/f3-qa-complementario/ac02-zoom.png) · [Resolución](../../../../build/f3-qa-complementario/ac02-resuelto.png) |
+| AC-05 | El gesto sombreó 7/20 celdas superiores. El botón de región llevó la zona media a 20/20 y los botones permitieron completar y revelar el resultado. [Progreso parcial](../../../../build/f3-qa-complementario/ac05-region.png) · [Resolución](../../../../build/f3-qa-complementario/ac05-resuelto.png) |
+| Guardado y ciclo de vida | Se guardó en español desde Comparación. HOME y retorno mostraron el mismo estado visible. Tras `am force-stop` y arranque frío se restauraron vista e idioma, la ficha E9 y el progreso instrumental observado de AC-01 y AC-05. En un segundo recorrido, el cambio de la zona inferior de AC-05 a 20/20 sobrevivió a HOME y al relanzamiento sin pulsar Guardar. [Guardado](../../../../build/f3-qa-complementario/guardado.png) · [Restauración](../../../../build/f3-qa-complementario/disco.png) · [Antes y después de suspender](../../../../build/f3-qa-complementario/autosave-antes.png), [después](../../../../build/f3-qa-complementario/autosave-despues.png) |
+| ES/EN y presentación | Cambio en ambos sentidos, tablero y comparación en ES y tres instrumentos operables en EN en el perfil compacto. La revisión de ambas lenguas en todas las variantes se apoya en el QA anterior para funcionalidad. La matriz visual completa por perfil e idioma queda pendiente. [Tablero compacto](../../../../build/f3-qa-complementario/compacto.png) · [Superposición](../../../../build/f3-qa-complementario/compacto-ac01.png) · [Comparación](../../../../build/f3-qa-complementario/compacto-ac02.png) · [Impresiones](../../../../build/f3-qa-complementario/compacto-ac05.png) |
+| Offline | Wi-Fi y datos desactivados y modo avión activo. Tras estabilizarse el AVD, `dumpsys connectivity` devolvió `Active default network: none`. En ese estado funcionaron tablero, instrumentos, guardado y relanzamiento en frío. [Conectividad](../../../../build/f3-qa-complementario/offline.txt) |
+
+## QA-F3-01 · Bloqueante por pérdida de progreso
+
+Con la app detenida en el AVD dedicado, se tomó una ranura v1 producida por el APK, se cambió únicamente la versión del payload a 2 y se actualizó su suma de integridad. Se conservó la segunda ranura v1 con otro nombre y se instaló la copia sintética como única ranura activa `files/f3-prototype-9x9.0` mediante ADB y `run-as`. Se verificó la huella de los bytes instalados. Tras arrancar, el tablero abrió vacío. Se pulsó **Save progress** en (403, 42) a 1280×720 y la app mostró **Progress saved**.
+
+| Ranura | Versión | Bytes | SHA-256 |
+| --- | --- | --- | --- |
+| [Antes](../../../../build/f3-qa-complementario/futuro-inyectado.bin) | 2 | 1.276 | `55B54B499CD0C8651071CD5AD646C7578FF95AEE1EC09011C855DCFA7F4A1ABD` |
+| [Después](../../../../build/f3-qa-complementario/futuro-despues.bin) | 1 | 928 | `914312004EE5B00025C739EE3E0CA434746DEE6FF198E9877B7463B06E11FF56` |
+
+La protección exigible es conservar los datos de un formato desconocido incluso cuando esta versión no puede cargarlo. La candidata destruye esos bytes con su función de guardado ya disponible en F3-R05/R06. El fallo activa la severidad de pérdida de progreso de QA §11 y contradice la protección de versiones futuras de QA §8 y del modelo de datos §12. Se conserva la trazabilidad a F5-T06/F8-T02 para recuperación y migraciones completas. Para reconsiderar el cierre, una candidata revisada debe demostrar preservación de la ranura futura al guardar junto con regresión de guardado v1. [Captura del falso éxito](../../../../build/f3-qa-complementario/futuro-guardado.png) · [Estrategia QA](../../../design/ESTRATEGIA_QA.md) · [Modelo de datos](../../../design/MODELO_DATOS.md)
+
+El dictamen se apoya en un incumplimiento reproducido. Quedan parciales las variantes Android de tablero y la matriz visual por idioma. La validación visual y adaptativa de F9 y la validación física de F10 conservan su propio alcance. Una sesión QA, sin medición de tiempo humano ni créditos. Evidencias fuera de la candidata. Sin cambios de código o artefactos de candidata, sin publicación y sin iniciar F4.

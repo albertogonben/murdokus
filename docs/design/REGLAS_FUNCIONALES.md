@@ -1,8 +1,10 @@
 # Catálogo de reglas funcionales
 
-**Versión:** 0.2 · F2-T04.1 · 25/12/2026  
-**Estado:** diseño aprobado; copia reconciliada F2-T10, pendiente de aceptación del paquete. No implementado.
-**Fuente principal:** GDD v0.4 y decisiones M001-01 a M001-12; INC-001 a INC-008.
+> Baseline oficial F2-RET · aprobada por el propietario el 30/12/2026 · revisión documental del 27/12/2026; se conserva la procedencia de las versiones originales. No autoriza F3.
+
+**Versión:** 0.3 · retrospectiva F2 · 27/12/2026  
+**Estado:** diseño ratificado en retrospectiva; baseline oficial F2-RET aprobada el 30/12/2026. No implementado.
+**Fuente principal:** GDD v0.5 (F2-RET) y decisiones M001-01 a M001-12; INC-001 a INC-008.
 
 ## Convenciones
 
@@ -23,12 +25,13 @@ RF identifica requisitos canónicos; los identificadores históricos quedan como
 | RF-GEN-010 | **Historia manual.** Construir primera historia de referencia manual antes de automatizar generación completa. | — | — | Validar caso manual antes de avanzar a generación integral. |
 | RF-GEN-011 | **Crimen único.** No introducir nuevos delitos durante investigación. | — | — | Ejecutar cartas y acciones y verificar ausencia de nuevos delitos. |
 | RF-GEN-012 | **Calidad.** Priorizar diversidad narrativa real sobre número de combinaciones. | — | — | Revisión humana de variantes y métricas de repetición. |
+| RF-GEN-013 | **Prevención de fallos.** Filtrar incompatibilidades demostrables por etapas, registrar rechazos por semilla/configuración/versiones y mantener validador independiente. | RF-GEN-004, RF-GEN-007, RF-GEN-009 | Timeout no prueba imposibilidad; caché no altera semilla explícita. | Comparar generación con/sin filtros, verificar determinismo y ausencia de descartes falsos en fixtures. |
 ## Tiempo e investigación
 **Origen común:** GDD 04,06,13; M001-06; INC-001,007.
 | ID | Regla normativa | Dependencias | Excepciones / límites | Criterio de aceptación |
 |---|---|---|---|---|
 | RF-TEM-001 | **Relojes.** Separar tiempo histórico, contador de acciones y tiempo real. | RF-GEN-002 | — | Esperar o leer no altera historia ni contador. |
-| RF-TEM-002 | **Estados.** Entre 6 y 10 estados históricos como referencia; cantidad de pruebas variable. | RF-GEN-002 | — | Comprobar separación estado/prueba y ausencia de estados ocultos. |
+| RF-TEM-002 | **Estados.** Entre 6 y 10 murdokus como referencia, un estado por murdoku; estados documentados sin tablero posibles; cantidad total de pruebas variable. | RF-GEN-002 | — | Comprobar separación estado/prueba y ausencia de estados ocultos. |
 | RF-TEM-003 | **Intervalos.** Permitir intervalos variables y eventos en estados o transiciones. | RF-GEN-002 | — | Ordenar eventos y comprobar que ninguna deducción esencial exige posiciones intermedias no documentadas. |
 | RF-TEM-004 | **Anclas.** Combinar anclas fijas con acontecimientos dinámicos compatibles. | RF-GEN-002 | — | Comprobar orden causal y distinguir evento previsto de realizado. |
 | RF-TEM-005 | **Acciones.** Contabilizar acciones investigadoras con costes configurables sin presupuesto máximo. | RF-GEN-002 | El límite de intervenciones por sesión no es límite global. | Superar antiguo presupuesto sin bloqueo ni prórroga. |
@@ -42,18 +45,18 @@ RF identifica requisitos canónicos; los identificadores históricos quedan como
 | ID | Regla normativa | Dependencias | Excepciones / límites | Criterio de aceptación |
 |---|---|---|---|---|
 | RF-ESP-001 | **Escenario.** Estructura fija por misión con puertas, objetos y circunstancias variables. | RF-TEM-002 | — | Comparar geometría de todos los tableros; comprobar cambios permitidos. |
-| RF-ESP-002 | **Casillas.** Usar posiciones funcionales transitables; excluir paredes y mobiliario incompatible. | RF-TEM-002 | — | Rechazar colocación en casilla pública inválida. |
-| RF-ESP-003 | **Ocupación.** Cada sospechoso ocupa exactamente una casilla, con exclusividad por fila y columna. | RF-TEM-002 | Víctima excluida; varias personas por habitación. | Detectar duplicados y conflictos públicos; permitir varias personas por habitación. |
+| RF-ESP-002 | **Casillas.** Las paredes son límites/aristas entre casillas y no consumen casillas, filas ni columnas; el mobiliario incompatible puede impedir ocupar una casilla. | RF-TEM-002 | — | Rechazar colocación en casilla pública inválida. |
+| RF-ESP-003 | **Ocupación.** Cada sospechoso ocupa exactamente una casilla, con exclusividad por fila y columna. | RF-TEM-002 | Ficha de víctima opcional, si se coloca comparte exclusividad de casilla/fila/columna; varias personas por habitación. | Detectar duplicados y conflictos públicos; permitir varias personas por habitación. |
 | RF-ESP-004 | **Movimiento.** Desplazamiento ortogonal por conexiones transitables, considerando obstáculos y accesos. | RF-TEM-002 | — | Comprobar distancias en plano con pared y puerta. |
 | RF-ESP-005 | **Distancia.** Distinguir distancia mínima entre extremos y recorrido real documentado. | RF-TEM-002 | — | Un recorrido real de 10 no implica distancia mínima de 10 salvo prueba de ruta mínima. |
 | RF-ESP-006 | **Recorridos.** Registrar solo recorridos narrativamente relevantes, sin simular cada paso. | RF-TEM-002 | — | Comprobar que una pista de recorrido tiene soporte documental. |
-| RF-ESP-007 | **Visibilidad.** Depende de posiciones, obstáculos y circunstancias; compartir habitación no garantiza observar. | RF-TEM-002 | — | Probar dos personas en misma sala sin línea de visión. |
+| RF-ESP-007 | **Visibilidad.** Compartir habitación en un estado implica conocimiento recíproco de presencia. La observación de actividades y detalles depende de posiciones y circunstancias. | RF-TEM-002 | — | Probar presencia recíproca en misma sala incluso con obstáculo; no inferir actividades ni sinceridad. |
 | RF-ESP-008 | **Coherencia.** Satisfacer conjuntamente comportamiento, actividades, cronología y restricciones espaciales. | RF-TEM-002 | — | Rechazar posiciones válidas matemáticamente pero incompatibles con historia. |
 | RF-ESP-009 | **Dependencias.** Permitir restricciones temporales en ambas direcciones. | RF-TEM-002 | — | Deducir posición anterior desde evidencia posterior. |
 | RF-ESP-010 | **Edición.** Permitir editar tableros desbloqueados hasta veredicto; incluir fichas, notas, descartes y comparación. | RF-TEM-002 | — | Modificar una hipótesis previa sin penalización ni confirmación. |
 | RF-ESP-011 | **Completitud.** Completo significa todas las fichas colocadas conforme a reglas públicas, no acierto. | RF-TEM-002 | — | Completar tablero incorrecto sin revelar resultado. |
 | RF-ESP-012 | **Avisos.** Avisar solo infracciones de reglas públicas; no contrastar hipótesis con verdad oculta. | RF-TEM-002 | — | Colocar ficha incorrecta pero legal sin aviso de error. |
-| RF-ESP-013 | **Víctima.** Excluir víctima de fichas obligatorias; registro opcional idéntico por estado con ubicación y estado hipotético. | RF-TEM-002 | Registro de víctima opcional; ocupación real no se filtra. | Comparar interfaz antes y después de muerte sin filtraciones por ausencia o bloqueo oculto. |
+| RF-ESP-013 | **Víctima.** Ficha de víctima opcional, disponible uniformemente, con ubicación y estado hipotético. Si se coloca, respeta exclusividad pública junto a sospechosos. | RF-TEM-002 | Retirada libre; no afecta completitud, unicidad obligatoria ni penalización; ocupación real no se filtra. | Comparar interfaz antes y después de muerte sin filtraciones por ausencia o bloqueo oculto. |
 | RF-ESP-014 | **Unicidad.** Todas las posiciones exigidas tienen solución única global con evidencias obtenibles. | RF-TEM-002 | — | Solver independiente descarta segunda solución usando información justificable. |
 | RF-ESP-015 | **Catálogo.** Admitir habitación, exclusión, objeto, actividad, ocupación, zona, posición fija, distancia exacta/mínima/máxima/rango, dirección, distancia relativa, acceso, transición y recorrido documentado. | RF-TEM-002 | — | Validar cada tipo contra semántica y procedencia; excluir adyacencia directa entre sospechosos. |
 | RF-ESP-016 | **Proximidad.** Conversación o cercanía narrativa no determina automáticamente geometría exacta. | RF-TEM-002 | — | Una conversación no crea restricción de casillas contiguas. |
@@ -121,7 +124,7 @@ RF identifica requisitos canónicos; los identificadores históricos quedan como
 |---|---|---|---|---|
 | RF-VER-001 | **Preparación.** Revisión gratuita; todos los tableros completos conforme a reglas públicas antes de confirmar. | RF-ESP-011, RF-PIS-008 | — | Intentar confirmar con tablero incompleto y permitir completarlo sin coste. |
 | RF-VER-002 | **Conclusiones.** Culpable, momento o intervalo, lugar del crimen, método y motivación; admitir desconocido y no acusar. | RF-ESP-011, RF-PIS-008 | Se admite desconocido o ausencia de acusación. | Presentar veredicto parcial sin acusación. |
-| RF-VER-003 | **Justificación.** Vincular evidencias a conclusiones y valorar relevancia, no volumen. | RF-ESP-011, RF-PIS-008 | — | Comparar evidencia pertinente con selección indiscriminada. |
+| RF-VER-003 | **Justificación.** Evaluar automáticamente si las evidencias descubiertas respaldan las conclusiones seleccionadas; no exigir explicación escrita ni selección manual. | RF-ESP-011, RF-PIS-008 | — | Comparar mismo veredicto con conjuntos descubiertos suficiente e insuficiente; no consultar etiquetas privadas de fiabilidad. |
 | RF-VER-004 | **Confirmación.** Veredicto definitivo tras confirmación; no revelar verdad antes. | RF-ESP-011, RF-PIS-008 | — | Cancelar revisión sin revelar solución; confirmar y bloquear cambios evaluados. |
 | RF-VER-005 | **Resolución.** Separar resolución criminal de puntuación; culpable correcto y justificación suficiente necesarios. | RF-ESP-011, RF-PIS-008 | — | Acusación errónea con puntuación alta no cuenta resuelta. |
 | RF-VER-006 | **Desenlaces.** Completa, parcial, insuficiente, errónea o sin resolver. | RF-ESP-011, RF-PIS-008 | — | Probar las cinco categorías con casos de referencia; umbrales pendientes. |
@@ -130,7 +133,7 @@ RF identifica requisitos canónicos; los identificadores históricos quedan como
 | RF-VER-009 | **Epílogo.** Componer bloques preescritos según personalidad, relaciones, secretos y decisiones. | RF-ESP-011, RF-PIS-008 | — | Variar decisiones y comprobar consecuencias sin modificar pasado. |
 | RF-VER-010 | **Puntuación.** Evaluación multidimensional sobre 100, incluye eficiencia, posiciones, conclusiones, evidencias, secundarios y conducta. | RF-ESP-011, RF-PIS-008 | — | Verificar rango y que rapidez no bonifica acusación infundada; pesos iniciales según MOT-08, pendientes de calibración. |
 | RF-VER-011 | **Ayudas.** Penalización moderada y limitada, sin coste de turnos. | RF-ESP-011, RF-PIS-008 | — | Verificar contador intacto y penalización acotada según configuración. |
-| RF-VER-012 | **Carrera.** Reputación, estadísticas y honorarios ficticios; elección entre encargos. | RF-ESP-011, RF-PIS-008 | — | Finalizar caso y comprobar actualización persistente. |
+| RF-VER-012 | **Carrera.** Reputación, puntuación, estadísticas e historial; elección entre encargos; sin economía ficticia. | RF-ESP-011, RF-PIS-008 | — | Finalizar caso y comprobar actualización persistente. |
 | RF-VER-013 | **Progresión.** Reputación influye moderadamente en percepción y disponibilidad, sin resolver puzles. | RF-ESP-011, RF-PIS-008 | — | Comparar acceso y percepción sin revelar solución. |
 | RF-VER-014 | **Repeticiones.** Distinguir casos nuevos y repetidos en estadísticas. | RF-ESP-011, RF-PIS-008 | — | Repetir semilla y comprobar clasificación sin inflar nuevos casos. |
 ## Producto, interfaz y persistencia
@@ -164,16 +167,16 @@ RF identifica requisitos canónicos; los identificadores históricos quedan como
 |---|---|---|---|---|
 | RF-MIS-001 | **Contexto.** El último brindis: trigésimo aniversario del grupo de distribución alimentaria en Finca Valdés; anuncio de Alejandro y hallazgo antes de terminar velada. | RF-GEN-003, RF-ESP-003 | — | Comprobar anclas de introducción y cronología sin revelar variante. |
 | RF-MIS-002 | **Víctima.** Alejandro Valdés siempre víctima de asesinato; un único culpable, premeditado o impulsivo. | RF-GEN-003, RF-ESP-003 | — | Rechazar variante con otra víctima, otro tipo de crimen o varios culpables. |
-| RF-MIS-003 | **Reparto.** Ocho sospechosos: Adrián, Beatriz, Gabriel, Marina, Teresa, Hugo, Isabel y Nicolás. | RF-GEN-003, RF-ESP-003 | — | Verificar ocho fichas por tablero y víctima separada. |
+| RF-MIS-003 | **Reparto.** Ocho sospechosos: Adrián, Beatriz, Gabriel, Marina, Teresa, Hugo, Isabel y Nicolás. | RF-GEN-003, RF-ESP-003 | — | Verificar ocho fichas obligatorias y una ficha opcional de víctima con las mismas restricciones públicas. |
 | RF-MIS-004 | **Escenario.** Una planta y ocho zonas iniciales: biblioteca, despacho, salón, comedor, vestíbulo, cocina, terraza y jardín. | RF-GEN-003, RF-ESP-003 | — | Validar plano de referencia; geometría final pendiente de prototipo. |
-| RF-MIS-005 | **Cuadrícula.** 8×8 inicial revisable; 6–10 estados; tableros variables con ocho sospechosos. | RF-GEN-003, RF-ESP-003 | Dimensión inicial revisable mediante pruebas. | Comprobar ocho posiciones por tablero incluido y exclusividad por fila/columna. |
+| RF-MIS-005 | **Cuadrícula.** 9×9 inicial revisable; 6–10 murdokus como referencia inicial; estados documentados adicionales sin tablero permitidos; ocho sospechosos. | RF-GEN-003, RF-ESP-003 | Dimensión inicial revisable mediante pruebas. | Comprobar ocho posiciones por tablero incluido y exclusividad por fila/columna. |
 | RF-MIS-006 | **Hallazgo.** Lugar de hallazgo puede diferir del crimen; momento de muerte no revelado anticipadamente. | RF-GEN-003, RF-ESP-003 | — | Validar variante compatible y ausencia de filtraciones. |
 | RF-MIS-007 | **Referencia.** Identidades, edades, perfiles y valores base según GDD 05 y 07; vínculos detallados en F2-T03. | RF-GEN-003, RF-ESP-003 | — | Comparar datos con tablas GDD y expediente cuando exista. |
 ## Parámetros no normativos
 | Parámetro | Referencia inicial | Validación pendiente |
 |---|---|---|
 | Costes | Sesión, inspección, contraste externo: 1; reunión o comprobación compleja: 2; acciones gratuitas: 0 | Equilibrio y eficiencia |
-| Dificultad | 6/8/10 estados históricos; 4/5–6/7–8 secretos; 2/3/4–5 secundarios; 2–3/3–4/3–5 cartas | Partidas completas |
+| Dificultad | 6/8/10 murdokus orientativos; 4/5–6/7–8 secretos; 2/3/4–5 secundarios; 2–3/3–4/3–5 cartas | Partidas completas |
 | Cartas | 2–4 por seis tableros como referencia histórica | Frecuencia y efecto |
 | Evaluación | Veredicto 40, posiciones 25, evidencias 15, secundarios 10, conducta 5, eficiencia 5 | MOT-08; calibración pendiente |
 | Duración | Cerca de 60 minutos MIS-001, no límite | Medir tras integración |
@@ -195,7 +198,7 @@ RF identifica requisitos canónicos; los identificadores históricos quedan como
 ## Revisión de coherencia y pendientes
 - No se conserva presupuesto máximo de turnos, prórroga ni cierre forzado. El contador mide eficiencia y puede ordenar sucesos sin limitar la partida.
 - No se exige duración máxima ni se modifica el contenido antes de probarlo.
-- Víctima excluida de fichas, sin estados históricos intermedios ocultos ni adyacencia directa como pista.
+- Víctima opcional con exclusividad pública, sin estados históricos intermedios ocultos ni adyacencia directa como pista.
 - La unicidad debe demostrarse con información accesible, no solo con restricciones verdaderas conocidas por el motor.
 - Pendiente F2-T03: plano, fichas, relaciones, catálogo de secretos y compatibilidades concretas.
 - Pendiente F2-T04–06: semántica formal de pistas, algoritmo de generación y solver, prueba de accesibilidad en ramas dinámicas, determinismo multiplataforma.
@@ -204,7 +207,7 @@ RF identifica requisitos canónicos; los identificadores históricos quedan como
 - La trazabilidad histórica es por etapa y sección, no una equivalencia exhaustiva uno a uno de todos los identificadores antiguos. Revisar esta equivalencia en F2-T10 si se necesita conservar referencias antiguas.
 
 ## Consolidación F2-T04.1 — decisiones aprobadas
-Los estados históricos (6–10 como referencia de MIS-001) y las pruebas jugables son conceptos distintos. Un estado puede tener murdoku, acertijos, ambos o investigación sin prueba independiente. El número de pruebas no es fijo. Los murdokus siguen siendo la mecánica principal de reconstrucción espacial; conservar sus reglas públicas y unicidad de las posiciones exigidas. Toda deducción criminal esencial debe ser demostrable mediante evidencias obtenibles, incluso cuando no se presente un tablero para un estado. No exigir reconstruir posiciones irrelevantes ocultas. Todos los tableros efectivamente incluidos deben estar accesibles y completos según reglas públicas antes de confirmar; los acertijos instrumentales no son una lista obligatoria de tareas: sus resultados esenciales deben ser alcanzables, y se admite veredicto parcial. Esta interpretación de cierre fue ratificada expresamente en F2-T04.1. No validar hipótesis criminales ni posiciones antes del veredicto. Los resultados instrumentales observables sí pueden confirmarse inmediatamente, sin certificar la veracidad de lo revelado. Catálogo y contratos en ACERTIJOS_DINAMICOS.md. Las pruebas no modifican el pasado.
+Los estados históricos y las pruebas jugables son conceptos distintos (6–10 murdokus como referencia inicial revisable de MIS-001). Un estado puede tener murdoku, acertijos, ambos o investigación sin prueba independiente. El número de pruebas no es fijo. Los murdokus siguen siendo la mecánica principal de reconstrucción espacial; conservar sus reglas públicas y unicidad de las posiciones exigidas. Toda deducción criminal esencial debe ser demostrable mediante evidencias obtenibles, incluso cuando no se presente un tablero para un estado. No exigir reconstruir posiciones irrelevantes ocultas. Todos los tableros efectivamente incluidos deben estar accesibles y completos según reglas públicas antes de confirmar; los acertijos instrumentales no son una lista obligatoria de tareas: sus resultados esenciales deben ser alcanzables, y se admite veredicto parcial. Esta interpretación de cierre fue ratificada expresamente en F2-T04.1. No validar hipótesis criminales ni posiciones antes del veredicto. Los resultados instrumentales observables sí pueden confirmarse inmediatamente, sin certificar la veracidad de lo revelado. Catálogo y contratos en ACERTIJOS_DINAMICOS.md. Las pruebas no modifican el pasado.
 
 | ID | Regla | Aceptación propuesta |
 |---|---|---|
@@ -216,3 +219,7 @@ Los estados históricos (6–10 como referencia de MIS-001) y las pruebas jugabl
 | RF-AC-006 | Local, ratón y táctil; tolerancia y alternativas accesibles | Resolver sin precisión fina ni red |
 | RF-AC-007 | Prioridad superposición, comparación y revelación | Prototipos F3, integración F5/F7 |
 | RF-AC-008 | Persistir progreso y resultado sin duplicar efectos | Restaurar prueba y repetir comando |
+
+
+## Actualización por retrospectiva · 27/12/2026
+RET-004: todos los acertijos y herramientas se manipulan dentro del juego con ratón/tacto; ningún insumo físico. Se ratifica opción B de obligatoriedad. RET-005: exposición generada automáticamente por plantillas; preservar confidencialidad, separar evaluación privada del resultado público. Los pesos siguen provisionales. RET-001–006, OPT-001 y DEC-RET-001–003: ver RETROSPECTIVA_F2.md.

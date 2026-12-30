@@ -1,0 +1,223 @@
+msgid ""
+msgstr ""
+"Language: es\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "BOOT_READY"
+msgstr "Murdokus listo"
+
+msgid "BOARD_VICTIM_OPTION"
+msgstr "V · %s (opcional)"
+
+msgid "BOARD_LIFE_UNKNOWN"
+msgstr "Víctima · estado desconocido"
+
+msgid "BOARD_LIFE_ALIVE"
+msgstr "Víctima · viva (hipótesis)"
+
+msgid "BOARD_LIFE_DEAD"
+msgstr "Víctima · fallecida (hipótesis)"
+
+msgid "BOARD_LEGEND"
+msgstr "Gris: pared · Ámbar: puerta\nV: víctima · *: nota"
+
+msgid "BOARD_INVALID_HYPOTHESIS"
+msgstr "Hipótesis inválida"
+
+msgid "BOARD_ROOM_Z01"
+msgstr "Biblioteca"
+
+msgid "BOARD_ROOM_Z02"
+msgstr "Despacho"
+
+msgid "BOARD_ROOM_Z03"
+msgstr "Salón"
+
+msgid "BOARD_ROOM_Z04"
+msgstr "Comedor"
+
+msgid "BOARD_ROOM_Z05"
+msgstr "Vestíbulo"
+
+msgid "BOARD_ROOM_Z06"
+msgstr "Cocina"
+
+msgid "BOARD_ROOM_Z07"
+msgstr "Terraza"
+
+msgid "BOARD_ROOM_Z08"
+msgstr "Jardín"
+
+msgid "BOARD_TITLE"
+msgstr "Tablero de hipótesis"
+
+msgid "BOARD_MOMENT"
+msgstr "Minuto %d"
+
+msgid "BOARD_PLACE"
+msgstr "Colocar ficha"
+
+msgid "BOARD_REMOVE"
+msgstr "Retirar ficha"
+
+msgid "BOARD_NOTE"
+msgstr "Nota de la casilla"
+
+msgid "BOARD_SAVE_NOTE"
+msgstr "Guardar nota"
+
+msgid "BOARD_UNDO"
+msgstr "Deshacer"
+
+msgid "BOARD_REDO"
+msgstr "Rehacer"
+
+msgid "BOARD_COLUMN"
+msgstr "Col. %d"
+
+msgid "BOARD_ROW"
+msgstr "Fila %d"
+
+msgid "BOARD_PASSAGE"
+msgstr "Paso"
+
+msgid "BOARD_OBSTACLE"
+msgstr "Obstáculo"
+
+msgid "BOARD_HAS_NOTE"
+msgstr "Con nota"
+
+msgid "BOARD_PICK_CELL"
+msgstr "Selecciona una casilla"
+
+msgid "BOARD_CELL"
+msgstr "Casilla %s"
+
+msgid "BOARD_COMPLETE"
+msgstr "Hipótesis completa"
+
+msgid "BOARD_INCOMPLETE"
+msgstr "Hipótesis incompleta"
+
+msgid "BOARD_UNKNOWN_SUSPECT"
+msgstr "Ficha desconocida"
+
+msgid "BOARD_UNKNOWN_CELL"
+msgstr "Casilla desconocida"
+
+msgid "BOARD_BLOCKED"
+msgstr "La casilla no admite fichas"
+
+msgid "BOARD_DUPLICATE_CELL"
+msgstr "Casilla ocupada"
+
+msgid "BOARD_DUPLICATE_ROW"
+msgstr "Ya hay una ficha en esa fila"
+
+msgid "BOARD_DUPLICATE_COLUMN"
+msgstr "Ya hay una ficha en esa columna"
+
+msgid "AC_NOTE"
+msgstr "Nota de servicio"
+
+msgid "AC_INVENTORY"
+msgstr "Etiqueta de inventario"
+
+msgid "AC_LEFT"
+msgstr "Izquierda"
+
+msgid "AC_RIGHT"
+msgstr "Derecha"
+
+msgid "AC_UP"
+msgstr "Arriba"
+
+msgid "AC_DOWN"
+msgstr "Abajo"
+
+msgid "AC_ROTATE"
+msgstr "Girar 180°"
+
+msgid "AC_REVEAL"
+msgstr "Revelar lectura"
+
+msgid "AC_ALIGN"
+msgstr "Superpón los anillos a las marcas del mismo tamaño."
+
+msgid "AC_REVEALED"
+msgstr "Lectura revelada"
+
+msgid "AC_TRY_AGAIN"
+msgstr "Ajusta la posición o el giro y vuelve a comprobar."
+
+msgid "CMP_SMALLER"
+msgstr "Reducir"
+
+msgid "CMP_LARGER"
+msgstr "Ampliar"
+
+msgid "CMP_CHECK"
+msgstr "Comprobar"
+
+msgid "CMP_FIRST"
+msgstr "Registro inicial"
+
+msgid "CMP_SECOND"
+msgstr "Registro actualizado"
+
+msgid "CMP_PICK"
+msgstr "Marca los campos cuyo contenido cambia."
+
+msgid "CMP_OBSERVED"
+msgstr "Cambios observados"
+
+msgid "CMP_REVIEW"
+msgstr "Revisa la selección en ambos registros."
+
+msgid "IMP_TITLE"
+msgstr "Bloc de notas"
+
+msgid "IMP_PAUSE"
+msgstr "Pausar"
+
+msgid "IMP_RESUME"
+msgstr "Reanudar"
+
+msgid "IMP_TOP"
+msgstr "Zona superior"
+
+msgid "IMP_MIDDLE"
+msgstr "Zona central"
+
+msgid "IMP_BOTTOM"
+msgstr "Zona inferior"
+
+msgid "IMP_AREA"
+msgstr "%s · %d/%d"
+
+msgid "IMP_INSTRUCTIONS"
+msgstr "Sombrea el papel arrastrando o usando los botones de zona."
+
+msgid "IMP_REVEALED"
+msgstr "Impresión recuperada"
+
+msgid "F3_BOARD"
+msgstr "Tablero"
+
+msgid "F3_OVERLAY"
+msgstr "Superposición"
+
+msgid "F3_COMPARISON"
+msgstr "Comparación"
+
+msgid "F3_IMPRESSION"
+msgstr "Impresiones"
+
+msgid "F3_SAVE"
+msgstr "Guardar avance"
+
+msgid "F3_SAVED"
+msgstr "Avance guardado"
+
+msgid "F3_SAVE_FAILED"
+msgstr "No se pudo guardar el avance"

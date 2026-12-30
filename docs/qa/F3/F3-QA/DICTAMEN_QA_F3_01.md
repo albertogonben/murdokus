@@ -1,0 +1,27 @@
+# F3-QA · Dictamen independiente de la candidata QA-F3-01
+
+**APTO · 30/12/2026. QA-F3-01 queda verificado como corregido para esta candidata.** La revisión Android confirmó que el guardado protege una ranura futura tanto aislada como junto a una ranura v1. La regresión de guardado y recuperación v1 pasó. El dictamen permite solicitar la aceptación del propietario. F4 sigue bloqueada hasta aceptación, integración y autorización separada.
+
+## Identidad y método
+
+Rama `f3`, base Git `19b716a9f66daf8df3143811e9180fb822c6cfbf`. Manifiesto de 205 archivos `2BF0A1D3C13C6952B101C43BD1A41EBF2B72CC1755717782F2FBF0D0D29D3D33`. APK `org.example.murdokus.r06`, SHA-256 `776B68AA37C74DBD8B8B8FF5400C956C05C400705A43F94B23503C2F6645213E`. El cotejo incluyó copia congelada, ZIP de fuentes por huella, copia de exportación, firma v2/v3 y F2-RET 21/21. La única diferencia de ejecución frente al QA anterior fue `src/infrastructure/storage/prototype_progress_store.gd`. Proyecto, preset de exportación, contenido y demás fuentes de ejecución mantuvieron sus bytes. [Identidad de entrega](CANDIDATA_QA_F3_01.md) · [Cotejo](../../../../build/f3-qa-revision/integridad.txt)
+
+Expectativas fijadas antes de la ejecución. AVD nuevo, Android 16/API 36 x86_64, Android Emulator 35.5.10 y ADB 35.0.2 en Windows 10.0.26300, perfil horizontal 1280×720 a 320 dpi. Instalación con `adb install --no-incremental`, arranque inicial de 2.540 ms con `am start -W`, y ejecución con modo avión activo y sin red predeterminada. Se usaron exclusivamente dos ranuras sintéticas procedentes del ensayo anterior. Se aplicó la regresión selectiva de [DEC-QA-001](../../DEC-QA-001.md). [Expectativas](../../../../build/f3-qa-revision/expectativas.txt)
+
+## Casos ejecutados
+
+| Caso y oráculo | Resultado observado |
+| --- | --- |
+| QA-F3-01 con v2 sola. Con la app detenida, copiar el fixture v2 en `.0` mediante ADB y `run-as`. Arrancar, intentar guardar y volver a extraer la ranura. | Se abrió el tablero vacío y el guardado mostró «Could not save progress». La ranura v2 conservó sus 1.276 bytes, revisión 1 y SHA-256 `55B54B499CD0C8651071CD5AD646C7578FF95AEE1EC09011C855DCFA7F4A1ABD`. [Captura](../../../../build/f3-qa-revision/futura-manual.png) |
+| QA-F3-01 con v1 y v2. Mantener v2 en `.0` e instalar la ranura v1 previa en `.1`. Arrancar, cambiar ES a EN, enviar HOME, regresar y probar por separado el botón de guardado. | Se restauró Comparación en español desde v1. Al regresar se conservó el cambio a inglés en memoria y se mostró el rechazo. El guardado manual también se rechazó. Ambos archivos conservaron tamaño y huella tras cada intento. [Restauración v1](../../../../build/f3-qa-revision/mixta-inicio.png) · [Suspensión](../../../../build/f3-qa-revision/mixta-despues-home.png) · [Manual](../../../../build/f3-qa-revision/mixta-manual.png) |
+| v1 anterior y guardado manual. Limpiar los datos del paquete del AVD y copiar el guardado v1 del APK R06 anterior en `.0`. Abrir Impresiones, completar la zona inferior y guardar. | Restauró Comparación, español y el avance previo de Impresiones (7/20 superior, 20/20 central, 0/20 inferior). El guardado manual indicó éxito y escribió v1 revisión 2 en `.1`, preservando `.0`. [Avance anterior](../../../../build/f3-qa-revision/v1-instrumento.png) · [Guardado](../../../../build/f3-qa-revision/v1-manual.png) |
+| v1 por suspensión y relanzamiento. Cambiar a inglés, completar la zona superior, pulsar HOME y detener el proceso. | La suspensión escribió v1 revisión 3 en `.0` y dejó `.1` intacta. Tras el arranque en frío se restauraron Impresiones, inglés, cobertura completa y el resultado instrumental. [Relanzamiento](../../../../build/f3-qa-revision/v1-disco.png) |
+| v1 con última ranura truncada. Con el proceso detenido, sustituir `.0` por tres bytes y volver a abrir. Después, mover la ficha a I9, guardar y relanzar. | Recuperó la revisión 2 en español, con la zona superior a 7/20 y la inferior a 20/20. Su huella seguía intacta. La siguiente escritura sustituyó la ranura truncada por v1 revisión 3. La ficha de Adrián reapareció en I9 tras el arranque. [Recuperación](../../../../build/f3-qa-revision/v1-recuperado.png) · [Tablero restaurado](../../../../build/f3-qa-revision/v1-tablero-restaurado.png) |
+
+[Comparación de ranuras, versiones, revisiones y huellas](../../../../build/f3-qa-revision/ranuras.txt)
+
+## Regresión reutilizada y alcance del dictamen
+
+Se repitieron de forma independiente las 36 comprobaciones de integración sobre una copia de la nueva candidata. Se reutilizó la ejecución DEV de la suite completa (617) sobre ese mismo manifiesto y los contrastes independientes anteriores de plano, CSP, reglas públicas, instrumentos y presentación en las áreas sin cambios acreditados. El recorrido Android nuevo comprobó tablero, ES/EN, operación sin conexión y persistencia de los instrumentos ejercitados. La validación visual y adaptativa de F9 y la validación física de F10 conservan su propio alcance. [Integración independiente](../../../../build/f3-qa-revision/integracion.log) · [Suite DEV](../../../../build/f3-qa-fix/check.log) · [QA anterior y límites](DICTAMEN_COMPLEMENTARIO.md)
+
+La pérdida de datos reproducida en el APK anterior quedó resuelta en los dos escenarios que podían sobrescribir la ranura futura. No quedaron hallazgos mayores ni bloqueantes abiertos en el alcance revisado. Se conserva el dictamen anterior para el APK original. Una sesión QA, sin medición de tiempo humano ni créditos. Evidencia fuera de la candidata, sin cambios de código ni de artefactos congelados.

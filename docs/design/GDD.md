@@ -1,8 +1,10 @@
 # Game Design Document
 
+> Baseline oficial F2-RET · aprobada por el propietario el 30/12/2026 · revisión documental del 27/12/2026; se conserva la procedencia de las versiones originales. No autoriza F3.
+
 **Proyecto:** videojuego detectivesco (nombre comercial pendiente)  
-**Versión:** 0.4 · F2-T04.1  
-**Estado:** diseño aprobado; copia reconciliada F2-T10, pendiente de aceptación del paquete. No implementado.
+**Versión:** 0.5 · retrospectiva F2  
+**Estado:** diseño ratificado en retrospectiva; baseline oficial F2-RET aprobada el 30/12/2026. No implementado.
 **Fecha:** 25 de diciembre de 2026
 
 ## 01. Visión y objetivos
@@ -38,13 +40,13 @@ Escenario inicial de una planta: biblioteca, despacho, salón, comedor, vestíbu
 | Nicolás Romero | 57 | Empresario y amigo familiar; sociable, persuasivo y adaptable. |
 
 ## 06. Murdokus y reconstrucción temporal
-- Cuadrícula inicial 8 × 8, revisable; ocho sospechosos por tablero, uno por casilla, fila y columna. Varias personas pueden compartir habitación. Paredes y mobiliario incompatible no son posiciones válidas.
-- Entre seis y diez estados históricos, independientes de la cantidad de murdokus; intervalos variables según historia. Sin estados intermedios ocultos. Los acontecimientos pueden pertenecer a estados o transiciones, pero ninguna deducción esencial dependerá de posiciones intermedias no documentadas.
+- Cuadrícula inicial 9×9, revisable; ocho sospechosos por tablero, uno por casilla, fila y columna. Varias personas pueden compartir habitación. Las paredes son límites entre casillas (no consumen filas, columnas ni casillas); el mobiliario incompatible bloquea la ocupación.
+- Entre seis y diez murdokus como referencia inicial, cada uno vinculado a un estado histórico; estados adicionales documentados pueden no tener tablero; intervalos variables según historia. Sin estados intermedios ocultos. Los acontecimientos pueden pertenecer a estados o transiciones, pero ninguna deducción esencial dependerá de posiciones intermedias no documentadas.
 - Desplazamiento ortogonal por conexiones transitables, considerando obstáculos y puertas. Se distingue distancia mínima transitable de recorrido real; solo se registran recorridos intermedios narrativamente relevantes.
 - Pistas permitidas: habitación, exclusión, objeto, actividad, ocupación, zona, posición fija, distancia exacta/mínima/máxima/rango, dirección, distancia relativa, accesibilidad, transición y recorrido documentado. Sin adyacencia directa entre sospechosos. Una conversación o proximidad narrativa no determina automáticamente casillas.
 - Dependencias temporales bidireccionales. Desbloqueo por avance narrativo e investigación, nunca por exactitud. Tableros anteriores editables hasta el veredicto. Completo significa fichas colocadas, no solución correcta.
 - Avisos únicamente por infracciones de reglas públicas; no se contrastan hipótesis con la solución oculta. Herramientas: fichas, descartes, notas, comparación temporal, deshacer/rehacer y ayudas (estas dos últimas herramientas de edición se concretarán en UX).
-- Alejandro no es ficha obligatoria. Registro independiente idéntico en cada estado: ubicación y estado hipotético vivo/fallecido/desconocido, opcional y sin confirmación. La ocupación oculta de la víctima no puede filtrar su muerte.
+- Alejandro dispone de ficha opcional: si se coloca, respeta exclusividad por casilla, fila y columna junto a los ocho sospechosos. Su estado hipotético vivo/fallecido/desconocido se registra de modo uniforme, sin confirmación ni obligación de colocarla. La ocupación oculta de la víctima no puede filtrar su muerte.
 - Todas las posiciones exigidas tendrán solución única global. La identificación del crimen requiere además evidencias, no solo presencia espacial.
 
 ## 07. Personajes y simulación social
@@ -84,14 +86,14 @@ Universo escrito manualmente → personalidad efectiva → relaciones → intere
 Semillas reproducibles y compartibles con misma configuración y versión; la diversidad basada en el historial afecta a la selección de nuevas semillas, no a la reproducción de una semilla explícita (INC-008); la investigación posterior depende de decisiones. Solver independiente mediante satisfacción de restricciones, propagación y búsqueda con retroceso como enfoque inicial. Validar solución espacial única, crimen identificable, contradicciones resolubles y ruta de investigación viable sin depender de un límite de turnos. No usar la verdad oculta como premisa accesible al jugador. Comprobar también dificultad humana y una cadena deductiva basada en evidencias accesibles que permita resolver las contradicciones relevantes sin conocer la fiabilidad oculta (INC-002). La generación satisfará conjuntamente restricciones narrativas y espaciales; descartará configuraciones incompatibles sin forzar conductas arbitrarias (INC-003). Intentos limitados y alternativa previamente validada. Calidad y diversidad narrativa por encima del volumen de combinaciones. No se utiliza IA generativa en ejecución.
 
 ## 11. Veredicto y revelación
-Cierre exclusivamente voluntario; revisión gratuita antes de confirmar. Todos los tableros incluidos deben tener sus fichas colocadas, correctas o no. El desbloqueo progresivo no dependerá de acertar hipótesis ni de un presupuesto de turnos. Se garantizará una ruta para acceder a todos los tableros antes del veredicto (INC-001). Veredicto: culpable, estado o intervalo temporal, lugar, método, motivación y evidencias vinculadas a conclusiones. Se permite no acusar y declarar conclusiones desconocidas o no concluyentes, con impacto en la evaluación final (INC-005). La resolución exige culpable correcto y justificación suficiente, independientemente de la puntuación.
+Cierre exclusivamente voluntario; revisión gratuita antes de confirmar. Todos los tableros incluidos deben tener sus fichas colocadas, correctas o no. El desbloqueo progresivo no dependerá de acertar hipótesis ni de un presupuesto de turnos. Se garantizará una ruta para acceder a todos los tableros antes del veredicto (INC-001). Veredicto: culpable, estado o intervalo temporal, lugar, método, motivación. No se requiere redactar explicaciones ni seleccionar evidencias manualmente; al confirmar, el sistema evalúa automáticamente el respaldo de las evidencias descubiertas. Se permite no acusar y declarar conclusiones desconocidas o no concluyentes, con impacto en la evaluación final (INC-005). La resolución exige culpable correcto y justificación suficiente, independientemente de la puntuación.
 
-Reunión ilustrada de sospechosos y exposición del detective, seguida de revelación objetiva completa y privada para el jugador (INC-006). La exposición pública respeta las decisiones de confidencialidad, sin ocultar las pruebas necesarias para justificar una acusación. La revelación privada incluye comparación interactiva de tableros, cronología de víctima, contradicciones, secretos no descubiertos y explicación de las deducciones. Epílogo dinámico según personalidad, relaciones, secretos y decisiones. Bloques narrativos preescritos, sin IA generativa.
+Reunión ilustrada de sospechosos y exposición del detective generada por plantillas a partir de las conclusiones seleccionadas, seguida de revelación objetiva completa y privada para el jugador (INC-006). La exposición pública respeta las decisiones de confidencialidad, sin ocultar las pruebas necesarias para justificar una acusación. La revelación privada incluye comparación interactiva de tableros, cronología de víctima, contradicciones, secretos no descubiertos y explicación de las deducciones. Epílogo dinámico según personalidad, relaciones, secretos y decisiones. Bloques narrativos preescritos, sin IA generativa.
 
 Desenlaces: resolución completa, parcial, acusación insuficiente, acusación errónea y caso sin resolver. Evaluación multidimensional sobre 100. Base provisional aprobada MOT-08: veredicto 40 (culpable 16, motivo, momento, método y lugar 6 cada uno), posiciones 25, evidencias 15, secundarios 10, conducta 5, eficiencia 5. Fórmulas y umbrales sujetos a calibración conforme a MOTORES.md. No se premiará una acusación infundada por haber utilizado pocas acciones. Ayudas con penalización moderada y limitada, sin consumir turnos. Una acusación errónea nunca se considera resuelta aunque la puntuación sea alta.
 
 ## 12. Carrera profesional
-Reputación, estadísticas y honorarios ficticios. Elección entre varios encargos; reputación influye moderadamente en percepción inicial y disponibilidad, sin ventajas que resuelvan puzles. Utilidad de honorarios pendiente. Nuevas investigaciones, repetición por semilla, revisión de expediente y regreso al despacho. Repeticiones diferenciadas en estadísticas para evitar inflar resultados. Guardado manual y automático, varias partidas locales.
+Reputación, puntuación y estadísticas; sin dinero ni economía ficticia. Elección entre varios encargos; reputación influye moderadamente en percepción inicial y disponibilidad, sin ventajas que resuelvan puzles. Nuevas investigaciones, repetición por semilla, revisión de expediente y regreso al despacho. Repeticiones diferenciadas en estadísticas para evitar inflar resultados. Guardado manual y automático, varias partidas locales.
 
 ## 13. Dificultad y duración
 MIS-001: duración orientativa en torno a 60 minutos de juego completo, sin límite obligatorio. Una duración superior es admisible; se evaluará la experiencia completa una vez implementada antes de decidir ajustes de contenido o dificultad (INC-007). Tres dificultades seleccionables; valores siguientes son hipótesis de calibración, no parámetros definitivos.
@@ -99,8 +101,9 @@ MIS-001: duración orientativa en torno a 60 minutos de juego completo, sin lím
 | Parámetro | Fácil | Normal | Difícil |
 |---|---:|---:|---:|
 | Sospechosos |8|8|8|
-| Estados históricos |6|8|10|
-| Pruebas y posiciones jugables |Variable|Variable|Variable|
+| Murdokus de referencia |6|8|10|
+| Posiciones obligatorias de referencia |48|64|80|
+| Otras pruebas jugables |Variable|Variable|Variable|
 | Secretos |4|5–6|7–8|
 | Misterios secundarios |2|3|4–5|
 | Cartas |2–3|3–4|3–5|
@@ -139,7 +142,7 @@ Requisitos obligatorios: ninguna historia aceptada incoherente, sin solución ú
 | M001-11 Veredicto | 11, 12 |
 | M001-12 Validación | 13, 16, 18 |
 
-Prevalecen las últimas decisiones aprobadas: víctima fija y excluida del tablero; un culpable; sin nuevos delitos; sin estados ocultos; exclusividad fila/columna; sin adyacencia directa entre sospechosos; sin confirmación de hipótesis antes del veredicto; duración orientativa de 60 minutos MIS-001; turnos ilimitados como métrica de eficiencia, sin prórrogas. Las decisiones podrán reabrirse justificadamente por pruebas.
+Prevalecen las últimas decisiones aprobadas: víctima fija con ficha opcional sometida a exclusividad pública; un culpable; sin nuevos delitos; sin estados ocultos; exclusividad fila/columna; sin adyacencia directa entre sospechosos; sin confirmación de hipótesis antes del veredicto; duración orientativa de 60 minutos MIS-001; turnos ilimitados como métrica de eficiencia, sin prórrogas. Las decisiones podrán reabrirse justificadamente por pruebas.
 
 ## Anexo B. Pendientes y límites de esta revisión
 - F2-T02: catálogo normativo completo, identificadores únicos y trazabilidad individual; este GDD no sustituye dicho catálogo.
@@ -157,4 +160,8 @@ Prevalecen las últimas decisiones aprobadas: víctima fija y excluida del table
 | 0.3 | Ratificación INC-001 a INC-008; turnos sin límite como métrica de eficiencia, duración orientativa y evaluación de conclusiones parciales. |
 
 ## Consolidación F2-T04.1 — decisiones aprobadas
-Los estados históricos (6–10 como referencia de MIS-001) y las pruebas jugables son conceptos distintos. Un estado puede tener murdoku, acertijos, ambos o investigación sin prueba independiente. El número de pruebas no es fijo. Los murdokus siguen siendo la mecánica principal de reconstrucción espacial; conservar sus reglas públicas y unicidad de las posiciones exigidas. Toda deducción criminal esencial debe ser demostrable mediante evidencias obtenibles, incluso cuando no se presente un tablero para un estado. No exigir reconstruir posiciones irrelevantes ocultas. Todos los tableros efectivamente incluidos deben estar accesibles y completos según reglas públicas antes de confirmar; los acertijos instrumentales no son una lista obligatoria de tareas: sus resultados esenciales deben ser alcanzables, y se admite veredicto parcial. Esta interpretación de cierre fue ratificada expresamente en F2-T04.1. No validar hipótesis criminales ni posiciones antes del veredicto. Los resultados instrumentales observables sí pueden confirmarse inmediatamente, sin certificar la veracidad de lo revelado. Catálogo y contratos en ACERTIJOS_DINAMICOS.md. Las pruebas no modifican el pasado.
+Los estados históricos y las pruebas jugables son conceptos distintos (6–10 murdokus como referencia inicial revisable de MIS-001). Un estado puede tener murdoku, acertijos, ambos o investigación sin prueba independiente. El número de pruebas no es fijo. Los murdokus siguen siendo la mecánica principal de reconstrucción espacial; conservar sus reglas públicas y unicidad de las posiciones exigidas. Toda deducción criminal esencial debe ser demostrable mediante evidencias obtenibles, incluso cuando no se presente un tablero para un estado. No exigir reconstruir posiciones irrelevantes ocultas. Todos los tableros efectivamente incluidos deben estar accesibles y completos según reglas públicas antes de confirmar; los acertijos instrumentales no son una lista obligatoria de tareas: sus resultados esenciales deben ser alcanzables, y se admite veredicto parcial. Esta interpretación de cierre fue ratificada expresamente en F2-T04.1. No validar hipótesis criminales ni posiciones antes del veredicto. Los resultados instrumentales observables sí pueden confirmarse inmediatamente, sin certificar la veracidad de lo revelado. Catálogo y contratos en ACERTIJOS_DINAMICOS.md. Las pruebas no modifican el pasado.
+
+
+## Actualización por retrospectiva · 27/12/2026
+RET-001–006 y DEC-RET-001–003 ratificadas. Compartir habitación en un estado implica conocimiento recíproco de presencia, no de actividades, intenciones ni veracidad. Acertijos exclusivamente digitales con ratón/tacto, sin material físico; pueden aportar evidencias esenciales sin bloquear el veredicto. OPT-001: filtrar incompatibilidades por etapas, retroceso y registro versionado de rechazos; mantener validación independiente y determinismo. La referencia de 6–10 murdokus no fija el número de otras pruebas ni elimina estados documentados sin tablero (F2-T04.1).

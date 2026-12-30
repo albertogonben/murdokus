@@ -1,0 +1,82 @@
+name: Godot headless
+on:
+  push:
+    branches: ['f[0-9]*']
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Godot 4.8 estable
+        shell: pwsh
+        run: |
+          $zip = "$env:RUNNER_TEMP/godot.zip"
+          Invoke-WebRequest 'https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_win64.exe.zip' -OutFile $zip
+          if ((Get-FileHash $zip).Hash -ne 'A7E86C1DCBF8A1846F5F26C3D35A2BDD222459B5FC74C52F13F4422941E38001') {
+            throw 'SHA256 de Godot inesperado'
+          }
+          Expand-Archive $zip "$env:RUNNER_TEMP/godot"
+      - name: Importación, arranque, pruebas y manifiesto
+        shell: pwsh
+        run: ./tests/check.ps1 -Godot "$env:RUNNER_TEMP/godot/Godot_v4.8-stable_win64_console.exe"
+      - name: Exportación de humo Windows
+        if: github.event_name == 'pull_request'
+        shell: pwsh
+        run: |
+          $zip = "$env:RUNNER_TEMP/templates.zip"
+          Invoke-WebRequest 'https://github.com/godotengine/godot-builds/releases/download/4.8-stable/Godot_v4.8-stable_export_templates.tpz' -OutFile $zip
+          if ((Get-FileHash $zip -Algorithm SHA512).Hash -ne '1a9f118018565249d83751c9278940b08c1c00bf5c02951a55741a122cefed497fe7178832ec3818b3887f7adab03b0e4f07b0526080325292d2a08679f7e307') {
+            throw 'SHA512 de plantillas inesperado'
+          }
+          $dir = "$env:APPDATA/Godot/export_templates/4.8.stable"
+          New-Item -ItemType Directory -Force $dir | Out-Null
+          tar -xf $zip -C $dir --strip-components 1 templates/windows_debug_x86_64.exe templates/windows_debug_x86_64_console.exe
+          if ($LASTEXITCODE) { throw 'Error al extraer plantillas' }
+          & "$env:RUNNER_TEMP/godot/Godot_v4.8-stable_win64_console.exe" --headless --export-debug Windows "$env:RUNNER_TEMP/smoke.exe"
+          if ($LASTEXITCODE) { throw 'Error al exportar' }
+          $output = & "$env:RUNNER_TEMP/smoke.console.exe" --headless --language en --quit 2>&1
+          if ($LASTEXITCODE -or $output -notcontains 'Murdokus ready' -or $output -match 'ERROR:') { throw "$output" }
+
+  site-sync:
+    needs: smoke
+    if: ${{ always() && github.event_name == 'push' && github.repository == 'albertogonben/murdokus' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Entregar el seguimiento y verificar el acuse del Site
+        env:
+          MURDOKUS_TEST_RESULT: ${{ needs.smoke.result }}
+          MURDOKUS_SITE_ACCESS: ${{ secrets.MURDOKUS_SITE_ACCESS }}
+          MURDOKUS_SYNC_KEY: ${{ secrets.MURDOKUS_SYNC_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          : "${MURDOKUS_SITE_ACCESS:?Configurar el acceso de servicio del Site}"
+          : "${MURDOKUS_SYNC_KEY:?Configurar la clave de sincronización}"
+          node scripts/site-snapshot.mjs "$GITHUB_REF_NAME" "$RUNNER_TEMP/snapshot.json" "$GITHUB_SHA"
+          jq --argjson run "$GITHUB_RUN_ID" --argjson attempt "$GITHUB_RUN_ATTEMPT" \
+            '{run: $run, attempt: $attempt, snapshot: .}' "$RUNNER_TEMP/snapshot.json" > "$RUNNER_TEMP/delivery.json"
+          curl --silent --show-error --fail-with-body --retry 3 --max-time 30 \
+            --header "OAI-Sites-Authorization: Bearer $MURDOKUS_SITE_ACCESS" \
+            --header "Authorization: Bearer $MURDOKUS_SYNC_KEY" --header 'Content-Type: application/json' \
+            --data-binary "@$RUNNER_TEMP/delivery.json" \
+            https://murdokus-proyecto.albertogonben.chatgpt.site/api/repository > "$RUNNER_TEMP/receipt.json"
+          jq -e --arg sha "$GITHUB_SHA" --arg branch "$GITHUB_REF_NAME" \
+            '.sha == $sha and .branch == $branch and (.at | type == "string") and (.result == "aplicada" or .result == "duplicada" or .result == "anterior")' "$RUNNER_TEMP/receipt.json"
+          jq -r '"\(.at) · \(.branch) · \(.sha) · \(.result)"' "$RUNNER_TEMP/receipt.json" >> "$GITHUB_STEP_SUMMARY"

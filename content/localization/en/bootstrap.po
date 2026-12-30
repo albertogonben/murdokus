@@ -1,0 +1,223 @@
+msgid ""
+msgstr ""
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "BOOT_READY"
+msgstr "Murdokus ready"
+
+msgid "BOARD_VICTIM_OPTION"
+msgstr "V · %s (optional)"
+
+msgid "BOARD_LIFE_UNKNOWN"
+msgstr "Victim · unknown status"
+
+msgid "BOARD_LIFE_ALIVE"
+msgstr "Victim · alive (hypothesis)"
+
+msgid "BOARD_LIFE_DEAD"
+msgstr "Victim · dead (hypothesis)"
+
+msgid "BOARD_LEGEND"
+msgstr "Gray: wall · Amber: door\nV: victim · *: note"
+
+msgid "BOARD_INVALID_HYPOTHESIS"
+msgstr "Invalid hypothesis"
+
+msgid "BOARD_ROOM_Z01"
+msgstr "Library"
+
+msgid "BOARD_ROOM_Z02"
+msgstr "Study"
+
+msgid "BOARD_ROOM_Z03"
+msgstr "Drawing room"
+
+msgid "BOARD_ROOM_Z04"
+msgstr "Dining room"
+
+msgid "BOARD_ROOM_Z05"
+msgstr "Entrance hall"
+
+msgid "BOARD_ROOM_Z06"
+msgstr "Kitchen"
+
+msgid "BOARD_ROOM_Z07"
+msgstr "Terrace"
+
+msgid "BOARD_ROOM_Z08"
+msgstr "Garden"
+
+msgid "BOARD_TITLE"
+msgstr "Hypothesis board"
+
+msgid "BOARD_MOMENT"
+msgstr "Minute %d"
+
+msgid "BOARD_PLACE"
+msgstr "Place token"
+
+msgid "BOARD_REMOVE"
+msgstr "Remove token"
+
+msgid "BOARD_NOTE"
+msgstr "Cell note"
+
+msgid "BOARD_SAVE_NOTE"
+msgstr "Save note"
+
+msgid "BOARD_UNDO"
+msgstr "Undo"
+
+msgid "BOARD_REDO"
+msgstr "Redo"
+
+msgid "BOARD_COLUMN"
+msgstr "Col. %d"
+
+msgid "BOARD_ROW"
+msgstr "Row %d"
+
+msgid "BOARD_PASSAGE"
+msgstr "Passage"
+
+msgid "BOARD_OBSTACLE"
+msgstr "Obstacle"
+
+msgid "BOARD_HAS_NOTE"
+msgstr "Has note"
+
+msgid "BOARD_PICK_CELL"
+msgstr "Select a cell"
+
+msgid "BOARD_CELL"
+msgstr "Cell %s"
+
+msgid "BOARD_COMPLETE"
+msgstr "Hypothesis complete"
+
+msgid "BOARD_INCOMPLETE"
+msgstr "Hypothesis incomplete"
+
+msgid "BOARD_UNKNOWN_SUSPECT"
+msgstr "Unknown token"
+
+msgid "BOARD_UNKNOWN_CELL"
+msgstr "Unknown cell"
+
+msgid "BOARD_BLOCKED"
+msgstr "Tokens cannot occupy this cell"
+
+msgid "BOARD_DUPLICATE_CELL"
+msgstr "Cell occupied"
+
+msgid "BOARD_DUPLICATE_ROW"
+msgstr "Row already occupied"
+
+msgid "BOARD_DUPLICATE_COLUMN"
+msgstr "Column already occupied"
+
+msgid "AC_NOTE"
+msgstr "Service note"
+
+msgid "AC_INVENTORY"
+msgstr "Inventory label"
+
+msgid "AC_LEFT"
+msgstr "Left"
+
+msgid "AC_RIGHT"
+msgstr "Right"
+
+msgid "AC_UP"
+msgstr "Up"
+
+msgid "AC_DOWN"
+msgstr "Down"
+
+msgid "AC_ROTATE"
+msgstr "Rotate 180°"
+
+msgid "AC_REVEAL"
+msgstr "Reveal reading"
+
+msgid "AC_ALIGN"
+msgstr "Fit the rings over the matching marks."
+
+msgid "AC_REVEALED"
+msgstr "Reading revealed"
+
+msgid "AC_TRY_AGAIN"
+msgstr "Adjust the position or rotation and check again."
+
+msgid "CMP_SMALLER"
+msgstr "Zoom out"
+
+msgid "CMP_LARGER"
+msgstr "Zoom in"
+
+msgid "CMP_CHECK"
+msgstr "Check"
+
+msgid "CMP_FIRST"
+msgstr "Initial record"
+
+msgid "CMP_SECOND"
+msgstr "Updated record"
+
+msgid "CMP_PICK"
+msgstr "Mark the fields whose content changes."
+
+msgid "CMP_OBSERVED"
+msgstr "Observed changes"
+
+msgid "CMP_REVIEW"
+msgstr "Review your selection in both records."
+
+msgid "IMP_TITLE"
+msgstr "Notepad"
+
+msgid "IMP_PAUSE"
+msgstr "Pause"
+
+msgid "IMP_RESUME"
+msgstr "Resume"
+
+msgid "IMP_TOP"
+msgstr "Upper area"
+
+msgid "IMP_MIDDLE"
+msgstr "Middle area"
+
+msgid "IMP_BOTTOM"
+msgstr "Lower area"
+
+msgid "IMP_AREA"
+msgstr "%s · %d/%d"
+
+msgid "IMP_INSTRUCTIONS"
+msgstr "Shade the paper by dragging or using the area buttons."
+
+msgid "IMP_REVEALED"
+msgstr "Impression recovered"
+
+msgid "F3_BOARD"
+msgstr "Board"
+
+msgid "F3_OVERLAY"
+msgstr "Overlay"
+
+msgid "F3_COMPARISON"
+msgstr "Comparison"
+
+msgid "F3_IMPRESSION"
+msgstr "Impressions"
+
+msgid "F3_SAVE"
+msgstr "Save progress"
+
+msgid "F3_SAVED"
+msgstr "Progress saved"
+
+msgid "F3_SAVE_FAILED"
+msgstr "Could not save progress"
