@@ -107,3 +107,27 @@ msgstr "Lectura revelada"
 
 msgid "AC_TRY_AGAIN"
 msgstr "Ajusta la posición o el giro y vuelve a comprobar."
+
+msgid "CMP_SMALLER"
+msgstr "Reducir"
+
+msgid "CMP_LARGER"
+msgstr "Ampliar"
+
+msgid "CMP_CHECK"
+msgstr "Comprobar"
+
+msgid "CMP_FIRST"
+msgstr "Registro inicial"
+
+msgid "CMP_SECOND"
+msgstr "Registro actualizado"
+
+msgid "CMP_PICK"
+msgstr "Marca los campos cuyo contenido cambia."
+
+msgid "CMP_OBSERVED"
+msgstr "Cambios observados"
+
+msgid "CMP_REVIEW"
+msgstr "Revisa la selección en ambos registros."

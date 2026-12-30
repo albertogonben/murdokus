@@ -107,3 +107,27 @@ msgstr "Reading revealed"
 
 msgid "AC_TRY_AGAIN"
 msgstr "Adjust the position or rotation and check again."
+
+msgid "CMP_SMALLER"
+msgstr "Zoom out"
+
+msgid "CMP_LARGER"
+msgstr "Zoom in"
+
+msgid "CMP_CHECK"
+msgstr "Check"
+
+msgid "CMP_FIRST"
+msgstr "Initial record"
+
+msgid "CMP_SECOND"
+msgstr "Updated record"
+
+msgid "CMP_PICK"
+msgstr "Mark the fields whose content changes."
+
+msgid "CMP_OBSERVED"
+msgstr "Observed changes"
+
+msgid "CMP_REVIEW"
+msgstr "Review your selection in both records."

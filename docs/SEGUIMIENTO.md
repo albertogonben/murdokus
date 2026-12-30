@@ -52,4 +52,13 @@
 - [Evidencia DEV](qa/F3/F3-T06/README.md) con 45 comprobaciones, regresiones previas y manifiesto F2. La restauración se verifica en memoria y el tacto mediante eventos de prueba. QA independiente de fase pendiente.
 - Una sesión de implementación. Tiempo humano y consumo de créditos sin medición disponible.
 - Aprobación y commit local autorizados el 30/12/2026. Commit en `f3` identificado por `feat(F3-T06): implementar AC-01 superposición`.
-- F3-T07 requiere autorización propia.
+- La dependencia F3-T07 se autorizó por separado.
+
+## F3-T07 · 30/12/2026 · Aprobada por el propietario
+
+- Autorización exclusiva para AC-02 comparación. Rama `f3`, base revisada `1209b2a`. Referencias en PLAN_TECNICO, ACERTIJOS_DINAMICOS, MOTORES §6 y MODELO_DATOS §8.
+- Dos versiones sintéticas ES/EN con selección por campo y zoom compartido. El dominio distingue cambios semánticos de cambios de orden y formato. La confirmación entrega observaciones instrumentales.
+- [Evidencia DEV](qa/F3/F3-T07/README.md) con 38 comprobaciones, regresiones previas y manifiesto F2. La restauración se verifica en memoria y la vista mediante señales de controles. QA independiente de fase pendiente.
+- Una sesión de implementación. Tiempo humano y consumo de créditos sin medición disponible.
+- Aprobación y commit local autorizados el 30/12/2026. Commit en `f3` identificado por `feat(F3-T07): implementar AC-02 comparación`.
+- F3-T08 requiere autorización propia.
