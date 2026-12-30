@@ -45,3 +45,38 @@ jobs:
           if ($LASTEXITCODE) { throw 'Error al exportar' }
           $output = & "$env:RUNNER_TEMP/smoke.console.exe" --headless --language en --quit 2>&1
           if ($LASTEXITCODE -or $output -notcontains 'Murdokus ready' -or $output -match 'ERROR:') { throw "$output" }
+
+  site-sync:
+    needs: smoke
+    if: ${{ always() && github.event_name == 'push' && github.repository == 'albertogonben/murdokus' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Entregar el seguimiento y verificar el acuse del Site
+        env:
+          MURDOKUS_TEST_RESULT: ${{ needs.smoke.result }}
+          MURDOKUS_SITE_ACCESS: ${{ secrets.MURDOKUS_SITE_ACCESS }}
+          MURDOKUS_SYNC_KEY: ${{ secrets.MURDOKUS_SYNC_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          : "${MURDOKUS_SITE_ACCESS:?Configurar el acceso de servicio del Site}"
+          : "${MURDOKUS_SYNC_KEY:?Configurar la clave de sincronización}"
+          node scripts/site-snapshot.mjs "$GITHUB_REF_NAME" "$RUNNER_TEMP/snapshot.json" "$GITHUB_SHA"
+          jq --argjson run "$GITHUB_RUN_ID" --argjson attempt "$GITHUB_RUN_ATTEMPT" \
+            '{run: $run, attempt: $attempt, snapshot: .}' "$RUNNER_TEMP/snapshot.json" > "$RUNNER_TEMP/delivery.json"
+          curl --silent --show-error --fail-with-body --retry 3 --max-time 30 \
+            --header "OAI-Sites-Authorization: Bearer $MURDOKUS_SITE_ACCESS" \
+            --header "Authorization: Bearer $MURDOKUS_SYNC_KEY" --header 'Content-Type: application/json' \
+            --data-binary "@$RUNNER_TEMP/delivery.json" \
+            https://murdokus-proyecto.albertogonben.chatgpt.site/api/repository > "$RUNNER_TEMP/receipt.json"
+          jq -e --arg sha "$GITHUB_SHA" --arg branch "$GITHUB_REF_NAME" \
+            '.sha == $sha and .branch == $branch and (.at | type == "string") and (.result == "aplicada" or .result == "duplicada" or .result == "anterior")' "$RUNNER_TEMP/receipt.json"
+          jq -r '"\(.at) · \(.branch) · \(.sha) · \(.result)"' "$RUNNER_TEMP/receipt.json" >> "$GITHUB_STEP_SUMMARY"
