@@ -1,8 +1,10 @@
 # Arquitectura del videojuego
 
+> Baseline oficial F2-RET · aprobada por el propietario el 30/12/2026 · revisión documental del 27/12/2026; se conserva la procedencia de las versiones originales. No autoriza F3.
+
 **Versión:** 0.2 · F2-T04.1 · 25/12/2026  
-**Estado:** diseño aprobado; copia reconciliada F2-T10, pendiente de aceptación del paquete. No implementado.
-**Fuentes:** GDD v0.4; REGLAS_FUNCIONALES.md v0.2; expediente MIS-001 v0.2; ratificación OBS-001–004 al cierre de F2-T03.
+**Estado:** diseño ratificado en retrospectiva; baseline oficial F2-RET aprobada el 30/12/2026. No implementado.
+**Fuentes:** GDD v0.5 (F2-RET); REGLAS_FUNCIONALES.md v0.3 (F2-RET); expediente MIS-001 v0.2; ratificación OBS-001–004 al cierre de F2-T03.
 
 ## 1. Alcance y decisiones
 
@@ -99,7 +101,7 @@ Validación por etapas: esquema y referencias; coherencia causal y motivaciones;
 
 Sellar verdad mediante copia controlada, API de lectura y hash canónico de diagnóstico; GDScript no garantiza inmutabilidad profunda de Dictionary/Array. No devolver referencias mutables internas. El repositorio de verdad no se inyecta en vistas ni ayudas. La UI recibe DTO explícitos, no serializaciones de sesión completa. Separar logs privados de mensajes de producción; no incluir solución en nombres de assets, textos de error, accesibilidad, orden de opciones ni avisos. Un juego offline no puede impedir que un usuario inspeccione archivos: la garantía es ausencia de filtraciones en el flujo normal, no DRM.
 
-La víctima tiene posición y estado reales internos; su registro público es idéntico en todos los estados y admite desconocido. Las restricciones públicas de colocación nunca consultan su ocupación real. Un NPC fallecido no ejecuta acciones posteriores; no inferir momento de muerte mediante cambios en el tablero público. RF-ESP-013, RF-MIS-006.
+La víctima tiene posición y estado reales internos; su registro público es idéntico en todos los estados y admite desconocido. La ficha hipotética opcional comparte reglas públicas de exclusividad de casilla, fila y columna; puede retirarse. Las restricciones públicas nunca consultan su ocupación real. Un NPC fallecido no ejecuta acciones posteriores; no inferir momento de muerte mediante cambios en el tablero público. RF-ESP-013, RF-MIS-006.
 
 ## 6. Investigación y transacciones
 
@@ -148,7 +150,7 @@ Contenido JSON UTF-8 con IDs estables, referencias validadas, esquema versionado
 
 Adaptador user://, múltiples partidas y perfil de carrera. Instantánea incluye historia sellada, versiones, configuración, estado de investigación, conocimiento, hipótesis, cartas, contador, RNG y resultado si existe. Guardado manual y automático; no reconstruir únicamente desde semilla porque versiones y decisiones pueden cambiar. Propuesta de protocolo: escribir candidato temporal en mismo directorio, cerrar, releer y validar esquema/hash, conservar última copia válida, promover candidato, verificar; ante fallo conservar estado en memoria y mostrar error. No asumir atomicidad universal de renombrado ni durabilidad física: probar interrupciones en ambas plataformas. Recuperar copia válida anterior; no sobrescribir datos de versión futura desconocida. Migraciones explícitas y probadas sobre copia. Guardado automático tras transacciones relevantes y al suspender Android como mejor esfuerzo; no confiar exclusivamente en callback de cierre.
 
-Confirmación de veredicto crea resultado con ID estable; actualización de carrera idempotente por ID para evitar duplicar honorarios/reputación tras fallo entre guardados. Propuesta: registrar resultado pendiente de aplicación en partida y reconciliar con historial de IDs del perfil al cargar. La repetición voluntaria crea nueva sesión y se distingue por identidad de caso. No prometer éxito de guardado hasta verificación. Detalles de ranuras y migraciones en T05.
+Confirmación de veredicto crea resultado con ID estable; actualización de carrera idempotente por ID para evitar duplicar puntuación/reputación tras fallo entre guardados. Propuesta: registrar resultado pendiente de aplicación en partida y reconciliar con historial de IDs del perfil al cargar. La repetición voluntaria crea nueva sesión y se distingue por identidad de caso. No prometer éxito de guardado hasta verificación. Detalles de ranuras y migraciones en T05.
 
 ## 11. Veredicto y presentación
 
@@ -219,7 +221,7 @@ F3: contratos mínimos, plano experimental, CSP público y validador espacial, d
 
 | Riesgo | Tratamiento / salida requerida |
 |---|---|
-| Cuadrícula 8×8 con obstáculos y ocho sospechosos | F3 demostrar asignaciones variadas y naturales; revisar geometría si falla |
+| Cuadrícula 9×9 con obstáculos y ocho sospechosos | F3 demostrar asignaciones variadas y naturales; revisar geometría si falla |
 | Unicidad con testimonios falsos | T06 definir semántica de justificación y alternativas; F4 demostrar caso manual |
 | Accesibilidad con acciones ilimitadas y cartas | T06/T08 definir abstracción finita o invariantes de recuperación; no explorar infinitas secuencias literalmente |
 | Generación lenta o combinatoria explosiva | Búsqueda acotada, diagnóstico, fallback compatible; medir antes de optimizar |
@@ -231,7 +233,7 @@ F3: contratos mínimos, plano experimental, CSP público y validador espacial, d
 No se ha creado código, repositorio ni historia validada. No se han probado Godot, exportaciones, solver o rendimiento. Las decisiones ADR son propuestas técnicas sujetas a aprobación. La ratificación OBS-003 es posterior al expediente v0.1 y deberá reflejarse en su próxima revisión y en el catálogo RF; este documento no modifica esos archivos aprobados. Duración cercana a 60 minutos es orientativa; contador ilimitado, no presupuesto. No se fijan pesos de puntuación, fórmulas de personalidad, plano definitivo ni culpable.
 
 ## Consolidación F2-T04.1 — decisiones aprobadas
-Los estados históricos (6–10 como referencia de MIS-001) y las pruebas jugables son conceptos distintos. Un estado puede tener murdoku, acertijos, ambos o investigación sin prueba independiente. El número de pruebas no es fijo. Los murdokus siguen siendo la mecánica principal de reconstrucción espacial; conservar sus reglas públicas y unicidad de las posiciones exigidas. Toda deducción criminal esencial debe ser demostrable mediante evidencias obtenibles, incluso cuando no se presente un tablero para un estado. No exigir reconstruir posiciones irrelevantes ocultas. Todos los tableros efectivamente incluidos deben estar accesibles y completos según reglas públicas antes de confirmar; los acertijos instrumentales no son una lista obligatoria de tareas: sus resultados esenciales deben ser alcanzables, y se admite veredicto parcial. Esta interpretación de cierre fue ratificada expresamente en F2-T04.1. No validar hipótesis criminales ni posiciones antes del veredicto. Los resultados instrumentales observables sí pueden confirmarse inmediatamente, sin certificar la veracidad de lo revelado. Catálogo y contratos en ACERTIJOS_DINAMICOS.md. Las pruebas no modifican el pasado.
+Los estados históricos y las pruebas jugables son conceptos distintos (6–10 murdokus como referencia inicial revisable de MIS-001). Un estado puede tener murdoku, acertijos, ambos o investigación sin prueba independiente. El número de pruebas no es fijo. Los murdokus siguen siendo la mecánica principal de reconstrucción espacial; conservar sus reglas públicas y unicidad de las posiciones exigidas. Toda deducción criminal esencial debe ser demostrable mediante evidencias obtenibles, incluso cuando no se presente un tablero para un estado. No exigir reconstruir posiciones irrelevantes ocultas. Todos los tableros efectivamente incluidos deben estar accesibles y completos según reglas públicas antes de confirmar; los acertijos instrumentales no son una lista obligatoria de tareas: sus resultados esenciales deben ser alcanzables, y se admite veredicto parcial. Esta interpretación de cierre fue ratificada expresamente en F2-T04.1. No validar hipótesis criminales ni posiciones antes del veredicto. Los resultados instrumentales observables sí pueden confirmarse inmediatamente, sin certificar la veracidad de lo revelado. Catálogo y contratos en ACERTIJOS_DINAMICOS.md. Las pruebas no modifican el pasado.
 
 ### Extensión arquitectónica propuesta ADR-11
 PuzzleCatalog (definiciones versionadas), PuzzlePlanner (selección compatible con hechos), PuzzleInstanceFactory (parámetros deterministas), PuzzleValidator (verificación independiente), PuzzleSession (estado interactivo), EvidenceUnlockCoordinator (efectos idempotentes). El coordinador de aplicación conecta estos módulos con EvidenceCompiler y Deduction; sin llamadas mutuas entre motores. El solver CSP sigue dedicado a restricciones; no se fuerza a resolver manipulaciones gráficas.
@@ -239,3 +241,7 @@ Contratos: PuzzleDefinition{id,version,mechanic,parameter_schema,eligibility,int
 Validación: referencias, causa histórica, parámetros, solución instrumental alcanzable, ausencia de revelaciones accidentales, consistencia con solver criminal, rutas AND/OR de acceso. Calcular cierre de capacidades desde conocimiento inicial; una dependencia de hipótesis privada no puede exigir exactitud oculta. Revalidar efectos de cartas; rechazar ciclos sin entrada y rutas esenciales inaccesibles. El cierre abstracto es necesario pero no suficiente: comprobar condiciones sociales, alternativas y ejecución real.
 UI: superficies 2D con coordenadas normalizadas, tolerancias, ajuste asistido, zoom, selección alternativa sin arrastre; ES/EN con layout validado por idioma. Comandos ApplyPuzzleAction y RevealPuzzleEvidence pasan por transacción de aplicación, sin duplicar evidencias; guardar/restaurar sin recalcular la historia.
 F3: tres prototipos aislados y prueba de dependencia cruzada; F4: historia manual con artefactos justificados; F5: integración jugable; F7: generación y validación masiva. No se afirma viabilidad ni rendimiento medidos.
+
+
+## Actualización por retrospectiva · 27/12/2026
+RET-001/002: grafo 9×9 inicial; pared modelada en arista, no como celda. RET-003: conocimiento automático y recíproco de presencia en misma habitación. RET-004: herramientas digitales, interacción local y táctil. RET-005: evaluador recibe snapshot de conclusiones y evidencias efectivamente descubiertas; calcula respaldo y exposición por plantillas sin entrada libre obligatoria ni evidencia seleccionada manualmente. RET-006: perfil no contiene saldo, honorarios ni compras. OPT-001: filtros demostrables previos a motores costosos, retroceso con diagnóstico y registro versionado; determinismo y validador independiente se mantienen.

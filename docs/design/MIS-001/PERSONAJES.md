@@ -1,7 +1,9 @@
 # MIS-001 — Personajes
 
+> Baseline oficial F2-RET · aprobada por el propietario el 30/12/2026 · revisión documental del 27/12/2026; se conserva la procedencia de las versiones originales. No autoriza F3.
+
 **Versión:** 0.2 · F2-T04.1 · 25/12/2026  
-**Estado:** diseño aprobado; copia reconciliada F2-T10, pendiente de aceptación del paquete. No implementado.
+**Estado:** diseño ratificado en retrospectiva; baseline oficial F2-RET aprobada el 30/12/2026. No implementado.
 
 Trazabilidad: RF-MIS-003, RF-MIS-007, RF-PER-001 a RF-PER-011, RF-DLG.
 

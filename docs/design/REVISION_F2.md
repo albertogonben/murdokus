@@ -24,3 +24,7 @@ F3: versión menor Godot, contratos ejecutables, plano candidato y viabilidad de
 
 ## Puerta de cierre
 Documentación candidata preparada. Aceptación del propietario pendiente. No se ha creado repositorio, implementado código, ejecutado pruebas de juego ni generado imágenes. Tras aprobación, F2 podrá cerrarse; F3-T01 requiere autorización explícita separada.
+
+
+## Actualización por retrospectiva · 27/12/2026
+Documento histórico de reconciliación F2-T10 (25/12/2026). El propietario aprobó R01–R08, paquete y cierre de F2, manteniendo F3 pendiente. Las referencias a tamaño anterior y estado candidato son históricas, no instrucciones vigentes. Aplicar RETROSPECTIVA_F2.md y versiones reconciliadas actuales.

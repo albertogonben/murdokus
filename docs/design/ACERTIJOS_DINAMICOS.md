@@ -1,4 +1,6 @@
 # Acertijos dinámicos — F2-T04.1
+
+> Baseline oficial F2-RET · aprobada por el propietario el 30/12/2026 · revisión documental del 27/12/2026; se conserva la procedencia de las versiones originales. No autoriza F3.
 Versión 0.1 · 25/12/2026 · doce decisiones aprobadas; especificación técnica pendiente de validación.
 
 ## Decisiones
@@ -12,7 +14,7 @@ Versión 0.1 · 25/12/2026 · doce decisiones aprobadas; especificación técnic
 8. Validación de dependencias y rutas esenciales.
 9. Veinte candidatos ampliables.
 10. Primeros prototipos: superposición, comparación y revelación.
-11. Local y táctil.
+11. Local, táctil y con ratón; íntegramente digital. Ningún acertijo exige papel, impresión, tijeras, lápiz ni otro insumo físico.
 12. Justificación narrativa obligatoria.
 
 ## Catálogo
@@ -51,3 +53,7 @@ Cada instancia tiene entradas, condiciones, acciones, resultado observable y evi
 
 ## Pendientes
 Ratificar interpretación de cierre de veredicto; pesos de evaluación, cantidad y dificultad por misión, costes de acciones instrumentales (manipulación interna gratuita como propuesta), política de ayudas y accesibilidad concreta. F3 debe demostrar viabilidad de tres prototipos; F7 debe demostrar generación conjunta. No hay código ni pruebas ejecutadas.
+
+
+## Actualización por retrospectiva · 27/12/2026
+Ratificación opción B: acertijos pueden aportar evidencia imprescindible para resolver correctamente, pero no son condición de confirmación del veredicto. Manipulación virtual, tolerancias y alternativa accesible cuando proceda. No introducir dependencia de hardware físico ajeno al dispositivo.

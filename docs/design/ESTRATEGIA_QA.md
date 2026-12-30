@@ -1,8 +1,10 @@
 # Estrategia de QA — F2-T08
+
+> Baseline oficial F2-RET · aprobada por el propietario el 30/12/2026 · revisión documental del 27/12/2026; se conserva la procedencia de las versiones originales. No autoriza F3.
 Versión 0.2 · 25/12/2026 · Aprobada por el propietario (QA-D01 a QA-D10)
 
 ## 1. Alcance y referencias
-GDD v0.4, RF v0.2, MIS-001 v0.2, arquitectura v0.2, modelo de datos v0.1, motores v0.2, acertijos dinámicos v0.1 y dirección artística v0.2. QA independiente de DEV. GAME DESIGN define intención y aceptación; TECH define contratos y presupuestos; DEV aporta candidata y evidencias; QA verifica sin modificar candidata. El propietario acepta la experiencia completa. No se han ejecutado pruebas.
+GDD v0.5 (F2-RET), RF v0.3 (F2-RET), MIS-001 v0.2, arquitectura v0.2, modelo de datos v0.1, motores v0.2, acertijos dinámicos v0.1 y dirección artística v0.2. QA independiente de DEV. GAME DESIGN define intención y aceptación; TECH define contratos y presupuestos; DEV aporta candidata y evidencias; QA verifica sin modificar candidata. El propietario acepta la experiencia completa. No se han ejecutado pruebas.
 
 ## 2. Niveles y oráculos
 Unitarias headless para reglas puras, contratos y serialización; integración para coordinación y transacciones; pruebas de propiedades y metamórficas para generación; regresión con semillas y fixtures manuales; E2E para investigación y carrera; pruebas humanas para narrativa y UX. Los resultados esperados se fijan antes de consultar conclusiones DEV. El validador de producción no puede ser el único oráculo de QA: usar fixtures construidos a mano, enumeración exhaustiva en dominios pequeños y comprobadores independientes. Un timeout es indeterminado, nunca éxito.
@@ -53,3 +55,7 @@ Bloqueante: pérdida de progreso, caso irresoluble por sistema, fuga de solució
 
 ## 12. Decisiones aprobadas
 QA-D01 independencia y oráculos separados; QA-D02 validación obligatoria por candidato; QA-D03 prueba conjunta de rutas; QA-D04 lotes de semillas incrementales y regresión; QA-D05 pruebas de no filtración; QA-D06 pruebas de fallo y persistencia; QA-D07 pruebas humanas tempranas; QA-D08 automatización y evidencias trazables; QA-D09 puertas por fase y severidad; QA-D10 métricas provisionales calibradas con prototipos. Aprobadas sin observaciones. F2-T08 cerrada documentalmente. No se ha implementado infraestructura ni probado el juego.
+
+
+## Actualización por retrospectiva · 27/12/2026
+Nuevas expectativas de regresión (no ejecutadas): QAR-01 9×9, ocho fichas requeridas y víctima opcional con conflictos públicos, retirada y sin filtración; QAR-02 aristas de pared sin ocupar celda; QAR-03 presencia recíproca en habitación, sin inferir actividad/sinceridad; QAR-04 acertijos íntegramente digitales y opcionales para confirmar; QAR-05 mismo veredicto con respaldo suficiente/insuficiente según evidencias descubiertas, sin redacción ni selección manual; QAR-06 carrera sin dinero y resultado idempotente; QAR-07 prefiltrado seguro contra referencia sin filtros, determinismo, caché versionada, presupuesto indeterminado y validador independiente. Asignar fases F3/F5/F6/F7/F8 según PLAN_TECNICO; ninguna prueba de juego ejecutada.
