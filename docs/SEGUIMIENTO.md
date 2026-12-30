@@ -70,4 +70,13 @@
 - [Evidencia DEV](qa/F3/F3-T08/README.md) con 44 comprobaciones, regresiones previas y manifiesto F2. La restauración se verifica en memoria y la interacción con eventos de Godot. QA independiente de fase pendiente.
 - Una sesión de implementación. Tiempo humano y consumo de créditos sin medición disponible.
 - Aprobación y commit local autorizados el 30/12/2026. Commit en `f3` identificado por `feat(F3-T08): implementar AC-05 impresiones`.
-- F3-T09 requiere autorización propia.
+- La dependencia F3-T09 se autorizó por separado.
+
+## F3-T09 · 30/12/2026 · Aprobada por el propietario
+
+- Autorización exclusiva para integración mínima y prueba Android. Rama `f3`, base revisada `bdd0c9a`. Referencias en PLAN_TECNICO, ARQUITECTURA §§9 y 13 y consolidación F2-T04.1, DIRECCION_ARTISTICA_UX y REVISION_F2.
+- Navegación compartida entre tablero y AC-01, AC-02 y AC-05, cambio ES/EN y guardado local parcial, manual y al suspender. Ajuste del tablero en horizontal a partir de la primera inspección Android.
+- [Evidencia DEV](qa/F3/F3-T09/README.md) con 12 comprobaciones nuevas, regresiones previas, 19 coincidencias del manifiesto F2 y prueba Android 16 sin Wi-Fi ni datos. Registra APK, arranque, memoria, resultados de interacción y restauración en el emulador.
+- Una sesión de implementación. Tiempo humano y consumo de créditos sin medición disponible.
+- Aprobación y commit local autorizados el 30/12/2026. Commit en `f3` identificado por `feat(F3-T09): integrar prototipos y validar Android`.
+- La prueba en teléfono físico queda pendiente. ADB solo detectó el emulador durante la validación DEV. El QA independiente de fase requiere autorización propia.

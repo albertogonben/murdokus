@@ -49,26 +49,37 @@ func _ready() -> void:
 	layout.add_child(columns)
 	var scroll: ScrollContainer = ScrollContainer.new()
 	scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	scroll.follow_focus = true
 	columns.add_child(scroll)
 	_grid = GridContainer.new()
 	_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	scroll.add_child(_grid)
+	var action_scroll: ScrollContainer = ScrollContainer.new()
+	action_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	action_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	action_scroll.follow_focus = true
+	columns.add_child(action_scroll)
 	var controls: VBoxContainer = VBoxContainer.new()
 	controls.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	columns.add_child(controls)
+	action_scroll.add_child(controls)
 	_selection = Label.new()
 	controls.add_child(_selection)
 	_suspects = OptionButton.new()
 	_suspects.custom_minimum_size.y = 48
 	controls.add_child(_suspects)
-	_place = _button(controls, "BOARD_PLACE", place_selected)
-	_remove = _button(controls, "BOARD_REMOVE", remove_selected)
+	var placement: HBoxContainer = HBoxContainer.new()
+	controls.add_child(placement)
+	_place = _button(placement, "BOARD_PLACE", place_selected)
+	_remove = _button(placement, "BOARD_REMOVE", remove_selected)
+	var annotation: HBoxContainer = HBoxContainer.new()
+	controls.add_child(annotation)
 	_note = LineEdit.new()
 	_note.placeholder_text = tr("BOARD_NOTE")
 	_note.custom_minimum_size.y = 48
+	_note.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_note.text_submitted.connect(func(_value: String) -> void: save_note())
-	controls.add_child(_note)
-	_save_note = _button(controls, "BOARD_SAVE_NOTE", save_note)
+	annotation.add_child(_note)
+	_save_note = _button(annotation, "BOARD_SAVE_NOTE", save_note)
 	var history: HBoxContainer = HBoxContainer.new()
 	controls.add_child(history)
 	_undo = _button(history, "BOARD_UNDO", undo)
@@ -103,7 +114,7 @@ func select_moment(index: int) -> void:
 			var id: String = by_position.get(Vector2i(column, row), "")
 			if not id.is_empty():
 				var tile: Button = _button(_grid, "", select_cell.bind(id))
-				tile.custom_minimum_size = Vector2(110, 82)
+				tile.custom_minimum_size = Vector2(110, 64)
 				tile.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 				tile.toggle_mode = true
 				_tiles[id] = tile

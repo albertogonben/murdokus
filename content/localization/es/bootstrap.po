@@ -158,3 +158,24 @@ msgstr "Sombrea el papel arrastrando o usando los botones de zona."
 
 msgid "IMP_REVEALED"
 msgstr "Impresión recuperada"
+
+msgid "F3_BOARD"
+msgstr "Tablero"
+
+msgid "F3_OVERLAY"
+msgstr "Superposición"
+
+msgid "F3_COMPARISON"
+msgstr "Comparación"
+
+msgid "F3_IMPRESSION"
+msgstr "Impresiones"
+
+msgid "F3_SAVE"
+msgstr "Guardar avance"
+
+msgid "F3_SAVED"
+msgstr "Avance guardado"
+
+msgid "F3_SAVE_FAILED"
+msgstr "No se pudo guardar el avance"

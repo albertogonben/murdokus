@@ -40,6 +40,27 @@ func view() -> Dictionary:
 	return result
 
 
+func progress() -> Dictionary:
+	var draft: Dictionary = _history[_cursor].duplicate(true)
+	draft.state_id = _public.state_id
+	return draft
+
+
+func restore(state: Dictionary) -> bool:
+	var placements: Variant = state.get("placements")
+	var notes: Variant = state.get("notes")
+	if state.get("state_id") != _public.state_id or not placements is Dictionary or not notes is Dictionary:
+		return false
+	if not _rules.assess(placements).is_valid():
+		return false
+	for cell: Variant in notes:
+		if not cell is String or not _public.cells.has(cell) or not notes[cell] is String:
+			return false
+	_history.assign([{"placements": placements.duplicate(), "notes": notes.duplicate()}])
+	_cursor = 0
+	return true
+
+
 func place(suspect: String, cell: String) -> String:
 	var candidate: Dictionary = _history[_cursor].duplicate(true)
 	candidate.placements[suspect] = cell

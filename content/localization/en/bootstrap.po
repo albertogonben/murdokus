@@ -158,3 +158,24 @@ msgstr "Shade the paper by dragging or using the area buttons."
 
 msgid "IMP_REVEALED"
 msgstr "Impression recovered"
+
+msgid "F3_BOARD"
+msgstr "Board"
+
+msgid "F3_OVERLAY"
+msgstr "Overlay"
+
+msgid "F3_COMPARISON"
+msgstr "Comparison"
+
+msgid "F3_IMPRESSION"
+msgstr "Impressions"
+
+msgid "F3_SAVE"
+msgstr "Save progress"
+
+msgid "F3_SAVED"
+msgstr "Progress saved"
+
+msgid "F3_SAVE_FAILED"
+msgstr "Could not save progress"

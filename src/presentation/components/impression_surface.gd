@@ -21,7 +21,9 @@ func cancel_drag() -> void:
 
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
+	if what == NOTIFICATION_WM_WINDOW_FOCUS_OUT or what == NOTIFICATION_APPLICATION_PAUSED:
+		cancel_drag()
+	elif what == NOTIFICATION_VISIBILITY_CHANGED and not is_visible_in_tree():
 		cancel_drag()
 
 

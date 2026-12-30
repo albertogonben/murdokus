@@ -1,6 +1,6 @@
 # Murdokus
 
-Prototipo 2D local para Windows y Android horizontal. La escena inicial abre el tablero experimental F3-T05 con dos momentos sintéticos.
+Prototipo 2D local para Windows y Android horizontal. Desde la barra superior se abre el tablero experimental o cualquiera de los tres acertijos sintéticos y se puede alternar entre español e inglés.
 
 ## Entorno
 
@@ -30,7 +30,7 @@ Solo el último caso debe devolver 1 con `FAIL en expected=CONTROL_NEGATIVO actu
 
 La suite incluye los [contratos públicos de F3-T02](docs/CONTRATOS_F3_T02.md). Para ejecutar solo las pruebas del catálogo y el fixture, usa `& $g --headless --script tests/contract/public_content_test.gd`.
 
-Para abrir el tablero, ejecuta `& $g --path .`. Selecciona un momento, una casilla y una ficha para colocarla. Retira fichas desde su casilla. Guarda una nota en la casilla seleccionada y vuelve al otro momento para comparar los borradores. La prueba interactúa con los controles en modo headless mediante `& $g --headless --script tests/unit/provisional_board_test.gd`.
+Para abrir la muestra integrada, ejecuta `& $g --path .`. En el tablero, selecciona un momento, una casilla y una ficha para colocarla. Retira fichas desde su casilla. Guarda una nota en la casilla seleccionada y vuelve al otro momento para comparar los borradores. **Guardar avance** conserva localmente las hipótesis, el progreso de los acertijos, el idioma y la vista abierta. Android intenta guardar también al pasar a segundo plano. Los cambios escritos en una nota se incorporan al avance al pulsar **Guardar nota**.
 
 Para abrir el prototipo AC-01, ejecuta `& $g --path . --language es -- --ac01`. Arrastra la plantilla o usa los botones de dirección. Puedes girarla 180° y comprobar la lectura cuando los anillos coincidan con las marcas. El selector conserva el progreso de cada soporte durante la sesión. Usa `--language en` para la versión inglesa.
 
@@ -51,6 +51,8 @@ New-Item -ItemType File -Force build/.gdignore | Out-Null
 & ./build/smoke.console.exe --headless --language en --quit
 & $g --headless --export-debug Android build/smoke.apk
 ```
+
+La [evidencia DEV de F3-T09](docs/qa/F3/F3-T09/README.md) documenta la exportación firmada para pruebas, la instalación y la validación en el emulador.
 
 ## Organización
 

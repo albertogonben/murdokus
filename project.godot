@@ -12,6 +12,10 @@ gdscript/warnings/untyped_declaration=2
 
 [display]
 
+window/size/viewport_width=960
+window/size/viewport_height=450
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
 window/handheld/orientation=0
 
 [internationalization]

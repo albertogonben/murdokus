@@ -19,6 +19,13 @@ func cancel_drag() -> void:
 	_finger = -1
 
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_WINDOW_FOCUS_OUT or what == NOTIFICATION_APPLICATION_PAUSED:
+		cancel_drag()
+	elif what == NOTIFICATION_VISIBILITY_CHANGED and not is_visible_in_tree():
+		cancel_drag()
+
+
 func _gui_input(event: InputEvent) -> void:
 	if model.is_empty() or model.revealed:
 		return
