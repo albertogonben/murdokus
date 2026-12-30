@@ -45,6 +45,8 @@ func _fixture_load() -> void:
 	var scene_data: Dictionary = result.fixture.scenario()
 	var board: Dictionary = result.fixture.board()
 	_expect(result.fixture.mission().id == "FIX-001", "misión sintética separada")
+	_expect(result.fixture.victim_id() == "FIX-V" and not board.suspect_ids.has(result.fixture.victim_id()),
+		"identidad pública de víctima en fixture v1, fuera del reparto obligatorio")
 	_expect(board.scenario_id == scene_data.id, "referencia a escenario")
 	_expect(board.state_id == result.fixture.state().id, "referencia a estado")
 	_expect(board.suspect_ids == ["FIX-A", "FIX-B"], "fichas públicas")
@@ -68,13 +70,15 @@ func _rejected_payloads() -> void:
 	if not source is Dictionary:
 		return
 	var cases: Array = [
-		[["schema_version"], 3, "unsupported_schema_version", "$.schema_version"],
+		[["schema_version"], 4, "unsupported_schema_version", "$.schema_version"],
 		[["board", "public_rule_version"], "2", "unsupported_public_rule_version", "$.board.public_rule_version"],
 		[["board", "state_id"], "MISSING", "unknown_ref", "$.board.state_id"],
 		[["board", "scenario_id"], "MISSING", "unknown_ref", "$.board.scenario_id"],
 		[["board", "suspect_ids"], ["FIX-A", "FIX-A"], "duplicate_ref", "$.board.suspect_ids[1]"],
 		[["board", "suspect_ids"], ["FIX-A"], "invalid_roster", "$.board.suspect_ids"],
 		[["board", "hidden_solution"], "private", "unexpected_field", "$.board"],
+		[["state", "victim_life_status"], "dead", "unexpected_field", "$.state"],
+		[["state", "victim_cell_id"], "A1", "unexpected_field", "$.state"],
 		[["catalog", "characters", 1, "id"], "FIX-V", "duplicate_id", "$.catalog.characters[1].id"],
 		[["catalog", "characters", 1, "id"], "ID con espacios", "invalid_id", "$.catalog.characters[1].id"],
 		[["catalog", "missions", 0, "suspect_refs"], ["FIX-V"], "unknown_ref", "$.catalog.missions[0].suspect_refs[0]"],

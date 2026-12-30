@@ -22,6 +22,10 @@ func mission() -> Dictionary:
 	return _catalog.mission(_mission_id)
 
 
+func victim_id() -> String:
+	return mission().victim_ref
+
+
 func character_name(id: String) -> String:
 	return _catalog.character(id).get("name", "")
 
@@ -32,6 +36,16 @@ func scenario() -> Dictionary:
 
 func state() -> Dictionary:
 	return _state.duplicate(true)
+
+
+func at_moment(id: String, ordinal: int, minute: int) -> RefCounted:
+	var board_data: Dictionary = board()
+	board_data.id = "%s-%s" % [board_data.id, id]
+	board_data.state_id = id
+	return get_script().new(_catalog, {
+		"mission_id": _mission_id, "scenario": _scenario,
+		"state": {"id": id, "ordinal": ordinal, "minute": minute}, "board": board_data,
+	})
 
 
 func board() -> Dictionary:

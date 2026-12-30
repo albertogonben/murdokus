@@ -36,6 +36,12 @@ class Snapshot:
 	var graph: Graph
 	var rules: Rules
 	var variables: Dictionary[String, int] = {}
+	var distance_cache: Dictionary[String, Dictionary] = {}
+
+	func distances_from(cell: String) -> Dictionary:
+		if not distance_cache.has(cell):
+			distance_cache[cell] = graph.distances_from(cell)
+		return distance_cache[cell]
 
 
 class Relation:
@@ -176,12 +182,12 @@ func _add_premise(problem: Problem, premise: Dictionary) -> bool:
 			var graph_state: Variant = premise.get("graph_state")
 			if not graph_state is String or not problem.states.has(graph_state):
 				return false
-			var graph: Graph = problem.states[graph_state].graph
+			var snapshot: Snapshot = problem.states[graph_state]
 			if kind == "distance":
-				if not _add_distances(problem, premise, graph, relation):
+				if not _add_distances(problem, premise, snapshot, relation):
 					return false
 			else:
-				return _add_route(problem, premise, graph, relation)
+				return _add_route(problem, premise, snapshot.graph, relation)
 		_:
 			return false
 	problem.relations.append(relation)
@@ -213,7 +219,7 @@ func _restrict(problem: Problem, index: int, allowed: Array) -> void:
 	problem.domains[index] = domain
 
 
-func _add_distances(problem: Problem, premise: Dictionary, graph: Graph, relation: Relation) -> bool:
+func _add_distances(problem: Problem, premise: Dictionary, snapshot: Snapshot, relation: Relation) -> bool:
 	var minimum: Variant = premise.get("minimum")
 	var maximum: Variant = premise.get("maximum")
 	if premise.size() != 6 or not minimum is int or not maximum is int:
@@ -221,7 +227,7 @@ func _add_distances(problem: Problem, premise: Dictionary, graph: Graph, relatio
 	if minimum < 0 or (maximum != -1 and maximum < minimum):
 		return false
 	for origin: String in problem.domains[relation.from_index]:
-		var distances: Dictionary[String, int] = graph.distances_from(origin)
+		var distances: Dictionary = snapshot.distances_from(origin)
 		for destination: String in problem.domains[relation.to_index]:
 			var distance: int = distances.get(destination, Graph.UNREACHABLE)
 			if distance >= minimum and (maximum == -1 or distance <= maximum):
@@ -286,7 +292,7 @@ func _propagate(problem: Problem, domains: Array[Array]) -> bool:
 	while changed:
 		changed = false
 		for board: Snapshot in problem.boards:
-			var removed: int = _prune_board(board, domains)
+			var removed: int = _prune_board(board, problem.cells, domains)
 			if removed < 0:
 				return false
 			changed = changed or removed > 0
@@ -298,7 +304,7 @@ func _propagate(problem: Problem, domains: Array[Array]) -> bool:
 	return true
 
 
-func _prune_board(board: Snapshot, domains: Array[Array]) -> int:
+func _prune_board(board: Snapshot, geometry: Dictionary[String, Vector2i], domains: Array[Array]) -> int:
 	var singletons: Dictionary[String, String] = {}
 	for suspect: String in board.variables:
 		var domain: Array = domains[board.variables[suspect]]
@@ -308,6 +314,13 @@ func _prune_board(board: Snapshot, domains: Array[Array]) -> int:
 		return 0
 	if not board.rules.assess(singletons).is_valid():
 		return -1
+	# Los dominios ya contienen solo casillas ocupables de su estado.
+	var occupied_rows: Dictionary[int, bool] = {}
+	var occupied_columns: Dictionary[int, bool] = {}
+	for cell: String in singletons.values():
+		var point: Vector2i = geometry[cell]
+		occupied_rows[point.y] = true
+		occupied_columns[point.x] = true
 	var removed: int = 0
 	for suspect: String in board.variables:
 		if singletons.has(suspect):
@@ -315,10 +328,9 @@ func _prune_board(board: Snapshot, domains: Array[Array]) -> int:
 		var index: int = board.variables[suspect]
 		var kept: Array[String] = []
 		for cell: String in domains[index]:
-			singletons[suspect] = cell
-			if board.rules.assess(singletons).is_valid():
+			var point: Vector2i = geometry[cell]
+			if not occupied_rows.has(point.y) and not occupied_columns.has(point.x):
 				kept.append(cell)
-		singletons.erase(suspect)
 		if kept.is_empty():
 			return -1
 		removed += domains[index].size() - kept.size()

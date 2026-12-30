@@ -6,6 +6,48 @@ msgstr ""
 msgid "BOOT_READY"
 msgstr "Murdokus ready"
 
+msgid "BOARD_VICTIM_OPTION"
+msgstr "V · %s (optional)"
+
+msgid "BOARD_LIFE_UNKNOWN"
+msgstr "Victim · unknown status"
+
+msgid "BOARD_LIFE_ALIVE"
+msgstr "Victim · alive (hypothesis)"
+
+msgid "BOARD_LIFE_DEAD"
+msgstr "Victim · dead (hypothesis)"
+
+msgid "BOARD_LEGEND"
+msgstr "Gray: wall · Amber: door\nV: victim · *: note"
+
+msgid "BOARD_INVALID_HYPOTHESIS"
+msgstr "Invalid hypothesis"
+
+msgid "BOARD_ROOM_Z01"
+msgstr "Library"
+
+msgid "BOARD_ROOM_Z02"
+msgstr "Study"
+
+msgid "BOARD_ROOM_Z03"
+msgstr "Drawing room"
+
+msgid "BOARD_ROOM_Z04"
+msgstr "Dining room"
+
+msgid "BOARD_ROOM_Z05"
+msgstr "Entrance hall"
+
+msgid "BOARD_ROOM_Z06"
+msgstr "Kitchen"
+
+msgid "BOARD_ROOM_Z07"
+msgstr "Terrace"
+
+msgid "BOARD_ROOM_Z08"
+msgstr "Garden"
+
 msgid "BOARD_TITLE"
 msgstr "Hypothesis board"
 

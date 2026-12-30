@@ -31,3 +31,11 @@ El solver propaga dominios y restricciones binarias en ambos sentidos, y usa `Pu
 Cada testigo es un mapa `estado → sospechoso → casilla`. `visited_nodes` cuenta los nodos procesados, incluida la raíz. `max_nodes` limita esos nodos y excluye la preparación de premisas. Un presupuesto cero en una entrada válida devuelve `node_limit`. Las entradas inválidas se señalan antes de buscar. Solo `ONE` acredita unicidad espacial.
 
 El alcance comprende posiciones espaciales y premisas unarias o binarias. La justificación de testimonios, la procedencia de evidencias, la identificación criminal y la integración jugable corresponden a sus etapas del plan. La comparación reproducible con el enumerador está en la [evidencia DEV](qa/F3/F3-T04/README.md).
+
+## Escala 9×9 · F3-R04
+
+El CSP consume el fixture público v3 mediante el mismo contrato. Una posición obligatoria corresponde a cada sospechoso de cada tablero incluido. La víctima opcional queda fuera de las variables y de los testigos. Los estados públicos sin tablero pueden intervenir en las premisas y quedan fuera de la proyección.
+
+La propagación comprueba con las reglas públicas las posiciones ya fijadas y filtra los restantes dominios por las filas y columnas ocupadas. Los dominios parten de casillas ocupables de cada estado y solo se reducen. Durante cada resolución, las premisas de distancia reutilizan resultados BFS por origen y por instantánea de grafo, de modo que puertas abiertas y cerradas en estados distintos conservan distancias propias. El presupuesto sigue contando nodos de búsqueda. La medición de tiempo incluye la preparación de las premisas.
+
+El contraste de 6, 8 y 10 tableros, incluidos casos con conflicto, ambigüedad, contexto y presupuesto agotado, se registra en la [evidencia DEV de F3-R04](qa/F3/F3-R04/README.md).

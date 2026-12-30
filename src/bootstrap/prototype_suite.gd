@@ -5,6 +5,7 @@ const Loader = preload("res://src/infrastructure/content/json_content_loader.gd"
 const Schema = preload("res://src/infrastructure/content/public_content_schema.gd")
 const Store = preload("res://src/infrastructure/storage/prototype_progress_store.gd")
 const Draft = preload("res://src/application/investigation/board_draft.gd")
+const Fixture = preload("res://src/domain/contracts/public_board_fixture.gd")
 const Board = preload("res://src/presentation/screens/provisional_board.gd")
 const OverlaySession = preload("res://src/domain/puzzles/overlay_session.gd")
 const ComparisonSession = preload("res://src/domain/puzzles/comparison_session.gd")
@@ -19,7 +20,9 @@ const ImpressionDemo = preload("res://src/bootstrap/impression_demo.gd")
 const SCREENS: Array[String] = ["board", "ac01", "ac02", "ac05"]
 const LABELS: Array[String] = ["F3_BOARD", "F3_OVERLAY", "F3_COMPARISON", "F3_IMPRESSION"]
 const LOCALES: Array[String] = ["es", "en"]
-const PATH: String = "user://f3-prototype"
+const PATH: String = "user://f3-prototype-9x9"
+const LEGACY_PATH: String = "user://f3-prototype"
+const BOARD_PATH: String = "res://content/prototypes/board-9x9.json"
 
 
 class Models:
@@ -36,6 +39,8 @@ var _models: Models
 var _locale: String
 var _active: String = "board"
 var _initial_screen: String
+var _legacy_path: String
+var _board_moment: int = 0
 var _last_saved: Dictionary = {}
 var _save_status: String = ""
 var _picker: OptionButton
@@ -46,9 +51,10 @@ var _host: Control
 var _views: Dictionary[String, Control] = {}
 
 
-func _init(path: String = PATH, initial_screen: String = "") -> void:
+func _init(path: String = PATH, initial_screen: String = "", legacy_path: String = "") -> void:
 	_store = Store.new(path)
 	_initial_screen = initial_screen
+	_legacy_path = legacy_path
 
 
 func _ready() -> void:
@@ -58,6 +64,11 @@ func _ready() -> void:
 			_store.accept(saved)
 			_last_saved = _snapshot()
 			break
+	if _models == null and not _legacy_path.is_empty():
+		# La muestra 3×3 usaba otra identidad de reparto y de plano.
+		for saved: Dictionary in Store.new(_legacy_path).candidates():
+			if _restore(saved.state, true):
+				break
 	if _models == null:
 		_models = _create_models(_locale)
 		if _models == null:
@@ -76,12 +87,13 @@ func _notification(what: int) -> void:
 
 func _create_models(locale: String) -> Models:
 	var models: Models = Models.new()
-	for path: String in ["res://content/prototypes/board-0.json", "res://content/prototypes/board-1.json"]:
-		var loaded: Schema.Result = Loader.load_fixture(path)
-		if not loaded.ok():
-			push_error("Prototipo: %s (%s)" % [loaded.code, loaded.path])
-			return null
-		models.boards.append(Draft.new(loaded.fixture))
+	var loaded: Schema.Result = Loader.load_fixture(BOARD_PATH)
+	if not loaded.ok():
+		push_error("Prototipo: %s (%s)" % [loaded.code, loaded.path])
+		return null
+	for index: int in range(2):
+		var moment: Fixture = loaded.fixture.at_moment("DEMO-9X9-%d" % index, index, 10 * index) as Fixture
+		models.boards.append(Draft.new(moment))
 	var spanish: bool = locale == "es"
 	models.overlays = OverlayDemo.supports(spanish)
 	models.comparison = ComparisonDemo.create(spanish)
@@ -89,7 +101,7 @@ func _create_models(locale: String) -> Models:
 	return models
 
 
-func _restore(state: Dictionary) -> bool:
+func _restore(state: Dictionary, legacy: bool = false) -> bool:
 	var locale: Variant = state.get("locale")
 	var screen: Variant = state.get("screen")
 	if not LOCALES.has(locale) or not SCREENS.has(screen):
@@ -98,18 +110,22 @@ func _restore(state: Dictionary) -> bool:
 	if models == null:
 		return false
 	var boards: Variant = state.get("boards")
+	var moment: Variant = state.get("board_moment", 0)
 	var overlays: Variant = state.get("overlays")
 	var comparison: Variant = state.get("comparison")
 	var impression: Variant = state.get("impression")
-	if not boards is Array or boards.size() != models.boards.size():
-		return false
+	if not legacy:
+		if not moment is int or moment < 0 or moment >= models.boards.size():
+			return false
+		if not boards is Array or boards.size() != models.boards.size():
+			return false
+		for index: int in range(boards.size()):
+			if not boards[index] is Dictionary or not models.boards[index].restore(boards[index]):
+				return false
 	if not overlays is Array or overlays.size() != models.overlays.size():
 		return false
 	if not comparison is Dictionary or not impression is Dictionary:
 		return false
-	for index: int in range(boards.size()):
-		if not boards[index] is Dictionary or not models.boards[index].restore(boards[index]):
-			return false
 	for index: int in range(overlays.size()):
 		if not overlays[index] is Dictionary or not models.overlays[index].restore(overlays[index]):
 			return false
@@ -118,6 +134,7 @@ func _restore(state: Dictionary) -> bool:
 	_models = models
 	_locale = locale
 	_active = screen
+	_board_moment = 0 if legacy else moment
 	return true
 
 
@@ -129,7 +146,7 @@ func _snapshot() -> Dictionary:
 	for overlay: OverlaySession in _models.overlays:
 		overlays.append(overlay.progress())
 	return {
-		"locale": _locale, "screen": _active, "boards": boards, "overlays": overlays,
+		"locale": _locale, "screen": _active, "board_moment": _board_moment, "boards": boards, "overlays": overlays,
 		"comparison": _models.comparison.progress(), "impression": _models.impression.progress(),
 	}
 
@@ -183,7 +200,9 @@ func _open(id: String) -> void:
 		var view: Control
 		match id:
 			"board":
-				view = Board.new(_models.boards)
+				var board: Board = Board.new(_models.boards, _board_moment)
+				board.moment_changed.connect(func(index: int) -> void: _board_moment = index)
+				view = board
 			"ac01":
 				view = Overlay.new(_models.overlays)
 			"ac02":
@@ -201,9 +220,11 @@ func _change_language(index: int) -> void:
 		return
 	var state: Dictionary = _snapshot()
 	state.locale = LOCALES[index]
+	var boards: Array[Draft] = _models.boards
 	if not _restore(state):
 		_language.select(LOCALES.find(_locale))
 		return
+	_models.boards = boards
 	for view: Control in _views.values():
 		_host.remove_child(view)
 		view.queue_free()

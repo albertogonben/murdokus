@@ -1,5 +1,5 @@
 extends RefCounted
-## Validador del subconjunto público v1. Acepta solo campos declarados.
+## Validador de los formatos públicos. Acepta solo campos declarados.
 
 const ContentCatalog = preload("res://src/domain/contracts/content_catalog.gd")
 const PublicBoardFixture = preload("res://src/domain/contracts/public_board_fixture.gd")
@@ -36,6 +36,7 @@ const BOARD_FIELDS: Dictionary = {
 }
 const SCHEMA_VERSION: int = 1
 const SPATIAL_FIXTURE_VERSION: int = 2
+const ZONED_FIXTURE_VERSION: int = 3
 const INT_MAX: int = 2147483647
 
 
@@ -69,7 +70,7 @@ func catalog(value: Variant) -> Result:
 
 func fixture(value: Variant) -> Result:
 	_result = Result.new()
-	if not _versioned(value, FIXTURE_FIELDS, "$", SPATIAL_FIXTURE_VERSION):
+	if not _versioned(value, FIXTURE_FIELDS, "$", ZONED_FIXTURE_VERSION):
 		return _result
 	var data: Dictionary = value.duplicate(true)
 	var content: ContentCatalog = _catalog(data.catalog, "$.catalog")
@@ -166,10 +167,14 @@ func _mission(data: Dictionary, characters: Dictionary, texts: Dictionary, path:
 
 func _scenario(data: Dictionary, version: int) -> bool:
 	var path: String = "$.scenario"
-	var fields: Dictionary = SCENARIO_FIELDS
-	if version == SPATIAL_FIXTURE_VERSION:
-		fields = SCENARIO_FIELDS.duplicate()
+	var fields: Dictionary = SCENARIO_FIELDS.duplicate()
+	var cell_fields: Dictionary = CELL_FIELDS.duplicate()
+	var zoned: bool = version == ZONED_FIXTURE_VERSION
+	if version >= SPATIAL_FIXTURE_VERSION:
 		fields["edges"] = TYPE_ARRAY
+	if zoned:
+		fields["room_ids"] = TYPE_ARRAY
+		cell_fields["room_id"] = TYPE_STRING
 	if not _shape(data, fields, path):
 		return false
 	if not _identifier(data.id, path + ".id") or not _identifier(data.version, path + ".version"):
@@ -178,13 +183,21 @@ func _scenario(data: Dictionary, version: int) -> bool:
 		return false
 	if not _integer(data.height, 1, INT_MAX, path + ".height"):
 		return false
-	var cells: Dictionary = _index(data.cells, CELL_FIELDS, path + ".cells")
+	var rooms: Dictionary = {}
+	if zoned:
+		rooms = _room_ids(data.room_ids)
+		if not _result.ok():
+			return false
+	var cells: Dictionary = _index(data.cells, cell_fields, path + ".cells")
 	if not _result.ok():
 		return false
 	var coordinates: Dictionary = {}
 	for i: int in range(data.cells.size()):
 		var cell: Dictionary = data.cells[i]
 		var item: String = "%s.cells[%d]" % [path, i]
+		if zoned and not rooms.has(cell.room_id):
+			_result.fail("unknown_ref", item + ".room_id")
+			return false
 		if not _integer(cell.row, 0, int(data.height) - 1, item + ".row"):
 			return false
 		if not _integer(cell.column, 0, int(data.width) - 1, item + ".column"):
@@ -201,17 +214,40 @@ func _scenario(data: Dictionary, version: int) -> bool:
 		cell.column = point.x
 	data.width = int(data.width)
 	data.height = int(data.height)
-	return version == SCHEMA_VERSION or _edges(data.edges, cells)
+	return version == SCHEMA_VERSION or _edges(data.edges, cells, zoned)
 
 
-func _edges(edges: Array, cells: Dictionary) -> bool:
-	var seen: Dictionary[Vector2i, bool] = {}
+func _room_ids(values: Array) -> Dictionary:
+	var rooms: Dictionary = {}
+	if values.is_empty():
+		_result.fail("empty_collection", "$.scenario.room_ids")
+		return rooms
+	for i: int in range(values.size()):
+		var path: String = "$.scenario.room_ids[%d]" % i
+		var id: Variant = values[i]
+		if not id is String:
+			_result.fail("invalid_type", path)
+			return rooms
+		if not _identifier(id, path):
+			return rooms
+		if rooms.has(id):
+			_result.fail("duplicate_id", path)
+			return rooms
+		rooms[id] = true
+	return rooms
+
+
+func _edges(edges: Array, cells: Dictionary, zoned: bool) -> bool:
+	var fields: Dictionary = EDGE_FIELDS.duplicate()
+	if zoned:
+		fields["boundary_kind"] = TYPE_STRING
+	var seen: Dictionary[Vector2i, String] = {}
 	var indices: Dictionary[String, int] = {}
 	for id: String in cells:
 		indices[id] = indices.size()
 	for i: int in range(edges.size()):
 		var path: String = "$.scenario.edges[%d]" % i
-		if not _shape(edges[i], EDGE_FIELDS, path):
+		if not _shape(edges[i], fields, path):
 			return false
 		var edge: Dictionary = edges[i]
 		if not cells.has(edge.from_cell):
@@ -233,7 +269,19 @@ func _edges(edges: Array, cells: Dictionary) -> bool:
 		if seen.has(pair):
 			_result.fail("duplicate_edge", path)
 			return false
-		seen[pair] = true
+		var kind: String = edge.get("boundary_kind", "")
+		if zoned:
+			if kind not in ["open", "wall", "door"]:
+				_result.fail("invalid_boundary_kind", path + ".boundary_kind")
+				return false
+			if (kind == "wall" and edge.traversal_allowed) or (kind == "open" and not edge.traversal_allowed):
+				_result.fail("invalid_boundary_traversal", path + ".traversal_allowed")
+				return false
+			var reverse: Vector2i = Vector2i(pair.y, pair.x)
+			if seen.has(reverse) and seen[reverse] != kind:
+				_result.fail("inconsistent_boundary_kind", path + ".boundary_kind")
+				return false
+		seen[pair] = kind
 	return true
 
 

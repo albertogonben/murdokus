@@ -24,6 +24,7 @@ Invoke-GodotCheck @('--script','tests/run.gd','--','--force-failure') 'FAIL en e
 Invoke-GodotCheck @('--script','tests/contract/public_content_test.gd') '(?m)^PASS F3-T02 \([0-9]+\)$'
 Invoke-GodotCheck @('--script','tests/unit/spatial_test.gd') '(?m)^PASS F3-T03 \([0-9]+\)$'
 Invoke-GodotCheck @('--script','tests/unit/public_deduction_test.gd') '(?m)^PASS F3-T04 \([0-9]+\)$'
+Invoke-GodotCheck @('--script','tests/unit/public_deduction_scale_test.gd') '(?m)^PASS F3-R04 \([0-9]+\)$'
 Invoke-GodotCheck @('--script','tests/unit/provisional_board_test.gd') '(?m)^PASS F3-T05 \([0-9]+\)$'
 Invoke-GodotCheck @('--language','en','--quit','--','--ac01') '(?m)^Murdokus ready$'
 Invoke-GodotCheck @('--script','tests/unit/overlay_test.gd') '(?m)^PASS F3-T06 \([0-9]+\)$'
