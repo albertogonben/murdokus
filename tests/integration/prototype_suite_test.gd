@@ -110,6 +110,7 @@ func _run() -> void:
 	resumed = _reopen(resumed, path)
 	_expect(resumed._snapshot() == partial, "rechaza estado inválido y restaura la anterior")
 	_legacy_progress(path, partial)
+	_future_progress(path + "-future", partial)
 	resumed.queue_free()
 	for slot: int in range(2):
 		DirAccess.remove_absolute("%s.%d" % [path, slot])
@@ -200,6 +201,45 @@ func _reopen(previous: Suite, path: String) -> Suite:
 	root.add_child(suite)
 	suite.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	return suite
+
+
+func _future_progress(path: String, snapshot: Dictionary) -> void:
+	var payload: PackedByteArray = var_to_bytes({"version": 2, "revision": 3, "state": snapshot})
+	var context: HashingContext = HashingContext.new()
+	context.start(HashingContext.HASH_SHA256)
+	context.update(payload)
+	var future: PackedByteArray = context.finish() + payload
+	var fixture: FileAccess = FileAccess.open(path + ".0", FileAccess.WRITE)
+	fixture.store_buffer(future)
+	fixture.close()
+
+	var suite: Suite = Suite.new(path)
+	root.add_child(suite)
+	_expect(suite._snapshot() != snapshot, "no carga la instantánea de versión futura")
+	suite._save.pressed.emit()
+	_expect(suite._save_status == "F3_SAVE_FAILED" and FileAccess.get_file_as_bytes(path + ".0") == future,
+		"el guardado manual rechaza la escritura sobre la única ranura futura")
+	suite.queue_free()
+	DirAccess.remove_absolute(path + ".0")
+
+	_expect(Store.new(path).save(snapshot), "crea una ranura v1 junto a la futura")
+	fixture = FileAccess.open(path + ".1", FileAccess.WRITE)
+	fixture.store_buffer(future)
+	fixture.close()
+	var current: PackedByteArray = FileAccess.get_file_as_bytes(path + ".0")
+	var mixed: Suite = Suite.new(path)
+	root.add_child(mixed)
+	_expect(mixed._snapshot() == snapshot, "restaura v1 aunque la otra ranura sea futura")
+	mixed._language.item_selected.emit(0)
+	mixed.notification(NOTIFICATION_APPLICATION_PAUSED)
+	_expect(mixed._save_status == "F3_SAVE_FAILED" and mixed._snapshot() != snapshot,
+		"la suspensión rechaza la escritura y conserva los cambios en memoria")
+	_expect(FileAccess.get_file_as_bytes(path + ".0") == current
+		and FileAccess.get_file_as_bytes(path + ".1") == future,
+		"el guardado conserva la ranura futura y la última ranura v1")
+	mixed.queue_free()
+	DirAccess.remove_absolute(path + ".0")
+	DirAccess.remove_absolute(path + ".1")
 
 
 func _expect(condition: bool, label: String) -> void:

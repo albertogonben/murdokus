@@ -1,5 +1,7 @@
 # F3-QA · Dictamen independiente
 
+> **Actualización operativa · DEC-QA-001.** El dictamen del 30/12/2026 se conserva como antecedente. La prueba física se traslada a F10. El APK R06 original recibió **NO APTO** por QA-F3-01. [Dictamen complementario histórico](DICTAMEN_COMPLEMENTARIO.md) La candidata corregida recibió **APTO** en la revisión independiente; queda pendiente la aceptación del propietario. [Dictamen vigente](DICTAMEN_QA_F3_01.md) [Decisión](../../DEC-QA-001.md) · [Protocolo](ANDROID_EMULATOR.md) · [Prompt](PROMPT_COMPLEMENTARIO.md)
+
 **INDETERMINADO · 30/12/2026.** La regresión y los contrastes técnicos ejecutados fueron satisfactorios para el alcance F3 probado. Queda sin evidencia la prueba de la candidata en un teléfono Android. ADB devolvió cero dispositivos. La aceptación anterior de R06 correspondía a su entrega DEV con esa prueba pendiente. F3 sigue pendiente de cierre y F4 permanece bloqueada. [Prueba física pendiente](ANDROID_FISICO.md) · [Puerta del plan](../../../PLAN_RECONCILIACION_F3.md#5-puerta-de-cierre-y-transición-a-f4)
 
 ## Identificación y método

@@ -1,5 +1,7 @@
 # F3-R06 · Candidata DEV y regresión integrada
 
+> Entrega DEV histórica. [DEC-QA-001](../../DEC-QA-001.md) traslada la validación física a F10 y dispone la [validación complementaria en emulador](../F3-QA/ANDROID_EMULATOR.md) sobre el APK existente si se acredita su identidad.
+
 30/12/2026 · `f3` sobre `c0bc37b2d16b74f0b5a0a8abe08aaaeeee097bf4`. R01–R05 aprobadas por el propietario sobre el árbol local. Autorización exclusiva para integrar la candidata y validar su regresión y Android físico. [Plan operativo](../../../PLAN_RECONCILIACION_F3.md#2-reconciliación-técnica)
 
 **Estado de entrega:** candidata congelada y regresión headless satisfactoria. Validación con teléfono físico pendiente por falta de dispositivo. Consta como pendiente de aceptación completa de R06.

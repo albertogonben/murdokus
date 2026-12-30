@@ -1,5 +1,7 @@
 # F3-QA · Expectativas previas a la ejecución
 
+> Expectativas históricas del QA original. Para el complemento, fijar un oráculo previo conforme a [DEC-QA-001](../../DEC-QA-001.md) y al [protocolo Android Emulator](ANDROID_EMULATOR.md), que actualizan la cobertura Android exigible en F3. QA debe valorar expresamente QA-F3-01.
+
 30/12/2026 · Rama `f3` · base Git `c0bc37b2d16b74f0b5a0a8abe08aaaeeee097bf4`. La revisión se refiere a la copia local reconciliada congelada de 199 archivos. SHA-256 del manifiesto `B5B67DA7A065799D02A37F062F746311C00D6E3C76912B1E1C456C3C62D8EC74`. Base común con `main` `b1d3ed9cbb627d9e90bd64f03d824d685f1edcfd`. Los registros nuevos de F3-QA se mantienen fuera de la candidata. Este documento fija criterios antes de releer las conclusiones de DEV.
 
 | Área | Oráculo y resultado esperado |

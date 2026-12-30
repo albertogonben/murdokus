@@ -6,8 +6,8 @@
 
 Completar la viabilidad de F3 contra la última baseline aprobada, plantear y revisar el diseño visual antes de F4 y someter una nueva candidata a QA independiente. No rehacer F3-T01–T09: conservar sus nueve aprobaciones y evidencias DEV, identificadas por la candidata histórica `c0bc37b2d16b74f0b5a0a8abe08aaaeeee097bf4` de `f3`. Las 467 comprobaciones registradas no constituyen QA ni acreditan la nueva escala.
 
-- Fuente normativa: `F2_BASELINE_RETROSPECTIVA_OFICIAL.zip`, aprobado el 30/12/2026; `ACTA_CIERRE_F2_RETROSPECTIVA.md` y `TRASPASO_CODEX_F3.md` documentan el cierre y las decisiones. La ubicación local del ZIP y su manifiesto todavía deben verificarse en R01. El SHA de la candidata documental aprobada no debe confundirse con el del ZIP oficial.
-- Las copias actuales de `docs/design/` siguen siendo F2-T10. Solo R01 podrá incorporar los archivos normativos oficiales verificados. No alterar manualmente `PLAN_TECNICO.md`, la dirección artística, el manifiesto u otras fuentes aprobadas para representar la planificación de este bloque.
+- Fuente normativa: `F2_BASELINE_RETROSPECTIVA_OFICIAL.zip`, aprobado el 30/12/2026; `ACTA_CIERRE_F2_RETROSPECTIVA.md` y `TRASPASO_CODEX_F3.md` documentan el cierre y las decisiones. R01 verificó el ZIP oficial y las 21 entradas de su manifiesto. Consultar la [evidencia de incorporación](qa/F3/F3-R01/README.md). El SHA de la candidata documental aprobada no debe confundirse con el del ZIP oficial.
+- Las copias de `docs/design/` corresponden a F2-RET, incorporada en R01. No alterar manualmente `PLAN_TECNICO.md`, la dirección artística, el manifiesto u otras fuentes aprobadas para representar la planificación de este bloque.
 - Este documento es un suplemento operativo aprobado al plan de 42 unidades F3–F10, no una revisión de las reglas ni de la arquitectura. Agrega seis unidades de reconciliación y ocho de diseño conceptual antes de QA F3; no renumera unidades originales. Las fases restantes mantienen su orden y QA independiente. Consultar [seguimiento](SEGUIMIENTO.md) y [operativa](CODEX.md).
 
 ## 2. Reconciliación técnica
@@ -19,7 +19,7 @@ Completar la viabilidad de F3 contra la última baseline aprobada, plantear y re
 | F3-R03 | Plano candidato 9×9 y fixture público | R02 aprobada | 81 celdas potenciales; zonas, aristas de pared/puerta, ocupabilidad y transitabilidad diferenciadas; ocho fichas obligatorias y víctima opcional representable; BFS contrastado con rutas conocidas | Pendiente |
 | F3-R04 | CSP espacial conjunto a escala | R03 aprobada | Cero/una/varias/indeterminada; proyección de posiciones obligatorias única cuando corresponda, restricciones temporales bidireccionales, testigos y contraste independiente; medir nodos, tiempos y límites sobre casos representativos de la referencia 6–10 murdokus, sin historia criminal ni garantía de rendimiento universal | Pendiente |
 | F3-R05 | Tablero provisional, proyección pública y persistencia | R04 aprobada | 9×9 y ocho fichas obligatorias con víctima opcional, notas, cambio de momento, deshacer/rehacer, avisos solo por regla pública y restauración de avances; interacción ratón/tacto, ES/EN, sin oráculo de verdad | Pendiente |
-| F3-R06 | Integración y regresión de la nueva candidata | R05 aprobada | Tablero y tres acertijos digitales integrados, reanudables y guardados; regresión headless, presentación horizontal y validación Android en teléfono físico, evidencia reproducible y candidata identificada por SHA. Si no está disponible un dispositivo, registrar límite; no dar por superada la prueba | Pendiente |
+| F3-R06 | Integración y regresión de la nueva candidata | R05 aprobada | Tablero y tres acertijos integrados, reanudables y guardados. Regresión headless y evidencia reproducible con candidata identificada. La comprobación Android complementaria se realiza en F3-QA mediante emulador según DEC-QA-001. | Entrega DEV aceptada, comprobación complementaria pendiente |
 
 Los contratos, grafo, CSP, UI, almacenamiento y acertijos existentes se reutilizarán cuando su compatibilidad se demuestre. No se adelanta la prueba criminal de F4, la investigación completa de F5, simulación ni generación procedural. El plano candidato no fija por sí solo la realización narrativa definitiva de MIS-001.
 
@@ -55,9 +55,11 @@ Prioridad: V01–V04, después V05–V08. Las composiciones son revisables en F4
 ## 5. Puerta de cierre y transición a F4
 
 1. R01–R06 revisadas por el propietario; V01–V08 revisadas y decisiones conceptuales aceptadas o explícitamente diferidas con su destino. No exigir acabado artístico de F9.
-2. Identificar la nueva candidata F3 (SHA, baseline, evidencias y paquetes); abrir F3-QA con autorización separada y revisor independiente. Fijar expectativas antes de leer conclusiones DEV y verificar los casos F2-RET aplicables, incluida validación física/ergonomía cuando corresponda. QA no modifica la candidata. Registrar por separado la valoración visual del propietario.
+2. Usar la candidata congelada identificada en el [expediente F3-QA](qa/F3/F3-QA/README.md) y abrir el QA complementario con autorización separada y revisor independiente. Fijar expectativas antes de leer conclusiones DEV, reutilizar la evidencia acreditada, ejecutar las comprobaciones Android pendientes y determinar si QA-F3-01 impide el cierre de F3. Registrar por separado la valoración visual del propietario.
 3. Solo QA APTO permite solicitar aceptación de fase. NO APTO o INDETERMINADO mantienen el bloqueo; menores requieren aceptación explícita. Si hay correcciones, nueva candidata identificada y revisión correspondiente.
 4. Solo con QA APTO y aceptación del propietario podrá solicitarse autorización para push/PR hacia `main`; integración manual por el propietario. F4-T01 requiere autorización separada y base integrada. No iniciar automáticamente F4.
+
+Aplicar [DEC-QA-001](qa/DEC-QA-001.md) y el [protocolo complementario](qa/F3/F3-QA/ANDROID_EMULATOR.md). La validación en teléfonos físicos pasa a F10. F9 conserva la validación visual y adaptativa.
 
 ## 6. Primera tarea y control de cambios
 

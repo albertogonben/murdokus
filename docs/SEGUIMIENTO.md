@@ -224,3 +224,32 @@ El propietario acepta el dictamen **INDETERMINADO** y confirma que sigue sin dis
 - El historial conserva T01–T09. La consolidación agrupa F2-RET y R01, los cambios acumulados de R02–R05, la evidencia DEV de R06, los conceptos y evidencias V01–V08, y el expediente de F3-QA. Las aprobaciones siguen registradas en las entradas históricas.
 - El [manifiesto QA](qa/F3/F3-QA/CANDIDATE.sha256) identifica la candidata congelada de 199 archivos. Antes de consolidar, solo difería este seguimiento. README y CODEX se actualizan para identificar el repositorio oficial. El manifiesto y los informes QA se conservan. Se reutilizan las pruebas acreditadas y se consulta [GitHub Actions para f3](https://github.com/albertogonben/murdokus/actions?query=branch%3Af3) para el estado del respaldo.
 - Sigue vigente el dictamen **INDETERMINADO**. Quedan la prueba en Android físico y el hallazgo QA-F3-01 para F5-T06/F8-T02. F4 permanece bloqueada.
+
+## DEC-QA-001 · Estrategia Android aprobada
+
+- El propietario aprueba el uso de Android Emulator y ADB durante el desarrollo y regresiones selectivas según el alcance de cada fase. F9 mantiene la validación visual y adaptativa. La validación en teléfonos físicos se traslada a F10. [Decisión aprobada](qa/DEC-QA-001.md)
+- En la revisión documental sobre `f3` (`19b716a`), el cotejo confirmó la candidata congelada 199/199, el ZIP R06 157/157, el APK acreditado y F2-RET 21/21. Los resultados técnicos previos acreditados se reutilizarán por cobertura. Queda pendiente ejecutar el recorrido complementario en emulador. [Plan operativo](PLAN_RECONCILIACION_F3.md) · [Protocolo](qa/F3/F3-QA/ANDROID_EMULATOR.md) · [Prompt](qa/F3/F3-QA/PROMPT_COMPLEMENTARIO.md)
+- Se conserva el dictamen histórico INDETERMINADO. QA independiente debe determinar si el tratamiento de QA-F3-01 impide el cierre de F3. F4 permanece bloqueada. Esta revisión documental no ejecuta las pruebas complementarias ni emite un dictamen.
+
+
+## F3-QA complementario · 30/12/2026
+
+- El propietario autorizó ejecutar el complemento de DEC-QA-001. QA reutilizó el APK R06 acreditado y los contrastes independientes sobre la candidata congelada de 199 archivos. Se ejecutó el recorrido Android en AVD API 36 x86_64 con ADB y dos perfiles horizontales, con cobertura parcial de variantes.
+- **NO APTO. QA-F3-01 bloquea el cierre.** En el APK, el guardado sustituyó una ranura sintética v2 de 1.276 bytes por una v1 de 928 bytes y anunció éxito. La protección del guardado futuro es exigible en la operación de guardado ya entregada en F3. F4 sigue bloqueada. [Evidencia, límites y dictamen](qa/F3/F3-QA/DICTAMEN_COMPLEMENTARIO.md)
+
+## QA-F3-01 · Corrección DEV y nueva candidata
+
+- Se protegió la ranura de formato futuro antes de escribir. Si ocupa el destino, el guardado devuelve error y preserva los bytes de la ranura futura y de la última instantánea v1 aceptada.
+- Suite headless satisfactoria con 617 comprobaciones, incluidas seis nuevas de protección de guardados, y F2-RET 21/21. El control negativo con el almacén anterior detectó el fallo.
+- Nueva candidata de 205 archivos, con ZIP de fuentes y APK Android firmado, identificada por manifiesto `2BF0A1D3C13C6952B101C43BD1A41EBF2B72CC1755717782F2FBF0D0D29D3D33`. Pendiente QA independiente sobre esa identidad. F4 sigue bloqueada. [Entrega, huellas y evidencias](qa/F3/F3-QA/CANDIDATA_QA_F3_01.md)
+
+## QA-F3-01 · Revisión independiente de la nueva candidata
+
+- **APTO** para la candidata identificada por el manifiesto `2BF0A1D3C13C6952B101C43BD1A41EBF2B72CC1755717782F2FBF0D0D29D3D33`. Android Emulator y ADB confirmaron que el guardado manual y por suspensión preserva los bytes de una ranura futura y de la v1 previa en el caso mixto. QA-F3-01 deja de bloquear el cierre para esta candidata.
+- Regresión v1 satisfactoria en Android, con carga de un guardado del APK anterior, alternancia de ranuras, reanudación en frío, recuperación tras truncamiento y escritura posterior. Integración independiente 36/36. Evidencia previa reutilizada según identidad y alcance.
+- Pendiente aceptación del propietario. F4 sigue bloqueada según el plan operativo. [Dictamen y evidencias](qa/F3/F3-QA/DICTAMEN_QA_F3_01.md)
+
+## Cierre de F3 aprobado · 30/12/2026
+
+- El propietario acepta el dictamen independiente **APTO** de la candidata QA-F3-01 y aprueba el cierre de F3. El manifiesto de referencia es `2BF0A1D3C13C6952B101C43BD1A41EBF2B72CC1755717782F2FBF0D0D29D3D33`. La revisión verificó la protección de guardados futuros y la regresión v1. [Dictamen](qa/F3/F3-QA/DICTAMEN_QA_F3_01.md)
+- El propietario autoriza preparar la PR de `f3` a `main` y se reserva la integración. F4 queda sin iniciar y requiere autorización separada tras integrar la base.

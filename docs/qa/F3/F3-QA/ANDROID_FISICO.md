@@ -1,5 +1,7 @@
 # F3-QA · Android físico pendiente
 
+> Protocolo histórico de F3. [DEC-QA-001](../../DEC-QA-001.md) traslada la validación física a F10 sobre el paquete pertinente de esa fase. El [protocolo complementario en emulador](ANDROID_EMULATOR.md) gobierna F3-QA.
+
 **Estado a 30/12/2026: prueba física sin ejecutar.** Durante F3-R06 el propietario confirmó que no tenía un teléfono disponible. En F3-QA se volvió a consultar ADB 35.0.2 con `adb -P 15037 devices -l`. El comando terminó con código 0 y devolvió cero dispositivos. Por tanto, quedaron pendientes instalación, tacto y ergonomía, y guardado y reanudación tras suspender en un teléfono.
 
 ## Paquete de prueba
