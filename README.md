@@ -36,6 +36,8 @@ Para abrir el prototipo AC-01, ejecuta `& $g --path . --language es -- --ac01`. 
 
 Para abrir el prototipo AC-02, ejecuta `& $g --path . --language es -- --ac02`. Marca los campos cuyo contenido cambia y pulsa **Comprobar**. Los botones **Reducir** y **Ampliar** ajustan el zoom en las dos versiones. Usa `--language en` para la versión inglesa.
 
+Para abrir el prototipo AC-05, ejecuta `& $g --path . --language es -- --ac05`. Sombrea el papel arrastrando o cubre zonas con los botones, que también funcionan con teclado. La impresión aparece cuando hay suficiente cobertura en cada zona que conserva marcas. **Pausar** y **Reanudar** conservan el avance durante la sesión. Usa `--language en` para la versión inglesa.
+
 En PR a main también se descargan las plantillas oficiales para exportar y arrancar la versión Windows.
 
 ## Exportaciones locales de humo

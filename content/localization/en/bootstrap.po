@@ -131,3 +131,30 @@ msgstr "Observed changes"
 
 msgid "CMP_REVIEW"
 msgstr "Review your selection in both records."
+
+msgid "IMP_TITLE"
+msgstr "Notepad"
+
+msgid "IMP_PAUSE"
+msgstr "Pause"
+
+msgid "IMP_RESUME"
+msgstr "Resume"
+
+msgid "IMP_TOP"
+msgstr "Upper area"
+
+msgid "IMP_MIDDLE"
+msgstr "Middle area"
+
+msgid "IMP_BOTTOM"
+msgstr "Lower area"
+
+msgid "IMP_AREA"
+msgstr "%s · %d/%d"
+
+msgid "IMP_INSTRUCTIONS"
+msgstr "Shade the paper by dragging or using the area buttons."
+
+msgid "IMP_REVEALED"
+msgstr "Impression recovered"

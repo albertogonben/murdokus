@@ -131,3 +131,30 @@ msgstr "Cambios observados"
 
 msgid "CMP_REVIEW"
 msgstr "Revisa la selección en ambos registros."
+
+msgid "IMP_TITLE"
+msgstr "Bloc de notas"
+
+msgid "IMP_PAUSE"
+msgstr "Pausar"
+
+msgid "IMP_RESUME"
+msgstr "Reanudar"
+
+msgid "IMP_TOP"
+msgstr "Zona superior"
+
+msgid "IMP_MIDDLE"
+msgstr "Zona central"
+
+msgid "IMP_BOTTOM"
+msgstr "Zona inferior"
+
+msgid "IMP_AREA"
+msgstr "%s · %d/%d"
+
+msgid "IMP_INSTRUCTIONS"
+msgstr "Sombrea el papel arrastrando o usando los botones de zona."
+
+msgid "IMP_REVEALED"
+msgstr "Impresión recuperada"

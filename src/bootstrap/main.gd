@@ -8,6 +8,8 @@ const Overlay = preload("res://src/presentation/screens/overlay_prototype.gd")
 const OverlayDemo = preload("res://src/bootstrap/overlay_demo.gd")
 const Comparison = preload("res://src/presentation/screens/comparison_prototype.gd")
 const ComparisonDemo = preload("res://src/bootstrap/comparison_demo.gd")
+const Impression = preload("res://src/presentation/screens/impression_prototype.gd")
+const ImpressionDemo = preload("res://src/bootstrap/impression_demo.gd")
 
 
 func _ready() -> void:
@@ -22,6 +24,12 @@ func _ready() -> void:
 			TranslationServer.get_locale().begins_with("es")))
 		add_child(comparison)
 		comparison.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		return
+	if OS.get_cmdline_user_args().has("--ac05"):
+		var impression: Impression = Impression.new(ImpressionDemo.create(
+			TranslationServer.get_locale().begins_with("es")))
+		add_child(impression)
+		impression.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		return
 	var drafts: Array[Draft] = []
 	for path: String in ["res://content/prototypes/board-0.json", "res://content/prototypes/board-1.json"]:

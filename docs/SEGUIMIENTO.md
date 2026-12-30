@@ -61,4 +61,13 @@
 - [Evidencia DEV](qa/F3/F3-T07/README.md) con 38 comprobaciones, regresiones previas y manifiesto F2. La restauración se verifica en memoria y la vista mediante señales de controles. QA independiente de fase pendiente.
 - Una sesión de implementación. Tiempo humano y consumo de créditos sin medición disponible.
 - Aprobación y commit local autorizados el 30/12/2026. Commit en `f3` identificado por `feat(F3-T07): implementar AC-02 comparación`.
-- F3-T08 requiere autorización propia.
+- La dependencia F3-T08 se autorizó por separado.
+
+## F3-T08 · 30/12/2026 · Aprobada por el propietario
+
+- Autorización exclusiva para AC-05 impresiones. Rama `f3`, base revisada `e8d6346`. Referencias en PLAN_TECNICO, ACERTIJOS_DINAMICOS, ARQUITECTURA ADR-11, MOTORES §6 y MODELO_DATOS §8.
+- Bloc sintético ES/EN con cobertura discreta por arrastre o selección de zona. Umbral provisional del 85 % por zona con marcas, lectura instrumental única y pausa con reanudación. Los datos de lectura aparecen en la proyección al alcanzar el umbral.
+- [Evidencia DEV](qa/F3/F3-T08/README.md) con 44 comprobaciones, regresiones previas y manifiesto F2. La restauración se verifica en memoria y la interacción con eventos de Godot. QA independiente de fase pendiente.
+- Una sesión de implementación. Tiempo humano y consumo de créditos sin medición disponible.
+- Aprobación y commit local autorizados el 30/12/2026. Commit en `f3` identificado por `feat(F3-T08): implementar AC-05 impresiones`.
+- F3-T09 requiere autorización propia.

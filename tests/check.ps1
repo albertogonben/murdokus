@@ -29,6 +29,8 @@ Invoke-GodotCheck @('--language','en','--quit','--','--ac01') '(?m)^Murdokus rea
 Invoke-GodotCheck @('--script','tests/unit/overlay_test.gd') '(?m)^PASS F3-T06 \([0-9]+\)$'
 Invoke-GodotCheck @('--language','en','--quit','--','--ac02') '(?m)^Murdokus ready$'
 Invoke-GodotCheck @('--script','tests/unit/comparison_test.gd') '(?m)^PASS F3-T07 \([0-9]+\)$'
+Invoke-GodotCheck @('--language','en','--quit','--','--ac05') '(?m)^Murdokus ready$'
+Invoke-GodotCheck @('--script','tests/unit/impression_test.gd') '(?m)^PASS F3-T08 \([0-9]+\)$'
 
 Push-Location docs/design
 try {
