@@ -24,6 +24,7 @@ Invoke-GodotCheck @('--script','tests/run.gd','--','--force-failure') 'FAIL en e
 Invoke-GodotCheck @('--script','tests/contract/public_content_test.gd') '(?m)^PASS F3-T02 \([0-9]+\)$'
 Invoke-GodotCheck @('--script','tests/unit/spatial_test.gd') '(?m)^PASS F3-T03 \([0-9]+\)$'
 Invoke-GodotCheck @('--script','tests/unit/public_deduction_test.gd') '(?m)^PASS F3-T04 \([0-9]+\)$'
+Invoke-GodotCheck @('--script','tests/unit/provisional_board_test.gd') '(?m)^PASS F3-T05 \([0-9]+\)$'
 
 Push-Location docs/design
 try {

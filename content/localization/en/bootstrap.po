@@ -5,3 +5,72 @@ msgstr ""
 
 msgid "BOOT_READY"
 msgstr "Murdokus ready"
+
+msgid "BOARD_TITLE"
+msgstr "Hypothesis board"
+
+msgid "BOARD_MOMENT"
+msgstr "Minute %d"
+
+msgid "BOARD_PLACE"
+msgstr "Place token"
+
+msgid "BOARD_REMOVE"
+msgstr "Remove token"
+
+msgid "BOARD_NOTE"
+msgstr "Cell note"
+
+msgid "BOARD_SAVE_NOTE"
+msgstr "Save note"
+
+msgid "BOARD_UNDO"
+msgstr "Undo"
+
+msgid "BOARD_REDO"
+msgstr "Redo"
+
+msgid "BOARD_COLUMN"
+msgstr "Col. %d"
+
+msgid "BOARD_ROW"
+msgstr "Row %d"
+
+msgid "BOARD_PASSAGE"
+msgstr "Passage"
+
+msgid "BOARD_OBSTACLE"
+msgstr "Obstacle"
+
+msgid "BOARD_HAS_NOTE"
+msgstr "Has note"
+
+msgid "BOARD_PICK_CELL"
+msgstr "Select a cell"
+
+msgid "BOARD_CELL"
+msgstr "Cell %s"
+
+msgid "BOARD_COMPLETE"
+msgstr "Hypothesis complete"
+
+msgid "BOARD_INCOMPLETE"
+msgstr "Hypothesis incomplete"
+
+msgid "BOARD_UNKNOWN_SUSPECT"
+msgstr "Unknown token"
+
+msgid "BOARD_UNKNOWN_CELL"
+msgstr "Unknown cell"
+
+msgid "BOARD_BLOCKED"
+msgstr "Tokens cannot occupy this cell"
+
+msgid "BOARD_DUPLICATE_CELL"
+msgstr "Cell occupied"
+
+msgid "BOARD_DUPLICATE_ROW"
+msgstr "Row already occupied"
+
+msgid "BOARD_DUPLICATE_COLUMN"
+msgstr "Column already occupied"

@@ -1,6 +1,6 @@
 # Murdokus
 
-Infraestructura F3-T01 para un juego 2D local. La escena imprime un mensaje y queda vacía. No hay mecánicas. Objetivos del proyecto Windows y Android horizontal.
+Prototipo 2D local para Windows y Android horizontal. La escena inicial abre el tablero experimental F3-T05 con dos momentos sintéticos.
 
 ## Entorno
 
@@ -30,6 +30,8 @@ Solo el último caso debe devolver 1 con `FAIL en expected=CONTROL_NEGATIVO actu
 
 La suite incluye los [contratos públicos de F3-T02](docs/CONTRATOS_F3_T02.md). Para ejecutar solo las pruebas del catálogo y el fixture, usa `& $g --headless --script tests/contract/public_content_test.gd`.
 
+Para abrir el tablero, ejecuta `& $g --path .`. Selecciona un momento, una casilla y una ficha para colocarla. Retira fichas desde su casilla. Guarda una nota en la casilla seleccionada y vuelve al otro momento para comparar los borradores. La prueba interactúa con los controles en modo headless mediante `& $g --headless --script tests/unit/provisional_board_test.gd`.
+
 En PR a main también se descargan las plantillas oficiales para exportar y arrancar la versión Windows.
 
 ## Exportaciones locales de humo
@@ -46,7 +48,7 @@ New-Item -ItemType File -Force build/.gdignore | Out-Null
 
 ## Organización
 
-- `src/` contiene bootstrap, domain, application, infrastructure y presentation según [arquitectura §12](docs/design/ARQUITECTURA.md). Solo bootstrap tiene implementación.
-- `content/` guarda traducciones ES/EN y reserva missions/MIS-001. `assets/` queda vacío.
+- `src/` contiene bootstrap, domain, application, infrastructure y presentation según [arquitectura §12](docs/design/ARQUITECTURA.md).
+- `content/` guarda traducciones ES/EN, el catálogo MIS-001 y los datos sintéticos del tablero. `assets/` queda vacío.
 - `tests/` aloja el ejecutor y directorios de pruebas. `docs/` conserva [F2](docs/design/LEEME.md), [operativa](docs/CODEX.md), [seguimiento](docs/SEGUIMIENTO.md) y [evidencias](docs/qa/F3/F3-T01/README.md).
 - `.agents/skills/` define los cuatro roles. `.github/workflows/` contiene la integración continua.

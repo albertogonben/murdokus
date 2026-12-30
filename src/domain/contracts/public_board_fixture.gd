@@ -22,6 +22,10 @@ func mission() -> Dictionary:
 	return _catalog.mission(_mission_id)
 
 
+func character_name(id: String) -> String:
+	return _catalog.character(id).get("name", "")
+
+
 func scenario() -> Dictionary:
 	return _scenario.duplicate(true)
 

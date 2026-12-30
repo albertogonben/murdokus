@@ -5,3 +5,72 @@ msgstr ""
 
 msgid "BOOT_READY"
 msgstr "Murdokus listo"
+
+msgid "BOARD_TITLE"
+msgstr "Tablero de hipótesis"
+
+msgid "BOARD_MOMENT"
+msgstr "Minuto %d"
+
+msgid "BOARD_PLACE"
+msgstr "Colocar ficha"
+
+msgid "BOARD_REMOVE"
+msgstr "Retirar ficha"
+
+msgid "BOARD_NOTE"
+msgstr "Nota de la casilla"
+
+msgid "BOARD_SAVE_NOTE"
+msgstr "Guardar nota"
+
+msgid "BOARD_UNDO"
+msgstr "Deshacer"
+
+msgid "BOARD_REDO"
+msgstr "Rehacer"
+
+msgid "BOARD_COLUMN"
+msgstr "Col. %d"
+
+msgid "BOARD_ROW"
+msgstr "Fila %d"
+
+msgid "BOARD_PASSAGE"
+msgstr "Paso"
+
+msgid "BOARD_OBSTACLE"
+msgstr "Obstáculo"
+
+msgid "BOARD_HAS_NOTE"
+msgstr "Con nota"
+
+msgid "BOARD_PICK_CELL"
+msgstr "Selecciona una casilla"
+
+msgid "BOARD_CELL"
+msgstr "Casilla %s"
+
+msgid "BOARD_COMPLETE"
+msgstr "Hipótesis completa"
+
+msgid "BOARD_INCOMPLETE"
+msgstr "Hipótesis incompleta"
+
+msgid "BOARD_UNKNOWN_SUSPECT"
+msgstr "Ficha desconocida"
+
+msgid "BOARD_UNKNOWN_CELL"
+msgstr "Casilla desconocida"
+
+msgid "BOARD_BLOCKED"
+msgstr "La casilla no admite fichas"
+
+msgid "BOARD_DUPLICATE_CELL"
+msgstr "Casilla ocupada"
+
+msgid "BOARD_DUPLICATE_ROW"
+msgstr "Ya hay una ficha en esa fila"
+
+msgid "BOARD_DUPLICATE_COLUMN"
+msgstr "Ya hay una ficha en esa columna"
