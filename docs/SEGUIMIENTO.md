@@ -253,3 +253,8 @@ El propietario acepta el dictamen **INDETERMINADO** y confirma que sigue sin dis
 
 - El propietario acepta el dictamen independiente **APTO** de la candidata QA-F3-01 y aprueba el cierre de F3. El manifiesto de referencia es `2BF0A1D3C13C6952B101C43BD1A41EBF2B72CC1755717782F2FBF0D0D29D3D33`. La revisión verificó la protección de guardados futuros y la regresión v1. [Dictamen](qa/F3/F3-QA/DICTAMEN_QA_F3_01.md)
 - El propietario autoriza preparar la PR de `f3` a `main` y se reserva la integración. F4 queda sin iniciar y requiere autorización separada tras integrar la base.
+
+## Integración de F3 verificada · 30/12/2026
+
+- El propietario integró la [PR #1 de f3 a main](https://github.com/albertogonben/murdokus/pull/1). GitHub confirma el merge `d9554723788a92a156be6f745059f125a557a1f9` en `main`.
+- El código, las pruebas, F2-RET y el dictamen independiente coinciden con la rama aprobada. F3 queda cerrada e integrada. F4 sigue sin iniciar y requiere autorización separada.
