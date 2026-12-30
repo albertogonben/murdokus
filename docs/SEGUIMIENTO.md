@@ -25,4 +25,13 @@
 - [Evidencia DEV](qa/F3/F3-T03/README.md) del 26/12/2026 con 34 comprobaciones nuevas, regresión F3-T01/F3-T02 y manifiesto F2 intacto. QA independiente de fase pendiente.
 - Una sesión de implementación. Tiempo humano y consumo de créditos sin medición disponible.
 - Aprobación y commit local autorizados el 30/12/2026. Commit en `f3` identificado por `feat(F3-T03): implementar grafo, BFS y reglas públicas`.
-- F3-T04 queda pendiente de autorización propia.
+- La dependencia F3-T04 se autorizó por separado.
+
+## F3-T04 · 30/12/2026 · Aprobada por el propietario
+
+- Autorización exclusiva para CSP espacial conjunto y unicidad. Base revisada `c1e0481` en `f3`. Referencias en PLAN_TECNICO, ARQUITECTURA §7, MOTORES §§4 y 8, RF-ESP-014 y ESTRATEGIA_QA §4.
+- [Contrato del CSP espacial](CONTRATO_CSP_ESPACIAL.md) y núcleo en src/domain/deduction, con reglas públicas y grafo de F3-T03. Resuelve los estados conjuntamente y cuenta proyecciones distintas sobre los tableros incluidos.
+- [Evidencia DEV](qa/F3/F3-T04/README.md) con 238 comprobaciones, comparación con el enumerador exhaustivo, límites de búsqueda, regresiones F3-T01 a F3-T03 y 19 coincidencias en el manifiesto F2. La evidencia cubre el fixture sintético en Windows. QA independiente de fase pendiente.
+- Una sesión de implementación. Tiempo humano y consumo de créditos sin medición disponible.
+- Aprobación y commit local autorizados el 30/12/2026. Commit en `f3` identificado por `feat(F3-T04): implementar CSP espacial conjunto y unicidad`.
+- F3-T05 requiere autorización propia.
