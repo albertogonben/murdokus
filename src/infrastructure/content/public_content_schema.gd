@@ -22,6 +22,9 @@ const SCENARIO_FIELDS: Dictionary = {
 	"id": TYPE_STRING, "version": TYPE_STRING, "width": TYPE_FLOAT, "height": TYPE_FLOAT,
 	"cells": TYPE_ARRAY,
 }
+const EDGE_FIELDS: Dictionary = {
+	"from_cell": TYPE_STRING, "to_cell": TYPE_STRING, "traversal_allowed": TYPE_BOOL,
+}
 const CELL_FIELDS: Dictionary = {
 	"id": TYPE_STRING, "row": TYPE_FLOAT, "column": TYPE_FLOAT,
 	"traversable": TYPE_BOOL, "occupiable": TYPE_BOOL,
@@ -32,6 +35,7 @@ const BOARD_FIELDS: Dictionary = {
 	"suspect_ids": TYPE_ARRAY, "public_rule_version": TYPE_STRING,
 }
 const SCHEMA_VERSION: int = 1
+const SPATIAL_FIXTURE_VERSION: int = 2
 const INT_MAX: int = 2147483647
 
 
@@ -65,7 +69,7 @@ func catalog(value: Variant) -> Result:
 
 func fixture(value: Variant) -> Result:
 	_result = Result.new()
-	if not _versioned(value, FIXTURE_FIELDS, "$"):
+	if not _versioned(value, FIXTURE_FIELDS, "$", SPATIAL_FIXTURE_VERSION):
 		return _result
 	var data: Dictionary = value.duplicate(true)
 	var content: ContentCatalog = _catalog(data.catalog, "$.catalog")
@@ -74,7 +78,7 @@ func fixture(value: Variant) -> Result:
 	var mission: Dictionary = content.mission(data.mission_id)
 	if mission.is_empty():
 		return _result.fail("unknown_ref", "$.mission_id")
-	if not _scenario(data.scenario) or not _state(data.state):
+	if not _scenario(data.scenario, int(data.schema_version)) or not _state(data.state):
 		return _result
 	var board: Dictionary = data.board
 	if not _shape(board, BOARD_FIELDS, "$.board"):
@@ -160,9 +164,13 @@ func _mission(data: Dictionary, characters: Dictionary, texts: Dictionary, path:
 	return true
 
 
-func _scenario(data: Dictionary) -> bool:
+func _scenario(data: Dictionary, version: int) -> bool:
 	var path: String = "$.scenario"
-	if not _shape(data, SCENARIO_FIELDS, path):
+	var fields: Dictionary = SCENARIO_FIELDS
+	if version == SPATIAL_FIXTURE_VERSION:
+		fields = SCENARIO_FIELDS.duplicate()
+		fields["edges"] = TYPE_ARRAY
+	if not _shape(data, fields, path):
 		return false
 	if not _identifier(data.id, path + ".id") or not _identifier(data.version, path + ".version"):
 		return false
@@ -170,7 +178,7 @@ func _scenario(data: Dictionary) -> bool:
 		return false
 	if not _integer(data.height, 1, INT_MAX, path + ".height"):
 		return false
-	_index(data.cells, CELL_FIELDS, path + ".cells")
+	var cells: Dictionary = _index(data.cells, CELL_FIELDS, path + ".cells")
 	if not _result.ok():
 		return false
 	var coordinates: Dictionary = {}
@@ -193,6 +201,39 @@ func _scenario(data: Dictionary) -> bool:
 		cell.column = point.x
 	data.width = int(data.width)
 	data.height = int(data.height)
+	return version == SCHEMA_VERSION or _edges(data.edges, cells)
+
+
+func _edges(edges: Array, cells: Dictionary) -> bool:
+	var seen: Dictionary[Vector2i, bool] = {}
+	var indices: Dictionary[String, int] = {}
+	for id: String in cells:
+		indices[id] = indices.size()
+	for i: int in range(edges.size()):
+		var path: String = "$.scenario.edges[%d]" % i
+		if not _shape(edges[i], EDGE_FIELDS, path):
+			return false
+		var edge: Dictionary = edges[i]
+		if not cells.has(edge.from_cell):
+			_result.fail("unknown_ref", path + ".from_cell")
+			return false
+		if not cells.has(edge.to_cell):
+			_result.fail("unknown_ref", path + ".to_cell")
+			return false
+		var origin: Dictionary = cells[edge.from_cell]
+		var destination: Dictionary = cells[edge.to_cell]
+		if not origin.traversable or not destination.traversable:
+			_result.fail("untraversable_edge", path)
+			return false
+		var steps: int = absi(origin.row - destination.row) + absi(origin.column - destination.column)
+		if steps != 1:
+			_result.fail("nonorthogonal_edge", path)
+			return false
+		var pair: Vector2i = Vector2i(indices[edge.from_cell], indices[edge.to_cell])
+		if seen.has(pair):
+			_result.fail("duplicate_edge", path)
+			return false
+		seen[pair] = true
 	return true
 
 
@@ -209,7 +250,8 @@ func _state(data: Dictionary) -> bool:
 	return true
 
 
-func _versioned(value: Variant, fields: Dictionary, path: String) -> bool:
+func _versioned(value: Variant, fields: Dictionary, path: String,
+		max_version: int = SCHEMA_VERSION) -> bool:
 	if not value is Dictionary:
 		_result.fail("invalid_type", path)
 		return false
@@ -218,7 +260,7 @@ func _versioned(value: Variant, fields: Dictionary, path: String) -> bool:
 		return false
 	if not _integer(value.schema_version, 1, INT_MAX, path + ".schema_version"):
 		return false
-	if value.schema_version != SCHEMA_VERSION:
+	if value.schema_version > max_version:
 		_result.fail("unsupported_schema_version", path + ".schema_version")
 		return false
 	return _shape(value, fields, path)

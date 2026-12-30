@@ -16,4 +16,13 @@
 - Suite de contratos integrada en tests/check.ps1. [Evidencia DEV](qa/F3/F3-T02/README.md) con 41 comprobaciones, verificación de empaquetado y F2 intacta. QA independiente de fase pendiente.
 - Una sesión de trabajo. Tiempo humano y consumo de créditos sin medición disponible.
 - Aprobación y commit local autorizados el 26/12/2026. Commit en `f3` identificado por `feat(F3-T02): añadir contratos mínimos, catálogo y fixture público`.
-- F3-T03 queda pendiente de autorización propia.
+- La dependencia F3-T03 se autorizó por separado.
+
+## F3-T03 · 30/12/2026 · Aprobada por el propietario
+
+- Autorización exclusiva para grafo, obstáculos, BFS y reglas públicas. Base `40eb957` en `f3`. Referencias en PLAN_TECNICO, MODELO_DATOS §§3 y 7, MOTORES §4 y RF-ESP-002–005 y 011–013.
+- [Contratos espaciales](CONTRATOS_ESPACIALES.md) en src/domain/spatial. Lector ampliado para aristas en el fixture sintético v2 con compatibilidad v1.
+- [Evidencia DEV](qa/F3/F3-T03/README.md) del 26/12/2026 con 34 comprobaciones nuevas, regresión F3-T01/F3-T02 y manifiesto F2 intacto. QA independiente de fase pendiente.
+- Una sesión de implementación. Tiempo humano y consumo de créditos sin medición disponible.
+- Aprobación y commit local autorizados el 30/12/2026. Commit en `f3` identificado por `feat(F3-T03): implementar grafo, BFS y reglas públicas`.
+- F3-T04 queda pendiente de autorización propia.

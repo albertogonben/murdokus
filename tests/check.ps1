@@ -22,6 +22,7 @@ Invoke-GodotCheck @('--language','en','--quit') '(?m)^Murdokus ready$'
 Invoke-GodotCheck @('--script','tests/run.gd') 'PASS es\s+PASS en'
 Invoke-GodotCheck @('--script','tests/run.gd','--','--force-failure') 'FAIL en expected=CONTROL_NEGATIVO actual=Murdokus ready' 1
 Invoke-GodotCheck @('--script','tests/contract/public_content_test.gd') '(?m)^PASS F3-T02 \([0-9]+\)$'
+Invoke-GodotCheck @('--script','tests/unit/spatial_test.gd') '(?m)^PASS F3-T03 \([0-9]+\)$'
 
 Push-Location docs/design
 try {

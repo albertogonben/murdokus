@@ -37,4 +37,4 @@ Las coordenadas son enteras desde cero, dentro del escenario y sin duplicados. U
 & $g --headless --script tests/contract/public_content_test.gd
 ```
 
-[README](../README.md) indica cómo definir `$g` y ejecutar todas las comprobaciones. Se aplazan el grafo, las conexiones, las reglas de colocación y recorrido, las plantillas con parámetros y la definición completa de la misión a las tareas correspondientes.
+[README](../README.md) indica cómo definir `$g` y ejecutar todas las comprobaciones. F3-T03 amplía el fixture mediante el [contrato espacial](CONTRATOS_ESPACIALES.md). Las plantillas con parámetros y la definición completa de la misión quedan para sus tareas correspondientes.

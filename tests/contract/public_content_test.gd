@@ -68,7 +68,7 @@ func _rejected_payloads() -> void:
 	if not source is Dictionary:
 		return
 	var cases: Array = [
-		[["schema_version"], 2, "unsupported_schema_version", "$.schema_version"],
+		[["schema_version"], 3, "unsupported_schema_version", "$.schema_version"],
 		[["board", "public_rule_version"], "2", "unsupported_public_rule_version", "$.board.public_rule_version"],
 		[["board", "state_id"], "MISSING", "unknown_ref", "$.board.state_id"],
 		[["board", "scenario_id"], "MISSING", "unknown_ref", "$.board.scenario_id"],
