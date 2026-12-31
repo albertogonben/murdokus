@@ -258,3 +258,120 @@ El propietario acepta el dictamen **INDETERMINADO** y confirma que sigue sin dis
 
 - El propietario integró la [PR #1 de f3 a main](https://github.com/albertogonben/murdokus/pull/1). GitHub confirma el merge `d9554723788a92a156be6f745059f125a557a1f9` en `main`.
 - El código, las pruebas, F2-RET y el dictamen independiente coinciden con la rama aprobada. F3 queda cerrada e integrada. F4 sigue sin iniciar y requiere autorización separada.
+
+## F4-T01 · Dossier privado de MIS-001
+
+- El propietario aprueba el plan y autoriza exclusivamente F4-T01. Entrega documental sobre la rama local `f4`, base `1c824db`, con F3 aprobada e integrada.
+- Dossier privado v0.1 entregado en el espacio de trabajo local, fuera del repositorio. Contiene la historia manual, la cronología, el registro de la víctima, los secretos, la matriz deductiva y las restricciones para el traspaso. Cotejo DEV de ocho estados ordenados, ocho eventos, trece hechos, diez observaciones previstas, cinco deducciones y cuatro secretos dentro del límite de participaciones. Revisión privada del propietario pendiente.
+- Regresión reproducible con `./tests/check.ps1 -Godot $g` y la ruta indicada en README. La primera importación encontró un error de escritura de Godot bajo el sandbox. La repetición con acceso autorizado pasó 617 comprobaciones F3, el control negativo esperado, el arranque ES/EN y 21/21 huellas F2-RET. Tiempo humano y consumo de créditos sin medición.
+- La viabilidad espacial y la suficiencia de corroboración de las observaciones siguen pendientes de sus tareas respectivas. F4-T02 requiere autorización propia. Sin commit ni publicación.
+
+### Revisión del propietario · dossier v0.2
+
+- Revisados el reparto, la procedencia de la información financiera, la secuencia de comunicación y la dirección del préstamo. El dossier local sustituye la identificación por testimonios directos por una reconstrucción de dos ventanas y siete coartadas espaciales.
+- Cotejo documental de los ocho cortes frente a sus ocho filas de trazabilidad y alternativas, los cuatro secretos y su límite de participaciones. La revisión fija controles sin reconstrucción, en conjunto y por omisión de cada tablero. La realización espacial y la prueba deductiva con pistas materializadas siguen pendientes. Cambios exclusivamente documentales; se conserva la evidencia de regresión de la entrega inicial. Sin inicio de F4-T02.
+
+### Revisión del propietario · dossier v0.3
+
+- El dossier propone seis reconstrucciones distribuidas a lo largo de la velada, un diagrama inicial de relaciones ampliable y dos acertijos digitales con rutas alternativas. Introduce escenas y actividades de aniversario, y vincula la contradicción principal a dos reconstrucciones con dependencias en ambos sentidos.
+- Cotejo documental de los seis cortes y su matriz, del reparto, de los cuatro secretos y del límite de participaciones. Los controles de variedad, contradicción y unicidad se reservan para la candidata con plano y pistas materializadas. Cambios exclusivamente documentales. F4-T02 sigue sin iniciar.
+
+### Visto bueno del propietario · F4-T01 v0.3
+
+- **APTO para avanzar a F4-T02, con observaciones.** Historia v0.3 aceptada para el traspaso. Los criterios con detalles de la solución constan en el anexo del dossier privado.
+- **OBS-01 y OBS-02 · Alta.** F4-T02 prepara los seis controles de omisión y verifica la continuidad de custodia como principal riesgo técnico del 9×9. F4-T04 contrasta las explicaciones alternativas con evidencias públicas. Cada corte debe aportar una deducción relevante y no redundante.
+- **OBS-03 · Media-alta.** F4-T02 documenta el punto de vista de la observación parcial. F4-T05 comprueba su credibilidad en lectura de la escena.
+- **OBS-04 · Baja.** Se mantienen seis cortes para el prototipo. Si el tramo entre E03 y E04 justifica un séptimo, documentar su aportación y revisar su necesidad.
+- **OBS-05 · Media.** F4-T03 presenta los elementos de la celebración sin señalar su importancia probatoria. F4-T05 contrasta esa primera lectura y la experiencia de cruzar reconstrucciones para demostrar contradicciones.
+- F4-T02 queda pendiente de autorización expresa de ejecución. Sin inicio de prototipado.
+
+## F4-T02 · Realización espacial de los seis murdokus
+
+- Autorización exclusiva de F4-T02 según F2-RET y dossier privado v0.3. Rama local `f4` sobre `1c824db`. Fixture DEV de seis cortes en el 9×9 de F3-R03 y visor de borradores accesible desde Godot.
+- La suite obtuvo una proyección conjunta de 48 posiciones, seis alternativas que reaparecen al omitir su respectivo corte y propagación en ambos sentidos entre los dos cortes críticos. El principal riesgo de custodia queda especificado por accesos, continuidad y controles negativos. El trazado en planta comprueba visibilidad parcial en tres muestras; queda pendiente la lectura visual en escena.
+- Regresión reproducible con 617 comprobaciones F3, 77 F4-T02, 13 de visor, control negativo esperado y F2-RET 21/21. El control de omisión se contrastará con las evidencias accesibles definitivas. [Evidencia DEV](qa/F4/F4-T02/README.md)
+- F4-T03 requiere autorización propia. Se reservan los diálogos, artefactos definitivos y rutas de acceso para esa tarea. Sin commit ni publicación.
+
+## F4-T03 · Artefactos, diálogos y rutas manuales
+
+- F4-T02 aceptada por el propietario y autorización exclusiva de F4-T03, rama local `f4`, base `1c824db`. Expediente DEV de MIS-001 en castellano con 16 artefactos, 12 diálogos, seis paquetes espaciales, 30 acciones y dos acertijos reutilizados. Registros de custodia como transcripciones temporales consultables.
+- La prioridad de custodia queda trazada a las fuentes de salón, comedor, terraza e inventario inicial. Controles de pérdida de fuente y vías accesibles por observaciones, sin cerrar rutas por hipótesis o reacciones opcionales. Se obtienen las 41 observaciones por vías ordinarias sin resolver los acertijos. La declaración y la reacción al contraste quedan atribuidas por separado.
+- Resultado DEV con 194 comprobaciones del expediente y 46 del visor, regresiones F3 y F4-T02 y F2-RET 21/21. Pendientes la revisión visual de la escena y la validación criminal con observaciones alcanzables. [Evidencia y visor](qa/F4/F4-T03/README.md)
+- F4-T04 requiere autorización propia. Sin inicio del fixture sellado ni del comprobador criminal. Sin commit ni publicación.
+
+## F4-T04 · Identidad fijada y comprobación criminal DEV
+
+- F4-T03 aceptada y autorización exclusiva de F4-T04. Rama local `f4`, base `1c824db`. Identidad de la candidata fijada por manifiesto SHA-256 y verdad de referencia privada conservada fuera del repositorio.
+- Las fuentes accesibles determinan las 48 posiciones y un único portador de salida con continuidad de álbumes. La comparación con la referencia privada se realizó después de resolver. El comprobador encuentra al menos dos autorías compatibles y el acta también admite un accidente.
+- Se ejecutaron los seis controles de omisión conservando las observaciones accesibles fuera del corte. E02 y E03 conservan aportaciones propias. E01, E04, E05 y E06 son redundantes para sus deducciones de traspaso actuales. La puerta de aceptación devuelve código 2.
+- Regresión reproducible con 56 controles públicos F4-T04 y 59 con la copia privada, regresiones previas y F2-RET 21/21. La unicidad criminal y la aportación no redundante de todos los cortes siguen pendientes. [Evidencia y reproducción](qa/F4/F4-T04/README.md)
+- F4-T05 sigue sin iniciar. Sin cambios en los artefactos, diálogos ni tableros aprobados, sin commit ni publicación.
+
+### Corrección autorizada · F4-T04 v0.2
+
+- El propietario autoriza corregir exclusivamente los hallazgos de F4-T04. Se vincula el impacto a la secuencia continua del comedor y a la lesión examinada. Se mantienen los seis cortes y los registros de custodia. E01, E04, E05 y E06 recuperan una inferencia propia.
+- Candidata v0.2 resellada. Los seis controles de omisión conservan registros, rutas y observaciones externas al corte. La comprobación DEV determina una única solución criminal; los controles de pérdida de secuencia, nexo, gesto y cobertura vuelven a admitir alternativas. La referencia privada se leyó al final y coincide.
+- Pasaron 89 controles públicos y 92 con la copia privada, regresiones previas y F2-RET 21/21. [Resultados, contraejemplos y reproducción](qa/F4/F4-T04/README.md)
+- Pendientes aceptación del propietario y revisión independiente, incluida la lectura visual en escena. F4-T05 sigue sin iniciar. Sin commit ni publicación.
+
+### Corrección del hallazgo de QA · candidata v0.3
+
+- El dictamen independiente F4-T05 de la v0.2 (NO APTO) identificó dos posiciones de E05 compatibles al distinguir depósito de la copia y permanencia de quien la llevaba. El propietario autoriza corregir exclusivamente ese hallazgo.
+- Se añade un retrato sincronizado a las 20:47:00 y la inspección del pavimento. El retrato excluye la terraza para Beatriz. Con el recorrido del original y las posiciones del corte se deducen Beatriz en B7 y Nicolás en C5. La entrega de la copia a las 20:44:24 conserva su procedencia y deja de fijar la posición de Nicolás en E05.
+- La candidata v0.3 queda resellada con la misma referencia privada. Se reproduce la segunda solución de QA al retirar el retrato sin perder custodia. La evidencia completa da una proyección espacial, una explicación criminal y seis omisiones con aportación. Pasaron 99 controles públicos y 102 con el cotejo privado, regresiones previas y F2-RET 21/21. [Resultados DEV y sello](qa/F4/F4-T04/README.md)
+- Pendiente un nuevo contraste QA sobre v0.3, incluida la lectura visual abierta. Sin commit ni publicación. F5 sigue sin iniciar.
+
+### Animático provisional para revisión visual de F4-T05
+
+- El propietario autoriza un animático de DEV del impacto y la salida, desde la cámara fija y el puesto de Marina. Entrega local externa al repositorio, con reproductor, dos fotogramas y mediciones. Se usan las aristas y referencias de v0.3; alturas, encuadre y siluetas provisionales.
+- Chrome con SwiftShader reprodujo ambos tramos. 82 muestras por vista; cero píxeles de la superficie frontal del rostro en el muestreo. El punto de contacto y la cinta resultan visibles en sus muestras respectivas. Queda por realizar la lectura humana independiente.
+- Las cuatro fuentes selladas conservan sus huellas, sin cambios de custodia. F5 sigue sin iniciar.
+
+### Revisión del diseño · investigación sin cámaras
+
+- El propietario descarta cámaras y cinemáticas durante la investigación. Para MIS-001 se retiran como fuentes probatorias las grabaciones, sus transcripciones y el retrato sincronizado. Se revisarán también las fotografías usadas como pistas espaciales para que la deducción se sostenga con observaciones presenciales, objetos, documentos y reconstrucciones. Una posible cinemática de revelación queda para valorar al final del diseño.
+- El animático y la candidata sellada v0.3 quedan como evidencia histórica de una solución descartada. La siguiente candidata deberá justificar de nuevo el intervalo del crimen, la custodia de los álbumes, las dos posiciones de E05 y las seis aportaciones por omisión. F5 sigue sin iniciar.
+- Propuesta de revisión: anclar los acontecimientos con señales del brindis y apuntes de preparación; reconstruir qué fragmento pudo percibir cada testigo desde su posición; contrastar el gesto y el hallazgo con el examen del objeto. Para los álbumes, enlazar recogida, cruces y depósito mediante testigos parciales y registros de servicio. La entrega de un objeto no acreditará la permanencia posterior de la persona que lo lleva. Si quedan intercambios compatibles, revisar la secuencia o la historia antes de sellarla.
+
+### Reescritura sin fuentes audiovisuales · MIS-001 v0.4
+
+- Autorización exclusiva para reescribir MIS-001 y revalidar el caso. La v0.4 reemplaza las fuentes audiovisuales de la v0.3 por declaraciones separadas, observaciones de los vanos, objetos y hojas de servicio. El avisador de E05 es en directo, sin archivo de voz. La superposición usa la plantilla del programa y el croquis de la mesa.
+- Candidata resellada. Se confirma el impacto entre los avisos de 20:46 y 20:47, la custodia en los dos accesos, la solución de E05, una proyección conjunta y seis controles de omisión con aportación. Se reintroducen alternativas al retirar observaciones críticas. 51 observaciones son alcanzables sin acertijos.
+- Regresión completa y 107 controles públicos DEV, 110 con cotejo posterior de la verdad privada. [Validación v0.4](qa/F4/F4-T04/VALIDACION-V04.md). Dossier privado y expediente de lectura entregados en la carpeta local de revisión. Pendiente el contraste independiente. F5 sigue sin iniciar.
+
+### Corrección narrativa y deductiva · MIS-001 v0.5
+
+- El propietario autoriza la v0.5 sin fuentes audiovisuales y sin iniciar F5. El impacto, la llamada de Marina, la salida y el auxilio inmediato quedan conectados en el mismo tramo. El parte de las 20:48 documenta la atención. Se distinguen presencia conocida, acción observada y atribución del recorrido.
+- Se revisan los seis objetivos deductivos, las rutas de biblioteca, Hugo y comisión, los diálogos y la función del avisador. Cinco restricciones de movimiento accesibles enlazan E01–E06. Retirar cada restricción por separado devuelve más de una colocación. Cada omisión de tablero conserva el resto de las observaciones y cambia su deducción.
+- Candidata resellada y regresión completa. Una proyección espacial, una explicación criminal y 52 observaciones accesibles sin acertijos. 113 comprobaciones de F4-T04, 116 con cotejo posterior de la verdad privada. [Validación DEV v0.5](qa/F4/F4-T04/VALIDACION-V05.md). Se entregan dossier, expediente y sello en la carpeta privada local de revisión.
+- Pendiente contraste independiente de la v0.5. Sin commit ni publicación. F5 sigue sin iniciar.
+
+### Corrección del dictamen de custodia y E02 · MIS-001 v0.6
+
+- El propietario autoriza corregir los hallazgos de F4-T05 de la v0.5 sin cámaras. Las declaraciones de turno cubren ambas direcciones de paso. Hugo aporta continuidad de la persona y el original hasta E4. Se distinguen esa acción y el reconocimiento posterior en el salón.
+- E02 atribuye la entrega y lectura de una nota doblada. Su deducción no depende de la visibilidad de la cinta desde puestos vecinos. La nota permite contrastar una afirmación del expediente.
+- Candidata resellada. Una proyección de 48 posiciones, una explicación criminal, seis omisiones y cinco enlaces de movimiento. 54 observaciones ordinarias y 134 controles DEV, 137 con cotejo posterior privado. [Validación v0.6](qa/F4/F4-T04/VALIDACION-V06.md). Dossier, expediente y sello quedan en la carpeta local de revisión.
+- Pendiente contraste independiente de v0.6. Sin commit ni publicación. F5 sigue sin iniciar.
+
+### Dictamen independiente F4-T05 · MIS-001 v0.6
+
+- **NO APTO.** Rama `f4`, base `1c824db`, manifiesto `6a86d6797e546b73bcfa2cad58090f92fe5a928ec93108841e4442302a919a76`. Se verificaron las cuatro fuentes selladas, las 21 huellas F2-RET y, al final, la huella privada.
+- Cerrados los hallazgos de custodia, cruces inadvertidos y E02. Los seis controles de omisión acreditan aportación narrativa o de corroboración. El oráculo independiente obtiene una proyección espacial de 48 posiciones, que pasa a cero cuando se exige también la situación de auxilio que narra el expediente en E06. Hallazgo mayor de coherencia entre el tablero y el parte de las 20:48.
+- Evidencia reproducible en la carpeta local `qa-f4-v06`, con oráculo en Node.js 22.15.0 y contraste puntual de Godot 4.8 estable. La visual se comprobó en planta. Tiempo humano, pruebas con participantes y consumo de créditos sin medición. Fuentes selladas intactas. F5 sigue sin iniciar.
+
+### Corrección del corte de auxilio · MIS-001 v0.7
+
+- El propietario autoriza corregir exclusivamente la contradicción de E06. A las 20:48 Marina hace la primera observación desde dentro y Teresa llega a G2 por el lado del comedor. Teresa entra enseguida para auxiliar a Alejandro. El parte y el tablero quedan referidos al mismo instante.
+- Nueva candidata sellada con una proyección de 48 posiciones, una explicación criminal y las seis omisiones con aportación. Regresión completa, 138 controles F4-T04 y 141 con cotejo posterior privado. [Validación DEV v0.7](qa/F4/F4-T04/VALIDACION-V07.md)
+- Expediente, dossier y sello en la carpeta local `MIS-001-v07-revision`. F4-T05 queda pendiente de autorización. F5 sigue sin iniciar.
+
+### Dictamen independiente F4-T05 · MIS-001 v0.7
+
+- **APTO.** Confirmada la concordancia entre E06 y el parte de auxilio. Una proyección de 48 posiciones, una explicación criminal y seis omisiones con aportación. El control con ambas personas dentro en el instante del corte devuelve cero.
+- Evidencia reproducible en la carpeta local `qa-f4-v07`. La revisión se hizo con un oráculo independiente, lectura narrativa y visuales en planta. Fuentes selladas intactas. Pendiente aceptación del propietario. F5 sigue sin iniciar. [Registro QA v0.7](qa/F4/F4-T05/DICTAMEN-V07.md)
+
+## Cierre de F4 · MIS-001 v0.7
+
+- El propietario acepta MIS-001 v0.7 y el dictamen **APTO** de F4-T05. Autoriza el cierre de F4 y la PR de `f4` a `main`, con integración manual a su cargo.
+- Fuentes aprobadas identificadas por el manifiesto SHA-256 `3c3d20c5e9f7b6de2c8dd2df743847377ea52f3e1c8a7d78eb58e1cab3cf65a1`. Git conserva los bytes exactos de los fixtures F4. [Validación DEV](qa/F4/F4-T04/VALIDACION-V07.md) · [Dictamen independiente](qa/F4/F4-T05/DICTAMEN-V07.md)
+- La rama entrega los fixtures de investigación, los visores DEV, el comprobador y la evidencia apta para el repositorio. La referencia de solución y los resultados privados de QA se conservan en el espacio documental local. F5 sigue sin iniciar.

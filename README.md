@@ -2,7 +2,7 @@
 
 Prototipo 2D local para Windows y Android horizontal. Desde la barra superior se abre el tablero experimental o cualquiera de los tres acertijos sintéticos y se puede alternar entre español e inglés.
 
-**Estado de F3.** T01–T09 están aprobadas individualmente. La rama de trabajo y respaldo es [f3](https://github.com/albertogonben/murdokus/tree/f3) del [repositorio oficial](https://github.com/albertogonben/murdokus). La reconciliación incorpora F2-RET y el tablero 9×9. El [dictamen independiente de F3](docs/qa/F3/F3-QA/README.md) sigue siendo **INDETERMINADO**, con validación en teléfono Android pendiente y F4 bloqueada.
+**Estado del proyecto.** F3 está integrada en `main`. F4 se cerró con MIS-001 v0.7 y el [dictamen independiente APTO](docs/qa/F4/F4-T05/DICTAMEN-V07.md), aceptados por el propietario. La integración de `f4` queda a cargo del propietario. F5 sigue sin iniciar.
 
 ## Entorno
 

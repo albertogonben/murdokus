@@ -34,6 +34,15 @@ Invoke-GodotCheck @('--language','en','--quit','--','--ac05') '(?m)^Murdokus rea
 Invoke-GodotCheck @('--script','tests/unit/impression_test.gd') '(?m)^PASS F3-T08 \([0-9]+\)$'
 Invoke-GodotCheck @('--script','tests/integration/prototype_suite_test.gd') '(?m)^PASS F3-T09 \([0-9]+\)$'
 
+Invoke-GodotCheck @('--script','tests/unit/mis001_f4_t02_test.gd') '(?m)^PASS F4-T02 \([0-9]+\)$'
+Invoke-GodotCheck @('--language','es','--script','tests/unit/mis001_f4_t02_test.gd','--','--viewer','--viewer-smoke') '(?m)^PASS visor F4-T02 \([0-9]+\)$'
+
+Invoke-GodotCheck @('--script','tests/unit/mis001_f4_t03_test.gd') '(?m)^PASS F4-T03 \([0-9]+\)$'
+Invoke-GodotCheck @('--language','es','--script','tests/unit/mis001_f4_t03_test.gd','--','--viewer','--viewer-smoke') '(?m)^PASS expediente F4-T03 \([0-9]+\)$'
+
+Invoke-GodotCheck @('--script','tests/unit/mis001_f4_t04_test.gd') '(?m)^PASS F4-T04 \([0-9]+\)'
+Invoke-GodotCheck @('--script','tests/unit/mis001_f4_t04_test.gd','--','--require-unique') '(?m)^CRIMINAL ONE'
+
 Push-Location docs/design
 try {
     $manifest = Get-Content MANIFIESTO.sha256

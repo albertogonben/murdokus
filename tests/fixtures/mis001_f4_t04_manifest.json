@@ -1,0 +1,14 @@
+{
+  "id": "MIS-001-f4-t04",
+  "version": "0.7",
+  "status": "sealed-dev-candidate",
+  "previous_manifest_sha256": "6a86d6797e546b73bcfa2cad58090f92fe5a928ec93108841e4442302a919a76",
+  "encoding": "UTF-8; private JSON keys sorted, compact, no terminal newline",
+  "sources": {
+    "tests/fixtures/mis001_candidate_9x9.json": "3df05e943c571bfc12e2cacabe6722d68209ea8d96e914addd64a3a9625231db",
+    "tests/fixtures/mis001_f4_t02.json": "1c3e2f0d49dd92f04a00cd214b5b9fb190ce686ddb61740fdeb2c3e6d5677d25",
+    "tests/fixtures/mis001_f4_t03.json": "8eb5f8baf801cf14a20edcdf38ffdba812e7ba0a0e0589e4658482010f0a7cfc",
+    "tests/fixtures/mis001_f4_t04_observations.json": "fb1da20d4c7355140deebed19c922bce38dd566c350018d6a47e0e83beefc048"
+  },
+  "private_sha256": "b7904049cd41c206573e0b1c428bd39f28a41d14bf7d55c7a3679342b5c16350"
+}
