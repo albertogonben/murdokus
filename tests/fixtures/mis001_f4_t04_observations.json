@@ -1,0 +1,290 @@
+{
+  "id": "MIS-001-f4-t04",
+  "version": "0.7",
+  "observations": {
+    "collection": {
+      "fact": "recogidas",
+      "source": "SALON",
+      "quote": "en E4 cuelga tela del lomo; en D5 el lomo visible es liso"
+    },
+    "salon": {
+      "fact": "paso-salon",
+      "source": "SALON",
+      "quote": "Los dos recuerdan que no pasó nadie mientras se cambiaban de puesto"
+    },
+    "salon_closure": {
+      "fact": "paso-salon",
+      "source": "SALON",
+      "quote": "No hubo otra entrada ni otra salida"
+    },
+    "dining": {
+      "fact": "paso-comedor",
+      "source": "COMEDOR",
+      "quote": "Desde el reparto hasta la entrada de Marina no pasa nadie"
+    },
+    "terrace": {
+      "fact": "entrega-terraza",
+      "source": "COPIA",
+      "quote": "el álbum de lomo liso sigue el paso D5→C5"
+    },
+    "ribbon": {
+      "fact": "marca-album",
+      "source": "COTEJO",
+      "quote": "El original tiene una cinta de tela en el lomo"
+    },
+    "ribbon_exit": {
+      "fact": "rasgo-visto",
+      "source": "COMEDOR",
+      "quote": "La jamba le tapa el rostro"
+    },
+    "prep_anchor": {
+      "fact": "lado-recogida",
+      "source": "NIC",
+      "quote": "entre las dos marcas; no le diré una al azar"
+    },
+    "prior_visit": {
+      "fact": "hoja-busqueda",
+      "source": "VISITA",
+      "quote": "La hoja sólo acredita los pasos"
+    },
+    "prior_life_claim": {
+      "fact": "vida-posterior",
+      "source": "HUG",
+      "quote": "Lo dejé de pie junto a la mesa"
+    },
+    "hallazgo": {
+      "fact": "escena",
+      "source": "ESCENA",
+      "quote": "una lesión compatible con un impacto"
+    },
+    "denial": {
+      "fact": "declaracion-gabriel",
+      "source": "GAB",
+      "quote": "Desde el reparto no volví a entrar en la biblioteca"
+    },
+    "arrival_lane": {
+      "fact": "llegadas",
+      "source": "LLEG",
+      "quote": "la entrega exterior se firma en I5. I6 está reservado para paquetes ya clasificados"
+    },
+    "return_post": {
+      "fact": "entrega-original-seguida",
+      "source": "HUG_SALIDA",
+      "quote": "él mismo dejó el álbum en E4"
+    },
+    "motive": {
+      "fact": "comision",
+      "source": "COMISION",
+      "quote": "La correspondencia no ubica a ninguno durante el brindis"
+    },
+    "early_access": {
+      "fact": "llegadas",
+      "source": "LLEG",
+      "quote": "Teresa pide al invitado que atiende frente a la mesa en H4"
+    },
+    "live_record": {
+      "fact": "horario-impacto",
+      "source": "SENALES",
+      "quote": "Aviso sencillo de las 20:45",
+      "second": 60
+    },
+    "deliberate_contact": {
+      "fact": "gesto-marina",
+      "source": "MAR",
+      "quote": "vi que un brazo dirigía el sujetalibros contra él"
+    },
+    "collapse": {
+      "fact": "caida-marina",
+      "source": "MAR",
+      "quote": "Hubo contacto y se desplomó"
+    },
+    "medical_link": {
+      "fact": "nexo-lesion",
+      "source": "LESION",
+      "quote": "La lesión mortal concuerda con el contacto descrito por Marina"
+    },
+    "recovery_mark": {
+      "fact": "escena",
+      "source": "ESCENA",
+      "quote": "la marca reciente está en la cara oeste"
+    },
+    "salon_entry_count": {
+      "fact": "paso-salon",
+      "source": "SALON",
+      "quote": "Vi entrar a una persona con el original"
+    },
+    "salon_exit_count": {
+      "fact": "entrega-original-seguida",
+      "source": "HUG_SALIDA",
+      "quote": "Vi cruzar a una sola persona"
+    },
+    "discovery_cut": {
+      "fact": "escena",
+      "source": "ESCENA",
+      "quote": "En la primera observación, Marina está dentro de la biblioteca y Teresa está en el umbral por el lado del comedor.",
+      "state": "E06",
+      "second": 240
+    },
+    "discovery_entry": {
+      "fact": "paso-comedor",
+      "source": "COMEDOR",
+      "quote": "Teresa llega al umbral del comedor mientras Marina hace la primera observación y entra inmediatamente después. Durante el auxilio solo se producen esas dos entradas. No sale nadie de la biblioteca por ese paso."
+    },
+    "e05_clock": {
+      "fact": "aviso-interior-2047",
+      "source": "AVISADOR",
+      "quote": "Al aviso de las 20:47",
+      "second": 180
+    },
+    "program_object": {
+      "fact": "marca-album",
+      "source": "COTEJO",
+      "quote": "el puesto del álbum original"
+    },
+    "other_collapse": {
+      "fact": "caida-teresa",
+      "source": "TER_IMP",
+      "quote": "Vi caer a Alejandro"
+    },
+    "response_teresa": {
+      "fact": "respuesta-teresa",
+      "source": "TER_IMP",
+      "quote": "Al primer aviso me contestó desde dentro"
+    },
+    "response_marina": {
+      "fact": "respuesta-marina",
+      "source": "MAR",
+      "quote": "Primero lo oí responder desde dentro"
+    },
+    "impact_clock": {
+      "fact": "horario-impacto",
+      "source": "SENALES",
+      "quote": "Tras el doble aviso de las 20:46 y antes del de las 20:47",
+      "second": 120
+    },
+    "exit_clock": {
+      "fact": "horario-impacto",
+      "source": "SENALES",
+      "quote": "En el aviso siguiente, Marina observa la cinta",
+      "second": 180
+    },
+    "e05_answer": {
+      "fact": "aviso-interior-2047",
+      "source": "AVISADOR",
+      "quote": "Beatriz responde en directo",
+      "second": 180
+    },
+    "e05_wiring": {
+      "fact": "cableado-e05",
+      "source": "AVISADOR",
+      "quote": "el pulsador de E4, en el salón, o el de B7, en el despacho"
+    },
+    "e05_terrace": {
+      "fact": "cableado-e05",
+      "source": "AVISADOR",
+      "quote": "El puesto C5 de terraza no está conectado"
+    },
+    "M12": {
+      "fact": "movimientos-publicos",
+      "source": "MOV",
+      "quote": "Adrián siguió el seto hasta la verja sin salir del jardín."
+    },
+    "M23": {
+      "fact": "movimientos-publicos",
+      "source": "MOV",
+      "quote": "Isabel llevó las listas hacia el norte por la misma tira del despacho."
+    },
+    "M34": {
+      "fact": "movimientos-publicos",
+      "source": "MOV",
+      "quote": "El último paso de Marina fue del vestíbulo al comedor por H4→H3."
+    },
+    "M45": {
+      "fact": "movimientos-publicos",
+      "source": "MOV",
+      "quote": "El último paso de Hugo al relevo fue del vestíbulo al salón por G5→F5."
+    },
+    "M56": {
+      "fact": "movimientos-publicos",
+      "source": "MOV",
+      "quote": "Isabel se movió dos tramos de la tira de listas hacia el norte, sin cambiar de tira."
+    },
+    "salon_early": {
+      "fact": "paso-salon",
+      "source": "SALON",
+      "quote": "hasta que Hugo me relevó no entró ni salió nadie más"
+    },
+    "salon_late": {
+      "fact": "paso-salon",
+      "source": "SALON",
+      "quote": "Hasta que Teresa y Marina entraron por el comedor, nadie cruzó por el salón"
+    },
+    "return_continuous": {
+      "fact": "entrega-original-seguida",
+      "source": "HUG_SALIDA",
+      "quote": "seguí la mano del portador desde el vano"
+    },
+    "return_no_exchange": {
+      "fact": "entrega-original-seguida",
+      "source": "HUG_SALIDA",
+      "quote": "Nadie se le acercó y no lo pasó a otra mano"
+    },
+    "a1_read": {
+      "fact": "lectura-a1",
+      "source": "TARJETA",
+      "quote": "esa persona la abrió, le leyó la indicación de la cinta y se la devolvió"
+    },
+    "a1_denial": {
+      "fact": "declaracion-gabriel",
+      "source": "GAB",
+      "quote": "a mí no me dieron ninguna nota para distinguir los dos álbumes"
+    },
+    "a1_handover": {
+      "fact": "lectura-a1",
+      "source": "TARJETA",
+      "quote": "entregó la nota doblada a quien atendía en A1"
+    }
+  },
+  "omissions": [
+    {
+      "id": "E01",
+      "meaning": "quién recibió el encargo que explica la visita anterior",
+      "observation": "early_access",
+      "alternative_occupant": {
+        "state": "E01",
+        "suspect": "CH-008",
+        "cell": "H4"
+      }
+    },
+    {
+      "id": "E02",
+      "meaning": "quién recibió y leyó la nota doblada en A1, sin inferir qué sabían los demás",
+      "observation": "a1_read"
+    },
+    {
+      "id": "E03",
+      "meaning": "oyente situado en el salón al anunciarse la decisión",
+      "observation": ""
+    },
+    {
+      "id": "E04",
+      "meaning": "quién ocupaba el puesto de recogida del original, conservando el aviso en directo y los recorridos anónimos",
+      "observation": "collection",
+      "alternative_occupant": {
+        "state": "E04",
+        "suspect": "CH-003",
+        "cell": "E4"
+      }
+    },
+    {
+      "id": "E05",
+      "meaning": "si Marina podía observar el gesto que distingue la agresión de una caída",
+      "observation": "deliberate_contact"
+    },
+    {
+      "id": "E06",
+      "meaning": "quién pudo ver directamente la marca oeste antes de levantar el objeto",
+      "observation": "recovery_mark"
+    }
+  ]
+}

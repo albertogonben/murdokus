@@ -1,0 +1,1091 @@
+{
+  "version": "0.7",
+  "mission_id": "MIS-001",
+  "spatial_fixture": "MIS-001-F4-T02",
+  "locale": "es-ES",
+  "artifacts": {
+    "INV": {
+      "title": "Programa del aniversario",
+      "origin": "E01 · invitación y mesa de bienvenida",
+      "lines": [
+        "Finca Valdés · 30 años del grupo",
+        "Recepción · mesa de recuerdos · palabras de Alejandro · cena y brindis",
+        "Teresa da la bienvenida. Nicolás reúne a los invitados de los primeros años. Marina redacta la crónica del aniversario.",
+        "La finca usa un avisador de voz para coordinar con la cocina; el salón y el despacho llaman al mismo puesto de servicio. Teresa lo usará para organizar las menciones."
+      ]
+    },
+    "REPARTO": {
+      "title": "Invitados y vínculos conocidos",
+      "origin": "E01 · invitación, presentación y ubicaciones habituales",
+      "lines": [
+        "Alejandro — matrimonio — Teresa. Ambos son los padres de Adrián.",
+        "Alejandro — cofundadores — Gabriel. Gabriel y Nicolás son amigos.",
+        "Alejandro — dirección financiera — Beatriz. Beatriz e Isabel colaboran en los contratos del grupo.",
+        "Alejandro — asesoramiento jurídico — Isabel.",
+        "Beatriz — antiguos compañeros — Hugo. Hugo estuvo al frente de operaciones.",
+        "Alejandro — crónica del aniversario — Marina.",
+        "Teresa — amistad y preparación del brindis — Nicolás.",
+        "Los vínculos de esta ficha figuran en la presentación y sirven de referencia durante la investigación."
+      ]
+    },
+    "LLEG": {
+      "title": "Hoja de recepción",
+      "origin": "E01 · lista del vestíbulo",
+      "lines": [
+        "18:00 · Mesa de recepción. Dos paquetes de Nicolás, destinados a la mesa del brindis.",
+        "Aviso de organización: la entrega exterior se firma en I5. I6 está reservado para paquetes ya clasificados.",
+        "El apunte marca el carril de llegada, sin firmar la posición individual de cada invitado.",
+        "Teresa pide al invitado que atiende frente a la mesa en H4 que recupere el programa de la primera comida. Le muestra una tarjeta con la dedicatoria para que sepa cuál buscar. La hoja no identifica a ese invitado."
+      ]
+    },
+    "ANUNCIO": {
+      "title": "Apuntes del anuncio",
+      "origin": "E03 · hoja del reportaje y anotaciones de preparación",
+      "lines": [
+        "19:00 · Alejandro, salón: «Mañana por la mañana llevaré una decisión importante al consejo».",
+        "La hoja distingue lo oído en el salón de lo contado después en otras zonas. No consta que Alejandro nombre a su sucesor ni un contrato."
+      ]
+    },
+    "FACT": {
+      "title": "Cotejo de facturación",
+      "origin": "A-01 · anotaciones de Beatriz y registros del grupo",
+      "lines": [
+        "Ruta extra RE-17 · factura F-231, línea 4 · no consta orden aprobada en el registro consultado · no consta justificante de entrega en el archivo consultado.",
+        "Ruta extra RE-28 · factura F-231, línea 7 · orden OR-28 localizada · justificante localizado.",
+        "Nota de Beatriz: pedir al proveedor los partes que falten antes de concluir si las rutas se hicieron."
+      ]
+    },
+    "AVISO": {
+      "title": "Expediente de renovación",
+      "origin": "A-01 · previsión ordinaria y borrador de Isabel",
+      "lines": [
+        "Previsión anterior: renovar al vencimiento y mantener la programación ordinaria.",
+        "Borrador de Isabel, 19:25: aplazar la renovación y encargar un cotejo independiente de contrato, facturas, órdenes y justificantes.",
+        "Entrega: Gabriel recibe copia a las 20:25. Es la propuesta que se llevará al consejo, pendiente de decisión."
+      ]
+    },
+    "COMISION": {
+      "title": "Correspondencia sobre la comisión",
+      "origin": "S-01 · copia de los anexos del proveedor y del correo reenviado por Nicolás",
+      "lines": [
+        "Anexo del proveedor · si se firma la renovación, la empresa de Nicolás percibirá la comisión de intermediación.",
+        "Nota de Nicolás a Gabriel: «Si el acuerdo sale adelante, la repartimos como quedamos».",
+        "El compromiso afecta a los dos. La correspondencia no ubica a ninguno durante el brindis."
+      ]
+    },
+    "HOJA": {
+      "title": "Preparativos del brindis",
+      "origin": "E04 · lista de Teresa",
+      "lines": [
+        "Reunir los recuerdos y llevarlos a los dos lados de la sala.",
+        "20:44 · aviso común de preparación, usado para alinear los registros.",
+        "La hoja deja dos apoyos a ambos lados del paso de terraza, D5 y C6. La lista de preparación reserva recogidas en E4 y D5. La mesa de recepción de terraza queda en C5."
+      ]
+    },
+    "COPIA": {
+      "title": "Entrega en terraza",
+      "origin": "E04 · hoja de recepción de los recuerdos",
+      "lines": [
+        "20:44 · el álbum de lomo liso sigue el paso D5→C5 y se deposita en la mesa antes del aviso siguiente.",
+        "La recepción se anotó al depositarse el álbum. No acredita cuánto tiempo permaneció en C5 quien lo llevó."
+      ]
+    },
+    "VISITA": {
+      "title": "Hoja de búsqueda del programa antiguo",
+      "origin": "A-03 · marcas de préstamo y regreso de los recuerdos",
+      "lines": [
+        "Tras la primera interrupción del servicio, Hugo va a la biblioteca a buscar el programa de la primera comida.",
+        "La hoja de Teresa y la devolución de la carpeta sitúan la salida de Hugo antes de comenzar el reparto de los álbumes.",
+        "Lo que ocurrió dentro en la visita se conoce por la declaración de Hugo. La hoja sólo acredita los pasos."
+      ]
+    },
+    "ESCENA": {
+      "title": "Acta inicial del hallazgo",
+      "origin": "E06 · biblioteca e inspección de la mesa de lectura",
+      "lines": [
+        "20:48 · primer parte del auxilio. En la primera observación, Marina está dentro de la biblioteca y Teresa está en el umbral por el lado del comedor. Teresa entra enseguida para auxiliar a Alejandro, que está junto a la mesa de lectura. El sujetalibros está en el suelo.",
+        "Inspección: hay una marca reciente en el objeto y una lesión compatible con un impacto. La constatación apoya el método y deja abierta su atribución.",
+        "El álbum con tela se localiza en la mesa del salón. El de lomo liso permanece en terraza. La devolución anterior se contrasta con la hoja de relevo del salón.",
+        "Primera inspección: la marca reciente está en la cara oeste del sujetalibros. Se documenta antes de levantar la pieza. La primera observación de Marina es anterior a la entrada de Teresa y de los demás. Los dos puestos de acceso permiten comprobar desde qué lado pudo verse la marca. El acta no asigna una declaración a un puesto."
+      ]
+    },
+    "PREST": {
+      "title": "Reconocimiento de préstamo",
+      "origin": "S-02 · copia autorizada por Adrián para el expediente",
+      "lines": [
+        "Prestamista: Nicolás Romero. Prestatario: Adrián Valdés. Adrián tiene pendiente devolver el importe.",
+        "El documento acredita la obligación económica y no sitúa a nadie en ningún lugar de la finca."
+      ]
+    },
+    "LESION": {
+      "title": "Ampliación del examen de la escena",
+      "origin": "E06 · cotejo accesible del examen y los relatos presenciales",
+      "lines": [
+        "La lesión mortal concuerda con el contacto descrito por Marina y con la caída y la posición descritas por Teresa. La marca oeste y el objeto concuerdan con la primera observación antes de moverlo.",
+        "El examen de la mesa y del suelo no apoya una caída contra otra superficie. El informe no asigna autor ni establece por sí solo la hora del golpe."
+      ]
+    },
+    "PROGRAMA": {
+      "title": "Plano anotado de la mesa conmemorativa",
+      "origin": "E02 · programa doblado y plantilla de colocación de recuerdos",
+      "lines": [
+        "El personal repitió la distribución de la primera comida del grupo. Cada puesto aparece con una clave en el croquis.",
+        "Las dos marcas del margen sirven para alinear la plantilla de montaje con el plano. Al comparar ambas piezas se lee la nota de procedencia.",
+        "El croquis sitúa los soportes. Los invitados que estuvieron en cada puesto se determinan en el tablero."
+      ]
+    },
+    "COTEJO": {
+      "title": "Cotejo del croquis, la anotación y los álbumes",
+      "origin": "E02 y E06 · inspección del plano y de ambos lomos",
+      "lines": [
+        "La nota de recepción identifica el extremo A1 como el puesto del álbum original. El original tiene una cinta de tela en el lomo.",
+        "En el segundo puesto se colocó la copia con el lomo liso. El croquis no da los nombres de quienes estuvieron junto a los soportes."
+      ]
+    },
+    "SALON": {
+      "title": "Hoja de relevo del salón",
+      "origin": "E04–E06 · anotaciones de Teresa y Hugo para llamar a los invitados",
+      "lines": [
+        "Teresa · Desde la mesa de menciones F6 explico por dónde pasar y dejo libre el vano. Al recoger, en E4 cuelga tela del lomo; en D5 el lomo visible es liso. Vi entrar a una persona con el original, sin cambio de manos entre mesa y vano. Desde el reparto hasta que Hugo me relevó no entró ni salió nadie más por esa puerta.",
+        "Relevo · Hugo trajo las tarjetas. Teresa siguió de frente al vano hasta oír a Hugo decirle que ya lo tenía a la vista desde F6. Los dos recuerdan que no pasó nadie mientras se cambiaban de puesto.",
+        "Hugo · Desde que Teresa se fue hasta que Beatriz me relevó, sólo cruzó una persona de la biblioteca al salón. Salió al aviso de las 20:47. No hubo otra entrada ni otra salida. En cuanto oí a Marina, seguí el cruce y luego dejé sitio para que fueran a ayudar.",
+        "Beatriz · Hugo me señaló el vano desde F6 y seguí viendo el paso desde D6 cuando él fue a la cocina. Hasta que Teresa y Marina entraron por el comedor, nadie cruzó por el salón. Yo seguí señalando por dónde dejar paso."
+      ]
+    },
+    "COMEDOR": {
+      "title": "Apuntes del paso del comedor",
+      "origin": "E04–E06 · apuntes de guardia y contraste del hallazgo",
+      "lines": [
+        "Marina organiza la llegada al comedor desde el lado de su puerta. Desde el reparto hasta la entrada de Marina no pasa nadie por F2–G2. Marina grita desde el umbral y sigue allí mientras Teresa acude a ayudar.",
+        "Al aviso de las 20:47, desde su puesto, distingue la cinta al atravesar el otro vano. La jamba le tapa el rostro.",
+        "Marina cruza primero. Teresa llega al umbral del comedor mientras Marina hace la primera observación y entra inmediatamente después. Durante el auxilio solo se producen esas dos entradas. No sale nadie de la biblioteca por ese paso."
+      ]
+    },
+    "SENALES": {
+      "title": "Hoja de avisos del brindis",
+      "origin": "E04–E06 · horario manuscrito, con anotaciones de servicio hechas al dar cada aviso",
+      "lines": [
+        "20:44 · reparto. Aviso sencillo de las 20:45 · se pide a Alejandro que se prepare. Teresa y Marina oyen su respuesta desde la biblioteca: «Ahora voy, me falta el nombre de la primera ruta».",
+        "Tras el doble aviso de las 20:46 y antes del de las 20:47, Marina sitúa el contacto. Teresa sitúa la caída en ese tramo y acude al oír la llamada. En el aviso siguiente, Marina observa la cinta en la salida.",
+        "Los avisos acotan el orden. La hoja no fija un segundo exacto para el impacto. El auxilio comienza en cuanto Teresa llega a la puerta."
+      ]
+    },
+    "AVISADOR": {
+      "title": "Comprobación del avisador interior",
+      "origin": "E05 · lista de menciones y revisión presencial de los dos puestos cableados",
+      "lines": [
+        "Al aviso de las 20:47, antes de que la llamada de auxilio llegue a servicio, necesitan ordenar la primera mención. Desde mesa preguntan por el apellido de Rosa, que organizaba las salidas. Beatriz responde en directo: «Herrero. Rosa Herrero, de las primeras rutas». Lo anotan en la lista.",
+        "El avisador sólo admite intervención desde el pulsador de E4, en el salón, o el de B7, en el despacho. Los dos llegan al mismo receptor, sin indicación de cuál se usó.",
+        "El puesto C5 de terraza no está conectado. Los botones se prueban presencialmente. El expediente conserva la anotación de servicio; el avisador no conserva voces."
+      ]
+    },
+    "MOV": {
+      "title": "Recorridos de la preparación y el auxilio",
+      "origin": "E01–E06 · apuntes de bienvenida, listas y declaraciones del personal",
+      "lines": [
+        "M12 · Adrián siguió el seto hasta la verja sin salir del jardín.",
+        "M23 · Isabel llevó las listas hacia el norte por la misma tira del despacho.",
+        "M34 · El último paso de Marina fue del vestíbulo al comedor por H4→H3.",
+        "M45 · El último paso de Hugo al relevo fue del vestíbulo al salón por G5→F5.",
+        "M56 · Isabel se movió dos tramos de la tira de listas hacia el norte, sin cambiar de tira."
+      ]
+    },
+    "TARJETA": {
+      "title": "Nota doblada del puesto A1",
+      "origin": "E02 · tarjeta de montaje recuperada después de preparar la mesa",
+      "lines": [
+        "Interior de la tarjeta: «El original es el de la cinta. La copia, lomo liso». La indicación está escrita en la cara interior. Desde fuera se ve el lomo de los álbumes, pero no la nota.",
+        "Teresa confirma que entregó la nota doblada a quien atendía en A1. Le pidió una confirmación antes de seguir: esa persona la abrió, le leyó la indicación de la cinta y se la devolvió. La hoja de montaje recoge el puesto, sin identificar a su ocupante.",
+        "El puesto sirve para atribuir esa entrega y lectura. La hoja no establece qué pudieron ver o aprender otros invitados por su cuenta."
+      ]
+    }
+  },
+  "dialogues": {
+    "TER": {
+      "title": "La celebración",
+      "character": "CH-006",
+      "origin": "E01 · anfitriona",
+      "lines": [
+        "—¿Qué habían preparado para el brindis?",
+        "—Unas dedicatorias y unas palabras. Quería sentar juntos a Alejandro y a Gabriel. Hacía meses que no les veía hablar sin que acabaran hablando de trabajo. Nicolás me ayudó con los invitados.",
+        "—Antes de montar la mesa enseñé una tarjeta de la primera comida a la persona que esperaba frente a la mesa. Quería comprobar si recordaba a los que firmaron detrás."
+      ]
+    },
+    "ADR": {
+      "title": "Lo que oyó Adrián",
+      "character": "CH-002",
+      "origin": "E03 · relato de percepción",
+      "lines": [
+        "—¿Qué entendió del anuncio?",
+        "—Dijo que llevaría una decisión al consejo. Yo llevaba semanas preparándome para hablar allí. Pensé que se refería a mí. Lo de que me nombraría sucesor fue cosa mía."
+      ]
+    },
+    "BEA": {
+      "title": "Las facturas",
+      "character": "CH-003",
+      "origin": "A-01 · cotejo que hizo personalmente",
+      "lines": [
+        "—¿Qué encontró en el archivo?",
+        "—En una factura figuraba una ruta extra sin orden aprobada ni justificante. Con la siguiente sí pude cuadrar los papeles. Se lo llevé a Alejandro e Isabel porque faltaba pedir una copia al proveedor."
+      ]
+    },
+    "ISA": {
+      "title": "El aviso",
+      "character": "CH-008",
+      "origin": "A-01 · autora y entrega de la copia",
+      "lines": [
+        "—¿Qué preparó usted y quién lo leyó?",
+        "—Un borrador para aplazar la renovación y pedir un cotejo externo. Lo vio Alejandro. A las ocho y veinticinco le dejé una copia a Gabriel para que llegara al consejo sabiendo qué se proponía."
+      ]
+    },
+    "HUG": {
+      "title": "El último encuentro",
+      "character": "CH-007",
+      "origin": "A-03 · visita y percepción directa",
+      "lines": [
+        "—¿Por qué fue a la biblioteca?",
+        "—Me encargaron buscar el programa de la primera comida. Le pedí a Alejandro que esta vez nombrara a la gente de las rutas. Contestó que ya hablaríamos. Lo dejé de pie junto a la mesa.",
+        "—¿Puede situar cuándo salió?",
+        "—Devolví la carpeta antes de que repartieran los recuerdos. Pregunte a Teresa. Vuelva a preguntarme por aquel programa cuando quiera."
+      ]
+    },
+    "MAR": {
+      "title": "Lo que se veía desde el comedor",
+      "character": "CH-005",
+      "origin": "E04–E06 · observación directa del paso",
+      "lines": [
+        "—¿Qué alcanzó a ver?",
+        "—Primero lo oí responder desde dentro. Entre el doble aviso y el siguiente vi que un brazo dirigía el sujetalibros contra él. Hubo contacto y se desplomó junto a la mesa. La jamba me tapaba el rostro de quien lo tenía.",
+        "—¿Qué hizo usted?",
+        "—Grité el nombre de Teresa sin salir del umbral. El paso al salón asoma por el hueco que tenía delante. Vi salir la cinta hacia el salón. Sólo vi ese cruce. Después entramos para ayudarlo. La fuente de mi crónica es otra conversación."
+      ]
+    },
+    "NIC": {
+      "title": "El puesto de recogida",
+      "character": "CH-009",
+      "origin": "E04 · ubicación aproximada recordada por un participante",
+      "lines": [
+        "—¿Dónde esperaba al empezar el reparto?",
+        "—Junto al paso de terraza, entre las dos marcas; no le diré una al azar. Me encargaron dejar el álbum fuera. Quería que Alejandro y Gabriel volvieran a sentarse juntos. Me habría gustado que el brindis sirviera para eso."
+      ]
+    },
+    "GAB": {
+      "title": "El recorrido de Gabriel",
+      "character": "CH-004",
+      "origin": "E04–E05 · afirmación del propio Gabriel",
+      "lines": [
+        "—¿Qué hizo después del aviso del brindis?",
+        "—Cogí la copia y me quedé en la terraza esperando la sorpresa. Desde el reparto no volví a entrar en la biblioteca.",
+        "—En la mesa conmemorativa a mí no me dieron ninguna nota para distinguir los dos álbumes."
+      ]
+    },
+    "GAB2": {
+      "title": "Tras mostrarle el registro",
+      "character": "CH-004",
+      "origin": "Después de presentar los registros de recogida y paso",
+      "lines": [
+        "—Su relato sobre la nota y lo que se observó en el reparto merecen una explicación. ¿Quiere añadir algo?",
+        "—Llevo treinta años entrando por esas puertas sin que nadie me pida explicaciones. No voy a cambiar mi declaración porque hayan movido un álbum. Dije que estuve en la terraza."
+      ]
+    },
+    "HALL": {
+      "title": "Cuando fueron a buscarlo",
+      "character": "CH-006",
+      "origin": "E06 · entrada al hallazgo",
+      "lines": [
+        "—Cuénteme cómo entraron.",
+        "—Marina me llamó y fui hacia su puerta. Ella entró primero. Yo crucé en cuanto llegué al umbral y me quedé al lado de Alejandro. Señor detective, todavía esperaba que abriera los ojos. Pedí que dejaran libre el paso."
+      ]
+    },
+    "FUENTE": {
+      "title": "El reportaje de Marina",
+      "character": "CH-007",
+      "origin": "S-03 · Hugo acepta que conste su papel al preguntarle por las notas",
+      "lines": [
+        "—¿Habló con Marina para el reportaje?",
+        "—Sí. Le conté cómo fueron los últimos meses en la empresa y le pedí que no dijera a nadie que yo le había dado la información. No tiene nada que ver con los recuerdos del brindis."
+      ]
+    },
+    "PROMESA": {
+      "title": "La promesa a Teresa",
+      "character": "CH-006",
+      "origin": "S-04 · recuerdo directo de un compromiso",
+      "lines": [
+        "—¿Por qué le sentó mal el anuncio?",
+        "—Me había prometido que esa noche no hablaría del futuro del grupo. Adrián llevaba semanas buscando una ocasión para que le dijera si confiaba en él. Yo quería que cenáramos en paz."
+      ]
+    },
+    "TER_IMP": {
+      "title": "Lo que presenció Teresa",
+      "character": "CH-006",
+      "origin": "A-04 · paso de servicio del comedor",
+      "lines": [
+        "—¿Qué vio usted?",
+        "—Me volví al oír el ruido. Vi caer a Alejandro. No vi la mano a tiempo. Marina me llamó desde la puerta, corrí hacia ella y entramos. Yo sólo pensaba en llegar a él.",
+        "—¿Había oído a Alejandro antes?",
+        "—Al primer aviso me contestó desde dentro. Seguía buscando el nombre de la primera ruta."
+      ]
+    },
+    "HUG_SALIDA": {
+      "title": "El cruce que vio Hugo",
+      "character": "CH-007",
+      "origin": "E05 · declaración de Hugo sobre el mismo turno de la hoja de menciones",
+      "lines": [
+        "—¿Vio a la persona que salía?",
+        "—Vi cruzar a una sola persona. Desde F6 seguí la mano del portador desde el vano hasta que él mismo dejó el álbum en E4. Nadie se le acercó y no lo pasó a otra mano. Iba vuelto hacia la biblioteca y al bajarlo seguía de espaldas a mí.",
+        "—¿Reconoció a alguien en el salón?",
+        "—A Gabriel lo reconocí cuando ya abríamos paso. Estaba en el salón. Eso sí puedo decirlo; lo de la mano y el álbum es lo que vi antes."
+      ]
+    }
+  },
+  "actions": [
+    {
+      "id": "entrada",
+      "title": "Leer el programa",
+      "kind": "inspect",
+      "source": "INV",
+      "needs": [],
+      "gives": [
+        "programa"
+      ]
+    },
+    {
+      "id": "reparto-publico",
+      "title": "Consultar los vínculos del reparto",
+      "kind": "inspect",
+      "source": "REPARTO",
+      "needs": [
+        "programa"
+      ],
+      "gives": [
+        "reparto-publico"
+      ]
+    },
+    {
+      "id": "hablar-teresa",
+      "title": "Preguntar a Teresa por la celebración",
+      "kind": "interview",
+      "source": "TER",
+      "needs": [
+        "programa"
+      ],
+      "gives": [
+        "orientacion"
+      ]
+    },
+    {
+      "id": "vestibulo",
+      "title": "Consultar la mesa de recepción",
+      "kind": "inspect",
+      "source": "LLEG",
+      "needs": [
+        "programa"
+      ],
+      "gives": [
+        "llegadas",
+        "P1"
+      ]
+    },
+    {
+      "id": "plano-mesa",
+      "title": "Consultar el plano de la mesa conmemorativa",
+      "kind": "inspect",
+      "source": "PROGRAMA",
+      "needs": [
+        "llegadas"
+      ],
+      "gives": [
+        "plano-mesa",
+        "P2"
+      ]
+    },
+    {
+      "id": "nota-a1",
+      "title": "Consultar la nota doblada de montaje",
+      "kind": "inspect",
+      "source": "TARJETA",
+      "needs": [
+        "plano-mesa"
+      ],
+      "gives": [
+        "lectura-a1"
+      ]
+    },
+    {
+      "id": "anuncio",
+      "title": "Leer los apuntes del anuncio",
+      "kind": "inspect",
+      "source": "ANUNCIO",
+      "needs": [
+        "programa"
+      ],
+      "gives": [
+        "anuncio",
+        "P3"
+      ]
+    },
+    {
+      "id": "adrian",
+      "title": "Preguntar a Adrián qué oyó",
+      "kind": "interview",
+      "source": "ADR",
+      "needs": [
+        "anuncio"
+      ],
+      "gives": [
+        "relato-adrian"
+      ]
+    },
+    {
+      "id": "beatriz",
+      "title": "Preguntar por la anotación de oficina",
+      "kind": "interview",
+      "source": "BEA",
+      "needs": [
+        "anuncio"
+      ],
+      "gives": [
+        "relato-beatriz"
+      ]
+    },
+    {
+      "id": "cotejo",
+      "title": "Consultar la carpeta de facturas",
+      "kind": "inspect",
+      "source": "FACT",
+      "needs": [
+        "programa"
+      ],
+      "gives": [
+        "facturas"
+      ]
+    },
+    {
+      "id": "borrador",
+      "title": "Examinar el expediente de renovación",
+      "kind": "inspect",
+      "source": "AVISO",
+      "needs": [
+        "facturas"
+      ],
+      "gives": [
+        "expediente"
+      ]
+    },
+    {
+      "id": "isabel",
+      "title": "Preguntar a Isabel quién recibió copia",
+      "kind": "interview",
+      "source": "ISA",
+      "needs": [
+        "expediente"
+      ],
+      "gives": [
+        "entrega-borrador",
+        "cambios-aviso"
+      ]
+    },
+    {
+      "id": "comparar",
+      "title": "Comparar la previsión y el borrador",
+      "kind": "puzzle",
+      "source": "AVISO",
+      "needs": [
+        "expediente"
+      ],
+      "gives": [
+        "cambios-aviso"
+      ]
+    },
+    {
+      "id": "comision",
+      "title": "Contrastar el anexo del proveedor",
+      "kind": "inspect",
+      "source": "COMISION",
+      "needs": [
+        "entrega-borrador",
+        "cambios-aviso"
+      ],
+      "gives": [
+        "comision"
+      ]
+    },
+    {
+      "id": "anexo-carpeta",
+      "title": "Revisar el anexo guardado en la carpeta de facturas",
+      "kind": "inspect",
+      "source": "COMISION",
+      "needs": [
+        "facturas"
+      ],
+      "gives": [
+        "comision"
+      ]
+    },
+    {
+      "id": "recorridos",
+      "title": "Revisar las notas de desplazamiento",
+      "kind": "inspect",
+      "source": "MOV",
+      "needs": [
+        "programa"
+      ],
+      "gives": [
+        "movimientos-publicos"
+      ]
+    },
+    {
+      "id": "preparativos",
+      "title": "Leer la hoja del brindis",
+      "kind": "inspect",
+      "source": "HOJA",
+      "needs": [
+        "programa"
+      ],
+      "gives": [
+        "reparto",
+        "P4"
+      ]
+    },
+    {
+      "id": "relevo-salon",
+      "title": "Leer la hoja de relevo del salón",
+      "kind": "inspect",
+      "source": "SALON",
+      "needs": [
+        "reparto"
+      ],
+      "gives": [
+        "relevo-salon",
+        "recogidas",
+        "paso-salon",
+        "P5"
+      ]
+    },
+    {
+      "id": "hugo-salida",
+      "title": "Preguntar a Hugo qué siguió después del cruce",
+      "kind": "interview",
+      "source": "HUG_SALIDA",
+      "needs": [
+        "paso-salon"
+      ],
+      "gives": [
+        "entrega-original-seguida"
+      ]
+    },
+    {
+      "id": "terraza",
+      "title": "Contrastar la recepción en terraza",
+      "kind": "inspect",
+      "source": "COPIA",
+      "needs": [
+        "recogidas"
+      ],
+      "gives": [
+        "entrega-terraza"
+      ]
+    },
+    {
+      "id": "respuesta-e05",
+      "title": "Consultar la respuesta al avisador",
+      "kind": "inspect",
+      "source": "AVISADOR",
+      "needs": [
+        "paso-salon",
+        "reparto"
+      ],
+      "gives": [
+        "aviso-interior-2047"
+      ]
+    },
+    {
+      "id": "comprobacion-avisador",
+      "title": "Comprobar el cableado de los puestos",
+      "kind": "inspect",
+      "source": "AVISADOR",
+      "needs": [
+        "reparto"
+      ],
+      "gives": [
+        "cableado-e05"
+      ]
+    },
+    {
+      "id": "marina",
+      "title": "Preguntar a Marina por el ruido y el paso",
+      "kind": "interview",
+      "source": "MAR",
+      "needs": [
+        "reparto"
+      ],
+      "gives": [
+        "relato-marina",
+        "acceso-apuntes-comedor",
+        "gesto-marina",
+        "respuesta-marina",
+        "caida-marina",
+        "salida-presencial"
+      ]
+    },
+    {
+      "id": "apuntes-comedor",
+      "title": "Consultar los apuntes del paso del comedor",
+      "kind": "inspect",
+      "source": "COMEDOR",
+      "needs": [
+        "acceso-apuntes-comedor"
+      ],
+      "gives": [
+        "paso-comedor",
+        "rasgo-visto"
+      ]
+    },
+    {
+      "id": "avisos-impacto",
+      "title": "Consultar los avisos del brindis",
+      "kind": "inspect",
+      "source": "SENALES",
+      "needs": [
+        "paso-comedor",
+        "paso-salon"
+      ],
+      "gives": [
+        "horario-impacto"
+      ]
+    },
+    {
+      "id": "teresa-impacto",
+      "title": "Preguntar a Teresa qué vio al doble aviso",
+      "kind": "interview",
+      "source": "TER_IMP",
+      "needs": [
+        "horario-impacto",
+        "relato-hallazgo"
+      ],
+      "gives": [
+        "respuesta-teresa",
+        "caida-teresa"
+      ]
+    },
+    {
+      "id": "llamada",
+      "title": "Preguntar por la entrada al hallazgo",
+      "kind": "interview",
+      "source": "HALL",
+      "needs": [
+        "programa"
+      ],
+      "gives": [
+        "relato-hallazgo",
+        "acceso-apuntes-comedor"
+      ]
+    },
+    {
+      "id": "busqueda",
+      "title": "Consultar la hoja de búsqueda de recuerdos",
+      "kind": "inspect",
+      "source": "VISITA",
+      "needs": [
+        "paso-salon"
+      ],
+      "gives": [
+        "hoja-busqueda"
+      ]
+    },
+    {
+      "id": "hugo",
+      "title": "Preguntar a Hugo por su último encuentro",
+      "kind": "interview",
+      "source": "HUG",
+      "needs": [
+        "programa"
+      ],
+      "gives": [
+        "inventario-inicial",
+        "vida-posterior"
+      ]
+    },
+    {
+      "id": "escena",
+      "title": "Inspeccionar la biblioteca y registrar los objetos",
+      "kind": "inspect",
+      "source": "ESCENA",
+      "needs": [
+        "programa"
+      ],
+      "gives": [
+        "escena",
+        "albumes",
+        "P6"
+      ]
+    },
+    {
+      "id": "ampliar-escena",
+      "title": "Cotejar el examen con los dos relatos",
+      "kind": "inspect",
+      "source": "LESION",
+      "needs": [
+        "escena",
+        "gesto-marina",
+        "caida-teresa"
+      ],
+      "gives": [
+        "nexo-lesion"
+      ]
+    },
+    {
+      "id": "superponer",
+      "title": "Alinear la plantilla de puestos",
+      "kind": "puzzle",
+      "source": "PROGRAMA",
+      "needs": [
+        "plano-mesa"
+      ],
+      "gives": [
+        "marca-album"
+      ]
+    },
+    {
+      "id": "cotejar-programa",
+      "title": "Cotejar los lomos con el plano y el programa",
+      "kind": "inspect",
+      "source": "COTEJO",
+      "needs": [
+        "plano-mesa",
+        "albumes"
+      ],
+      "gives": [
+        "marca-album"
+      ]
+    },
+    {
+      "id": "nicolas",
+      "title": "Preguntar a Nicolás dónde esperaba",
+      "kind": "interview",
+      "source": "NIC",
+      "needs": [
+        "reparto"
+      ],
+      "gives": [
+        "lado-recogida"
+      ]
+    },
+    {
+      "id": "gabriel",
+      "title": "Preguntar a Gabriel por su recorrido",
+      "kind": "interview",
+      "source": "GAB",
+      "needs": [
+        "reparto"
+      ],
+      "gives": [
+        "declaracion-gabriel"
+      ]
+    },
+    {
+      "id": "contraste-gabriel",
+      "title": "Mostrar los dos registros a Gabriel",
+      "kind": "interview",
+      "source": "GAB2",
+      "needs": [
+        "declaracion-gabriel",
+        "paso-salon",
+        "entrega-terraza",
+        "lectura-a1",
+        "entrega-original-seguida"
+      ],
+      "gives": [
+        "respuesta-gabriel"
+      ]
+    },
+    {
+      "id": "prestamo",
+      "title": "Consultar el préstamo con Adrián",
+      "kind": "inspect",
+      "source": "PREST",
+      "needs": [
+        "relato-adrian"
+      ],
+      "gives": [
+        "deuda"
+      ]
+    },
+    {
+      "id": "fuente",
+      "title": "Pedir a Hugo permiso para anotar su papel en el reportaje",
+      "kind": "interview",
+      "source": "FUENTE",
+      "needs": [
+        "inventario-inicial"
+      ],
+      "gives": [
+        "fuente"
+      ]
+    },
+    {
+      "id": "promesa",
+      "title": "Preguntar a Teresa por el anuncio",
+      "kind": "interview",
+      "source": "PROMESA",
+      "needs": [
+        "anuncio",
+        "orientacion"
+      ],
+      "gives": [
+        "promesa"
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "id": "OBS-TER",
+      "record": "OBS-TER",
+      "evidence": "paso-salon",
+      "from": -20,
+      "to": 85,
+      "points": [
+        "E4",
+        "D5",
+        "E3-E4"
+      ]
+    },
+    {
+      "id": "OBS-HUG",
+      "record": "OBS-HUG",
+      "evidence": "paso-salon",
+      "from": 75,
+      "to": 205,
+      "points": [
+        "E3-E4",
+        "E4"
+      ]
+    },
+    {
+      "id": "OBS-BEA",
+      "record": "OBS-BEA",
+      "evidence": "paso-salon",
+      "from": 195,
+      "to": 240,
+      "points": [
+        "E3-E4"
+      ]
+    },
+    {
+      "id": "OBS-M",
+      "record": "OBS-M",
+      "evidence": "paso-comedor",
+      "from": -20,
+      "to": 240,
+      "points": [
+        "F2-G2"
+      ]
+    },
+    {
+      "id": "ENT-T",
+      "record": "ENT-T",
+      "evidence": "entrega-terraza",
+      "from": 8,
+      "to": 24,
+      "points": [
+        "D5-C5",
+        "C5"
+      ]
+    }
+  ],
+  "packs": [
+    {
+      "id": "E01",
+      "evidence": "P1",
+      "source": "LLEG"
+    },
+    {
+      "id": "E02",
+      "evidence": "P2",
+      "source": "PROGRAMA"
+    },
+    {
+      "id": "E03",
+      "evidence": "P3",
+      "source": "ANUNCIO"
+    },
+    {
+      "id": "E04",
+      "evidence": "P4",
+      "source": "HOJA"
+    },
+    {
+      "id": "E05",
+      "evidence": "P5",
+      "source": "SALON"
+    },
+    {
+      "id": "E06",
+      "evidence": "P6",
+      "source": "ESCENA"
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "identidad-del-ejemplar",
+      "requires": [
+        "plano-mesa",
+        "marca-album",
+        "recogidas",
+        "lado-recogida",
+        "P2",
+        "P4"
+      ]
+    },
+    {
+      "id": "custodia",
+      "requires": [
+        "recogidas",
+        "paso-salon",
+        "paso-comedor",
+        "entrega-terraza",
+        "inventario-inicial",
+        "rasgo-visto",
+        "P4",
+        "P5",
+        "salida-presencial",
+        "entrega-original-seguida"
+      ]
+    },
+    {
+      "id": "contraste-declaracion",
+      "requires": [
+        "declaracion-gabriel",
+        "paso-salon",
+        "paso-comedor",
+        "entrega-terraza",
+        "lado-recogida",
+        "marca-album",
+        "P4",
+        "P5",
+        "lectura-a1",
+        "entrega-original-seguida"
+      ]
+    },
+    {
+      "id": "intervalo-y-escena",
+      "requires": [
+        "vida-posterior",
+        "escena",
+        "hoja-busqueda",
+        "relato-hallazgo",
+        "P6",
+        "horario-impacto",
+        "gesto-marina",
+        "respuesta-teresa",
+        "respuesta-marina",
+        "nexo-lesion",
+        "movimientos-publicos",
+        "caida-teresa"
+      ]
+    },
+    {
+      "id": "posiciones-e05",
+      "requires": [
+        "aviso-interior-2047",
+        "cableado-e05",
+        "paso-salon",
+        "P4",
+        "P5"
+      ]
+    },
+    {
+      "id": "motivo",
+      "requires": [
+        "facturas",
+        "cambios-aviso",
+        "entrega-borrador",
+        "comision"
+      ]
+    },
+    {
+      "id": "entrevista-lectura-a1",
+      "requires": [
+        "lectura-a1",
+        "declaracion-gabriel",
+        "P2"
+      ]
+    }
+  ],
+  "puzzles": {
+    "overlay": {
+      "id": "MIS001-AC01-PLANTILLA-PROGRAMA",
+      "action": "superponer",
+      "source": "PROGRAMA",
+      "target": [
+        600,
+        -300
+      ],
+      "start": [
+        -900,
+        900
+      ],
+      "rotation": 0,
+      "tolerance": 150,
+      "decoys": [
+        [
+          2300,
+          3700,
+          2600,
+          900
+        ]
+      ],
+      "regions": [
+        {
+          "bounds": [
+            1500,
+            2000,
+            3800,
+            760
+          ],
+          "text": "A1 · álbum original"
+        },
+        {
+          "bounds": [
+            5200,
+            5900,
+            3350,
+            760
+          ],
+          "text": "Lomo con cinta de tela"
+        }
+      ]
+    },
+    "comparison": {
+      "id": "MIS001-AC02-AVISO",
+      "action": "comparar",
+      "source": "AVISO",
+      "fields": [
+        {
+          "id": "subject",
+          "label": "Expediente",
+          "left": "Renovación del contrato de reparto",
+          "right": "Renovación del contrato de reparto"
+        },
+        {
+          "id": "renewal",
+          "label": "Renovación",
+          "left": "Mantener la renovación prevista",
+          "right": "Aplazar la renovación"
+        },
+        {
+          "id": "scope",
+          "label": "Revisión",
+          "left": "Seguimiento interno ordinario",
+          "right": "Cotejo independiente de órdenes, facturas y justificantes"
+        },
+        {
+          "id": "recipient",
+          "label": "Destinatario",
+          "left": "Consejo del grupo",
+          "right": "Consejo del grupo"
+        }
+      ]
+    }
+  }
+}

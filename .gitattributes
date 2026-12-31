@@ -1,3 +1,5 @@
 * text=auto eol=lf
 docs/design/** -text
 docs/qa/F3/F3-QA/CANDIDATE.sha256 -text
+# Los manifiestos de F4 verifican los bytes de los fixtures.
+tests/fixtures/mis001_f4_*.json -text !eol whitespace=cr-at-eol
